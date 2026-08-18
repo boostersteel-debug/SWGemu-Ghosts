@@ -42,7 +42,7 @@
 --true = 1, false = 0
 
 CounterAttackCommand = {
-        name = "counterattack",
+	name = "counterAttack",
 	damageMultiplier = 1,
 	speedMultiplier = 1,
 
@@ -62,4 +62,3 @@ CounterAttackCommand = {
 }
 
 AddCommand(CounterAttackCommand)
-

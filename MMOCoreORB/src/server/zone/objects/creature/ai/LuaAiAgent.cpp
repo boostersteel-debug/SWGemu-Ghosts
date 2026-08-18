@@ -135,6 +135,9 @@ Luna<LuaAiAgent>::RegType LuaAiAgent::Register[] = {
 		{ "getCreatureTemplateName", &LuaAiAgent::getCreatureTemplateName },
 		{ "clearCreatureBit", &LuaAiAgent::clearCreatureBit },
 		{ "setCreatureBit", &LuaAiAgent::setCreatureBit },
+		{ "addCreatureFlag", &LuaAiAgent::addCreatureFlag },
+		{ "removeCreatureFlag", &LuaAiAgent::removeCreatureFlag },
+		{ "setMovementState", &LuaAiAgent::setMovementState },
 		{ "isInRangeOfHome", &LuaAiAgent::isInRangeOfHome },
 		{ "getPatrolPointsSize", &LuaAiAgent::getPatrolPointsSize },
 		{ 0, 0 }
@@ -1062,6 +1065,26 @@ int LuaAiAgent::setCreatureBit(lua_State* L) {
 
 	realObject->setCreatureBit(lua_tointeger(L, -1));
 
+	return 0;
+}
+
+int LuaAiAgent::addCreatureFlag(lua_State* L) {
+	if (realObject != nullptr && lua_isnumber(L, -1))
+		realObject->setCreatureBit(lua_tointeger(L, -1));
+
+	return 0;
+}
+
+int LuaAiAgent::removeCreatureFlag(lua_State* L) {
+	if (realObject != nullptr && lua_isnumber(L, -1))
+		realObject->clearCreatureBit(lua_tointeger(L, -1));
+
+	return 0;
+}
+
+int LuaAiAgent::setMovementState(lua_State* L) {
+	// Compatibility shim for legacy screenplays. Current AI movement is driven
+	// by behavior templates, patrol points, and setNextPosition().
 	return 0;
 }
 

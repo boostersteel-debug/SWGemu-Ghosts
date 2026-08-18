@@ -21,7 +21,7 @@ GatekeeperConversation = ScreenPlay:new {
     screenPlayName = "GatekeeperConversation",
 }
 
-registerScreenPlay("GatekeeperConversation", true)
+registerScreenPlay("GatekeeperConversation", false)
 
 -- ============================================================
 -- HELPERS

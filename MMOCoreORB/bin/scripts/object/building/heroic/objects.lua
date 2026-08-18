@@ -38,7 +38,7 @@ object_building_heroic_shared_cloud_city = SharedBuildingObjectTemplate:new {
 }
 ObjectTemplates:addClientTemplate(object_building_heroic_shared_cloud_city, "object/building/heroic/shared_cloud_city.iff")
 
-object_building_heroic_shared_hoth_generator = SharedBuildingObjectTemplate:new {
+object_building_heroic_shared_hoth_generator = SharedStaticObjectTemplate:new {
     clientTemplateFileName = "object/building/heroic/shared_hoth_generator.iff"
 }
 ObjectTemplates:addClientTemplate(object_building_heroic_shared_hoth_generator, "object/building/heroic/shared_hoth_generator.iff")
@@ -152,4 +152,3 @@ object_building_heroic_shared_dark_tower_f = SharedBuildingObjectTemplate:new {
     clientTemplateFileName = "object/building/heroic/shared_dark_tower_f.iff"
 }
 ObjectTemplates:addClientTemplate(object_building_heroic_shared_dark_tower_f, "object/building/heroic/shared_dark_tower_f.iff")
-

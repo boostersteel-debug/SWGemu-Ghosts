@@ -1,4 +1,4 @@
-nalhutta_world = {
+hutta_world = {
 
 	lairSpawns = {
 
@@ -320,4 +320,5 @@ nalhutta_world = {
 	}
 }
 
-addSpawnGroup("nalhutta_world", nalhutta_world);
+addSpawnGroup("hutta_world", hutta_world);
+nalhutta_world = hutta_world

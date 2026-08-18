@@ -41,7 +41,8 @@
 --this exception also makes it possible to release a modified version 
 
 
-object_weapon_ranged_turret_turret_block_small = object_weapon_ranged_turret_shared_turret_block_small:new {
+-- Reuse the existing turret block large shared base so this template can load.
+object_weapon_ranged_turret_turret_block_small = object_weapon_ranged_turret_shared_turret_block_large:new {
 	-- HEAVYLIGHTNINGBEAMATTACK, HEAVYPARTICLEBEAMATTACK, HEAVYROCKETLAUNCHERATTACK, HEAVYLAUNCHERATTACK
 	attackType = RANGEDATTACK,
 	-- ENERGY, KINETIC, ELECTRICITY, STUN, BLAST, HEAT, COLD, ACID, LIGHTSABER

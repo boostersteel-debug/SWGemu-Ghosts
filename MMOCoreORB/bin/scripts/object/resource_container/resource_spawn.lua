@@ -1,4 +1,7 @@
-object_resource_container_resource_spawn = object_resource_container_shared_simple:new {
+-- Resource spawns are server-side metadata objects, not tangible resource
+-- containers.  Inheriting shared_simple made the SHOT resource_spawn IFF walk
+-- into an RCCT parent and produced "expecting SHOT got RCCT" at startup.
+object_resource_container_resource_spawn = SharedObjectTemplate:new {
 	playerRaces = { "object/creature/player/bothan_male.iff",
 				"object/creature/player/bothan_female.iff",
 				"object/creature/player/human_male.iff",

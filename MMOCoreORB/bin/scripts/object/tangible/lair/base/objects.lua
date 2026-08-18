@@ -42,7 +42,7 @@
 
 
 object_tangible_lair_base_shared_antpile_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_antpile_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_antpile_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_antpile_dark.apt",
@@ -101,7 +101,7 @@ object_tangible_lair_base_shared_antpile_dark = SharedTangibleObjectTemplate:new
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_antpile_dark, "object/tangible/lair/base/shared_antpile_dark.iff")
 
 object_tangible_lair_base_shared_antpile_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_antpile_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_antpile_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_antpile_light.apt",
@@ -160,7 +160,7 @@ object_tangible_lair_base_shared_antpile_light = SharedTangibleObjectTemplate:ne
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_antpile_light, "object/tangible/lair/base/shared_antpile_light.iff")
 
 object_tangible_lair_base_shared_bramble_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_bramble_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_bramble_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bramble.apt",
@@ -219,7 +219,7 @@ object_tangible_lair_base_shared_bramble_dark = SharedTangibleObjectTemplate:new
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_bramble_dark, "object/tangible/lair/base/shared_bramble_dark.iff")
 
 object_tangible_lair_base_shared_bramble_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_bramble_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_bramble_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bramble_light.apt",
@@ -278,7 +278,7 @@ object_tangible_lair_base_shared_bramble_light = SharedTangibleObjectTemplate:ne
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_bramble_light, "object/tangible/lair/base/shared_bramble_light.iff")
 
 object_tangible_lair_base_shared_cave_small_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_cave_small_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_cave_small_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_cave_small.apt",
@@ -337,7 +337,7 @@ object_tangible_lair_base_shared_cave_small_dark = SharedTangibleObjectTemplate:
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_cave_small_dark, "object/tangible/lair/base/shared_cave_small_dark.iff")
 
 object_tangible_lair_base_shared_cave_small_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_cave_small_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_cave_small_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_cave_small_light.apt",
@@ -396,7 +396,7 @@ object_tangible_lair_base_shared_cave_small_light = SharedTangibleObjectTemplate
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_cave_small_light, "object/tangible/lair/base/shared_cave_small_light.iff")
 
 object_tangible_lair_base_shared_earthmound_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_earthmound_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_earthmound_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_earthmound_dark.apt",
@@ -455,7 +455,7 @@ object_tangible_lair_base_shared_earthmound_dark = SharedTangibleObjectTemplate:
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_earthmound_dark, "object/tangible/lair/base/shared_earthmound_dark.iff")
 
 object_tangible_lair_base_shared_earthmound_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_earthmound_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_earthmound_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_earthmound_light.apt",
@@ -514,7 +514,7 @@ object_tangible_lair_base_shared_earthmound_light = SharedTangibleObjectTemplate
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_earthmound_light, "object/tangible/lair/base/shared_earthmound_light.iff")
 
 object_tangible_lair_base_shared_lair_base = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/defaultappearance.apt",
@@ -573,7 +573,7 @@ object_tangible_lair_base_shared_lair_base = SharedTangibleObjectTemplate:new {
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base, "object/tangible/lair/base/shared_lair_base.iff")
 
 object_tangible_lair_base_shared_lair_base_cave_griffon_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_cave_griffon_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_cave_griffon_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_dark.apt",
@@ -632,7 +632,7 @@ object_tangible_lair_base_shared_lair_base_cave_griffon_dark = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_cave_griffon_dark, "object/tangible/lair/base/shared_lair_base_cave_griffon_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_cave_griffon_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_cave_griffon_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_cave_griffon_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_dark.apt",
@@ -691,7 +691,7 @@ object_tangible_lair_base_shared_lair_base_cave_griffon_light = SharedTangibleOb
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_cave_griffon_light, "object/tangible/lair/base/shared_lair_base_cave_griffon_light.iff")
 
 object_tangible_lair_base_shared_lair_base_cave_lion_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_cave_lion_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_cave_lion_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_dark.apt",
@@ -750,7 +750,7 @@ object_tangible_lair_base_shared_lair_base_cave_lion_dark = SharedTangibleObject
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_cave_lion_dark, "object/tangible/lair/base/shared_lair_base_cave_lion_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_cave_lion_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_cave_lion_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_cave_lion_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_dark.apt",
@@ -809,7 +809,7 @@ object_tangible_lair_base_shared_lair_base_cave_lion_light = SharedTangibleObjec
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_cave_lion_light, "object/tangible/lair/base/shared_lair_base_cave_lion_light.iff")
 
 object_tangible_lair_base_shared_lair_base_crevice_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_crevice_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_crevice_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_dark.apt",
@@ -868,7 +868,7 @@ object_tangible_lair_base_shared_lair_base_crevice_dark = SharedTangibleObjectTe
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_crevice_dark, "object/tangible/lair/base/shared_lair_base_crevice_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_crevice_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_crevice_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_crevice_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_dark.apt",
@@ -927,7 +927,7 @@ object_tangible_lair_base_shared_lair_base_crevice_light = SharedTangibleObjectT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_crevice_light, "object/tangible/lair/base/shared_lair_base_crevice_light.iff")
 
 object_tangible_lair_base_shared_lair_base_den_earthen_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_den_earthen_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_den_earthen_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_earthmound_dark.apt",
@@ -986,7 +986,7 @@ object_tangible_lair_base_shared_lair_base_den_earthen_dark = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_den_earthen_dark, "object/tangible/lair/base/shared_lair_base_den_earthen_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_den_earthen_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_den_earthen_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_den_earthen_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_earthmound_light.apt",
@@ -1045,7 +1045,7 @@ object_tangible_lair_base_shared_lair_base_den_earthen_light = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_den_earthen_light, "object/tangible/lair/base/shared_lair_base_den_earthen_light.iff")
 
 object_tangible_lair_base_shared_lair_base_hovel = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_hovel.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_hovel.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_tato_sandstone_hovel_s01.apt",
@@ -1104,7 +1104,7 @@ object_tangible_lair_base_shared_lair_base_hovel = SharedTangibleObjectTemplate:
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_hovel, "object/tangible/lair/base/shared_lair_base_hovel.iff")
 
 object_tangible_lair_base_shared_lair_base_imperial_guard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_imperial_guard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_imperial_guard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/mun_all_military_base_lookout_s01.apt",
@@ -1163,7 +1163,7 @@ object_tangible_lair_base_shared_lair_base_imperial_guard = SharedTangibleObject
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_imperial_guard, "object/tangible/lair/base/shared_lair_base_imperial_guard.iff")
 
 object_tangible_lair_base_shared_lair_base_mound_bramble_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_mound_bramble_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_mound_bramble_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bramble.apt",
@@ -1222,7 +1222,7 @@ object_tangible_lair_base_shared_lair_base_mound_bramble_dark = SharedTangibleOb
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_mound_bramble_dark, "object/tangible/lair/base/shared_lair_base_mound_bramble_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_mound_bramble_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_mound_bramble_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_mound_bramble_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bramble_tatt.apt",
@@ -1281,7 +1281,7 @@ object_tangible_lair_base_shared_lair_base_mound_bramble_light = SharedTangibleO
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_mound_bramble_light, "object/tangible/lair/base/shared_lair_base_mound_bramble_light.iff")
 
 object_tangible_lair_base_shared_lair_base_mound_insect_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_mound_insect_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_mound_insect_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_antpile_dark.apt",
@@ -1340,7 +1340,7 @@ object_tangible_lair_base_shared_lair_base_mound_insect_dark = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_mound_insect_dark, "object/tangible/lair/base/shared_lair_base_mound_insect_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_mound_insect_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_mound_insect_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_mound_insect_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_antpile_light.apt",
@@ -1399,7 +1399,7 @@ object_tangible_lair_base_shared_lair_base_mound_insect_light = SharedTangibleOb
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_mound_insect_light, "object/tangible/lair/base/shared_lair_base_mound_insect_light.iff")
 
 object_tangible_lair_base_shared_lair_base_nest_ground_lg_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_nest_ground_lg_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_nest_ground_lg_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_tree_sm.apt",
@@ -1458,7 +1458,7 @@ object_tangible_lair_base_shared_lair_base_nest_ground_lg_dark = SharedTangibleO
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_nest_ground_lg_dark, "object/tangible/lair/base/shared_lair_base_nest_ground_lg_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_nest_ground_lg_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_nest_ground_lg_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_nest_ground_lg_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_tree.apt",
@@ -1517,7 +1517,7 @@ object_tangible_lair_base_shared_lair_base_nest_ground_lg_light = SharedTangible
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_nest_ground_lg_light, "object/tangible/lair/base/shared_lair_base_nest_ground_lg_light.iff")
 
 object_tangible_lair_base_shared_lair_base_nest_tree_lg_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_nest_tree_lg_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_nest_tree_lg_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_tree_sm.apt",
@@ -1576,7 +1576,7 @@ object_tangible_lair_base_shared_lair_base_nest_tree_lg_dark = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_nest_tree_lg_dark, "object/tangible/lair/base/shared_lair_base_nest_tree_lg_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_nest_tree_lg_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_nest_tree_lg_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_nest_tree_lg_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_tree_sm.apt",
@@ -1635,7 +1635,7 @@ object_tangible_lair_base_shared_lair_base_nest_tree_lg_light = SharedTangibleOb
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_nest_tree_lg_light, "object/tangible/lair/base/shared_lair_base_nest_tree_lg_light.iff")
 
 object_tangible_lair_base_shared_lair_base_rancor_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_rancor_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_rancor_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_dark.apt",
@@ -1694,7 +1694,7 @@ object_tangible_lair_base_shared_lair_base_rancor_dark = SharedTangibleObjectTem
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_rancor_dark, "object/tangible/lair/base/shared_lair_base_rancor_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_rancor_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_rancor_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_rancor_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_light.apt",
@@ -1753,7 +1753,7 @@ object_tangible_lair_base_shared_lair_base_rancor_light = SharedTangibleObjectTe
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_rancor_light, "object/tangible/lair/base/shared_lair_base_rancor_light.iff")
 
 object_tangible_lair_base_shared_lair_base_trash_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_trash_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_trash_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_trash_dark.apt",
@@ -1812,7 +1812,7 @@ object_tangible_lair_base_shared_lair_base_trash_dark = SharedTangibleObjectTemp
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_trash_dark, "object/tangible/lair/base/shared_lair_base_trash_dark.iff")
 
 object_tangible_lair_base_shared_lair_base_trash_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_trash_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_lair_base_trash_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_dark.apt",
@@ -1871,7 +1871,7 @@ object_tangible_lair_base_shared_lair_base_trash_light = SharedTangibleObjectTem
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_lair_base_trash_light, "object/tangible/lair/base/shared_lair_base_trash_light.iff")
 
 object_tangible_lair_base_shared_nest_tree = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_nest_tree.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_nest_tree.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_tree.apt",
@@ -1930,7 +1930,7 @@ object_tangible_lair_base_shared_nest_tree = SharedTangibleObjectTemplate:new {
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_nest_tree, "object/tangible/lair/base/shared_nest_tree.iff")
 
 object_tangible_lair_base_shared_objective_banner_corellia = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_corellia.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_corellia.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_corl_banner_govt_tall.apt",
@@ -1989,7 +1989,7 @@ object_tangible_lair_base_shared_objective_banner_corellia = SharedTangibleObjec
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_banner_corellia, "object/tangible/lair/base/shared_objective_banner_corellia.iff")
 
 object_tangible_lair_base_shared_objective_banner_generic_1 = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_generic_1.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_generic_1.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_all_banner_generic_s01.apt",
@@ -2048,7 +2048,7 @@ object_tangible_lair_base_shared_objective_banner_generic_1 = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_banner_generic_1, "object/tangible/lair/base/shared_objective_banner_generic_1.iff")
 
 object_tangible_lair_base_shared_objective_banner_generic_2 = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_generic_2.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_generic_2.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_all_banner_generic_s02.apt",
@@ -2107,7 +2107,7 @@ object_tangible_lair_base_shared_objective_banner_generic_2 = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_banner_generic_2, "object/tangible/lair/base/shared_objective_banner_generic_2.iff")
 
 object_tangible_lair_base_shared_objective_banner_imperial = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_imperial.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_imperial.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_all_impl_banner_freestand_s01.apt",
@@ -2166,7 +2166,7 @@ object_tangible_lair_base_shared_objective_banner_imperial = SharedTangibleObjec
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_banner_imperial, "object/tangible/lair/base/shared_objective_banner_imperial.iff")
 
 object_tangible_lair_base_shared_objective_banner_rebel = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_rebel.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_rebel.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_all_rebl_banner_freestand_s01.apt",
@@ -2225,7 +2225,7 @@ object_tangible_lair_base_shared_objective_banner_rebel = SharedTangibleObjectTe
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_banner_rebel, "object/tangible/lair/base/shared_objective_banner_rebel.iff")
 
 object_tangible_lair_base_shared_objective_banner_tatooine = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_tatooine.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_banner_tatooine.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_all_tato_banner_freestand_s01.apt",
@@ -2284,7 +2284,7 @@ object_tangible_lair_base_shared_objective_banner_tatooine = SharedTangibleObjec
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_banner_tatooine, "object/tangible/lair/base/shared_objective_banner_tatooine.iff")
 
 object_tangible_lair_base_shared_objective_dantari_fire_pit = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_dantari_fire_pit.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_dantari_fire_pit.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_dant_fire_pit.apt",
@@ -2343,7 +2343,7 @@ object_tangible_lair_base_shared_objective_dantari_fire_pit = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_dantari_fire_pit, "object/tangible/lair/base/shared_objective_dantari_fire_pit.iff")
 
 object_tangible_lair_base_shared_objective_dantari_monolith = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_dantari_monolith.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_dantari_monolith.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_dant_totem_pole.apt",
@@ -2402,7 +2402,7 @@ object_tangible_lair_base_shared_objective_dantari_monolith = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_dantari_monolith, "object/tangible/lair/base/shared_objective_dantari_monolith.iff")
 
 object_tangible_lair_base_shared_objective_data_terminal = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_data_terminal.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_data_terminal.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/frn_all_data_terminal_free_s1.apt",
@@ -2461,7 +2461,7 @@ object_tangible_lair_base_shared_objective_data_terminal = SharedTangibleObjectT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_data_terminal, "object/tangible/lair/base/shared_objective_data_terminal.iff")
 
 object_tangible_lair_base_shared_objective_gungan_statue = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_gungan_statue.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_gungan_statue.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_nboo_gungan_statue_s03.apt",
@@ -2520,7 +2520,7 @@ object_tangible_lair_base_shared_objective_gungan_statue = SharedTangibleObjectT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_gungan_statue, "object/tangible/lair/base/shared_objective_gungan_statue.iff")
 
 object_tangible_lair_base_shared_objective_main_terminal = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_main_terminal.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_main_terminal.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/frn_all_data_terminal_free_s2.apt",
@@ -2579,7 +2579,7 @@ object_tangible_lair_base_shared_objective_main_terminal = SharedTangibleObjectT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_main_terminal, "object/tangible/lair/base/shared_objective_main_terminal.iff")
 
 object_tangible_lair_base_shared_objective_mts_clan_monolith = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_mts_clan_monolith.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_mts_clan_monolith.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_dath_mtn_clan_pillar_s01.apt",
@@ -2638,7 +2638,7 @@ object_tangible_lair_base_shared_objective_mts_clan_monolith = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_mts_clan_monolith, "object/tangible/lair/base/shared_objective_mts_clan_monolith.iff")
 
 object_tangible_lair_base_shared_objective_power_generator = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_power_generator.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_power_generator.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_corl_power_transformer_s01.apt",
@@ -2697,7 +2697,7 @@ object_tangible_lair_base_shared_objective_power_generator = SharedTangibleObjec
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_power_generator, "object/tangible/lair/base/shared_objective_power_generator.iff")
 
 object_tangible_lair_base_shared_objective_power_node = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_power_node.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_power_node.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_corl_power_bubble_node.apt",
@@ -2756,7 +2756,7 @@ object_tangible_lair_base_shared_objective_power_node = SharedTangibleObjectTemp
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_power_node, "object/tangible/lair/base/shared_objective_power_node.iff")
 
 object_tangible_lair_base_shared_objective_power_transformer = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_objective_power_transformer.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_objective_power_transformer.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/thm_corl_power_transformer_s02.apt",
@@ -2815,7 +2815,7 @@ object_tangible_lair_base_shared_objective_power_transformer = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_objective_power_transformer, "object/tangible/lair/base/shared_objective_power_transformer.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones.apt",
@@ -2874,7 +2874,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones = SharedTangibleObjectTempla
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones, "object/tangible/lair/base/shared_poi_all_lair_bones.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones.apt",
@@ -2933,7 +2933,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_evil_fire_green = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_bones_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones.apt",
@@ -2992,7 +2992,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_evil_fire_red = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_bones_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones.apt",
@@ -3051,7 +3051,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_evil_fire_small = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_bones_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones.apt",
@@ -3110,7 +3110,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_fog_gray = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_bones_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones.apt",
@@ -3169,7 +3169,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_fog_green = SharedTangibleOb
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_fog_green, "object/tangible/lair/base/shared_poi_all_lair_bones_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones.apt",
@@ -3228,7 +3228,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_fog_mustard = SharedTangible
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_bones_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones.apt",
@@ -3287,7 +3287,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_fog_red = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_fog_red, "object/tangible/lair/base/shared_poi_all_lair_bones_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones_large.apt",
@@ -3346,7 +3346,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_large = SharedTangibleObject
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_large, "object/tangible/lair/base/shared_poi_all_lair_bones_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones_large.apt",
@@ -3405,7 +3405,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_large_evil_fire_green = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_bones_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones_large.apt",
@@ -3464,7 +3464,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_large_evil_fire_red = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_bones_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones_large.apt",
@@ -3523,7 +3523,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_large_evil_fire_small = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_bones_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones_large.apt",
@@ -3582,7 +3582,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_gray = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones_large.apt",
@@ -3641,7 +3641,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_green = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones_large.apt",
@@ -3700,7 +3700,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_mustard = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_bones_large.apt",
@@ -3759,7 +3759,7 @@ object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_red = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_bones_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_bones_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_large.apt",
@@ -3818,7 +3818,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_large = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_large, "object/tangible/lair/base/shared_poi_all_lair_brambles_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_large.apt",
@@ -3877,7 +3877,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_large_evil_fire_green = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_brambles_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_large.apt",
@@ -3936,7 +3936,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_large_evil_fire_red = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_brambles_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_large.apt",
@@ -3995,7 +3995,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_large_evil_fire_small = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_brambles_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_large.apt",
@@ -4054,7 +4054,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog = SharedTangibl
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog, "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_large.apt",
@@ -4113,7 +4113,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_gray = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_large.apt",
@@ -4172,7 +4172,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_green = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_large.apt",
@@ -4231,7 +4231,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_mustard = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_large.apt",
@@ -4290,7 +4290,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_red = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_brambles_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_small.apt",
@@ -4349,7 +4349,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_small = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_small, "object/tangible/lair/base/shared_poi_all_lair_brambles_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_small.apt",
@@ -4408,7 +4408,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_small_evil_fire_green = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_brambles_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_small.apt",
@@ -4467,7 +4467,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_small_evil_fire_red = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_brambles_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_small.apt",
@@ -4526,7 +4526,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_small_evil_fire_small = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_brambles_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_small.apt",
@@ -4585,7 +4585,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_gray = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_small.apt",
@@ -4644,7 +4644,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_green = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_small.apt",
@@ -4703,7 +4703,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_mustard = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_brambles_small.apt",
@@ -4762,7 +4762,7 @@ object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_red = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_brambles_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_brambles_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_large.apt",
@@ -4821,7 +4821,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_large = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_large, "object/tangible/lair/base/shared_poi_all_lair_dead_log_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_large.apt",
@@ -4880,7 +4880,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_large_evil_fire_green = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_large.apt",
@@ -4939,7 +4939,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_large_evil_fire_red = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_large.apt",
@@ -4998,7 +4998,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_large_evil_fire_small = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_large.apt",
@@ -5057,7 +5057,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_gray = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_large.apt",
@@ -5116,7 +5116,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_green = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_large.apt",
@@ -5175,7 +5175,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_mustard = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_large.apt",
@@ -5234,7 +5234,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_red = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_dead_log_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_small.apt",
@@ -5293,7 +5293,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_small = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_small, "object/tangible/lair/base/shared_poi_all_lair_dead_log_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_small.apt",
@@ -5352,7 +5352,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_small_evil_fire_green = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_small.apt",
@@ -5411,7 +5411,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_small_evil_fire_red = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_small.apt",
@@ -5470,7 +5470,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_small_evil_fire_small = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_small.apt",
@@ -5529,7 +5529,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_gray = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_small.apt",
@@ -5588,7 +5588,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_green = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_small.apt",
@@ -5647,7 +5647,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_mustard = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_dead_log_small.apt",
@@ -5706,7 +5706,7 @@ object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_red = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_dead_log_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_dead_log_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_large.apt",
@@ -5765,7 +5765,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_large = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_large, "object/tangible/lair/base/shared_poi_all_lair_garbage_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_large.apt",
@@ -5824,7 +5824,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_large_evil_fire_green = Sh
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_garbage_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_large.apt",
@@ -5883,7 +5883,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_large_evil_fire_red = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_garbage_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_large.apt",
@@ -5942,7 +5942,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_large_evil_fire_small = Sh
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_garbage_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_large.apt",
@@ -6001,7 +6001,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_gray = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_large.apt",
@@ -6060,7 +6060,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_green = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_large.apt",
@@ -6119,7 +6119,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_mustard = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_large.apt",
@@ -6178,7 +6178,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_red = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_garbage_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_small.apt",
@@ -6237,7 +6237,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_small = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_small, "object/tangible/lair/base/shared_poi_all_lair_garbage_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_small.apt",
@@ -6296,7 +6296,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_small_evil_fire_green = Sh
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_garbage_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_small.apt",
@@ -6355,7 +6355,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_small_evil_fire_red = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_garbage_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_small.apt",
@@ -6414,7 +6414,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_small_evil_fire_small = Sh
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_garbage_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_small.apt",
@@ -6473,7 +6473,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_gray = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_small.apt",
@@ -6532,7 +6532,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_green = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_small.apt",
@@ -6591,7 +6591,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_mustard = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_garbage_small.apt",
@@ -6650,7 +6650,7 @@ object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_red = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_garbage_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_garbage_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_large.apt",
@@ -6709,7 +6709,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_large = SharedTangibleO
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_large, "object/tangible/lair/base/shared_poi_all_lair_insecthill_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_large.apt",
@@ -6768,7 +6768,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_large_evil_fire_green =
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_large.apt",
@@ -6827,7 +6827,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_large_evil_fire_red = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_large.apt",
@@ -6886,7 +6886,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_large_evil_fire_small =
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_large.apt",
@@ -6945,7 +6945,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_gray = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_large.apt",
@@ -7004,7 +7004,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_green = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_large.apt",
@@ -7063,7 +7063,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_mustard = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_large.apt",
@@ -7122,7 +7122,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_red = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_insecthill_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_small.apt",
@@ -7181,7 +7181,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_small = SharedTangibleO
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_small, "object/tangible/lair/base/shared_poi_all_lair_insecthill_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_small.apt",
@@ -7240,7 +7240,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_small_evil_fire_green =
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_small.apt",
@@ -7299,7 +7299,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_small_evil_fire_red = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_small.apt",
@@ -7358,7 +7358,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_small_evil_fire_small =
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_small.apt",
@@ -7417,7 +7417,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_gray = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_small.apt",
@@ -7476,7 +7476,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_green = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_small.apt",
@@ -7535,7 +7535,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_mustard = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_insecthill_small.apt",
@@ -7594,7 +7594,7 @@ object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_red = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_insecthill_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_insecthill_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_large.apt",
@@ -7653,7 +7653,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_large = SharedTangibleObjectT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_large, "object/tangible/lair/base/shared_poi_all_lair_leaf_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_large.apt",
@@ -7712,7 +7712,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_large_evil_fire_green = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_leaf_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_large.apt",
@@ -7771,7 +7771,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_large_evil_fire_red = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_leaf_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_large.apt",
@@ -7830,7 +7830,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_large_evil_fire_small = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_leaf_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_large.apt",
@@ -7889,7 +7889,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_gray = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_large.apt",
@@ -7948,7 +7948,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_green = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_large.apt",
@@ -8007,7 +8007,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_mustard = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_large.apt",
@@ -8066,7 +8066,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_red = SharedTangibl
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_leaf_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_medium = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_medium.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_medium.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_small.apt",
@@ -8125,7 +8125,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_medium = SharedTangibleObject
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_medium, "object/tangible/lair/base/shared_poi_all_lair_leaf_medium.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_small.apt",
@@ -8184,7 +8184,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_small = SharedTangibleObjectT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_small, "object/tangible/lair/base/shared_poi_all_lair_leaf_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_small.apt",
@@ -8243,7 +8243,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_small_evil_fire_green = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_leaf_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_small.apt",
@@ -8302,7 +8302,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_small_evil_fire_red = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_leaf_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_small.apt",
@@ -8361,7 +8361,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_small_evil_fire_small = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_leaf_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_small.apt",
@@ -8420,7 +8420,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_gray = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_small.apt",
@@ -8479,7 +8479,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_green = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_small.apt",
@@ -8538,7 +8538,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_mustard = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_leaf_small.apt",
@@ -8597,7 +8597,7 @@ object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_red = SharedTangibl
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_leaf_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_leaf_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_large.apt",
@@ -8656,7 +8656,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_large = SharedTangibleObject
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_large, "object/tangible/lair/base/shared_poi_all_lair_mound_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_large.apt",
@@ -8715,7 +8715,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_large_evil_fire_green = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_mound_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_large.apt",
@@ -8774,7 +8774,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_large_evil_fire_red = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_mound_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_large.apt",
@@ -8833,7 +8833,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_large_evil_fire_small = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_mound_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_large.apt",
@@ -8892,7 +8892,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_gray = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_large.apt",
@@ -8951,7 +8951,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_green = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_large.apt",
@@ -9010,7 +9010,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_mustard = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_large.apt",
@@ -9069,7 +9069,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_red = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_mound_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_small.apt",
@@ -9128,7 +9128,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_small = SharedTangibleObject
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_small, "object/tangible/lair/base/shared_poi_all_lair_mound_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_small.apt",
@@ -9187,7 +9187,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_small_evil_fire_green = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_mound_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_small.apt",
@@ -9246,7 +9246,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_small_evil_fire_red = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_mound_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_small.apt",
@@ -9305,7 +9305,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_small_evil_fire_small = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_mound_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_small.apt",
@@ -9364,7 +9364,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_gray = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_small.apt",
@@ -9423,7 +9423,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_green = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_small.apt",
@@ -9482,7 +9482,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_mustard = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_mound_small.apt",
@@ -9541,7 +9541,7 @@ object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_red = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_mound_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_mound_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_large.apt",
@@ -9600,7 +9600,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_large = SharedTangibleObjectT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_large, "object/tangible/lair/base/shared_poi_all_lair_nest_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_large.apt",
@@ -9659,7 +9659,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_large_evil_fire_green = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_nest_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_large.apt",
@@ -9718,7 +9718,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_large_evil_fire_red = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_nest_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_large.apt",
@@ -9777,7 +9777,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_large_evil_fire_small = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_nest_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_large.apt",
@@ -9836,7 +9836,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_gray = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_large.apt",
@@ -9895,7 +9895,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_green = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_large.apt",
@@ -9954,7 +9954,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_mustard = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_large.apt",
@@ -10013,7 +10013,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_red = SharedTangibl
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_nest_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_small.apt",
@@ -10072,7 +10072,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_small = SharedTangibleObjectT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_small, "object/tangible/lair/base/shared_poi_all_lair_nest_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_small.apt",
@@ -10131,7 +10131,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_small_evil_fire_green = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_nest_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_small.apt",
@@ -10190,7 +10190,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_small_evil_fire_red = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_nest_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_small.apt",
@@ -10249,7 +10249,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_small_evil_fire_small = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_nest_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_small.apt",
@@ -10308,7 +10308,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_gray = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_small.apt",
@@ -10367,7 +10367,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_green = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_small.apt",
@@ -10426,7 +10426,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_mustard = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_nest_small.apt",
@@ -10485,7 +10485,7 @@ object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_red = SharedTangibl
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_nest_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_nest_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_large.apt",
@@ -10544,7 +10544,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large = SharedTangibl
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_large.apt",
@@ -10603,7 +10603,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_evil_fire_green
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_large.apt",
@@ -10662,7 +10662,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_evil_fire_red =
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_large.apt",
@@ -10721,7 +10721,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_evil_fire_small
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_large.apt",
@@ -10780,7 +10780,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_gray = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_large.apt",
@@ -10839,7 +10839,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_green = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_large.apt",
@@ -10898,7 +10898,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_mustard = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_large.apt",
@@ -10957,7 +10957,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_red = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_small.apt",
@@ -11016,7 +11016,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small = SharedTangibl
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_small.apt",
@@ -11075,7 +11075,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_evil_fire_green
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_small.apt",
@@ -11134,7 +11134,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_evil_fire_red =
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_small.apt",
@@ -11193,7 +11193,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_evil_fire_small
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_small.apt",
@@ -11252,7 +11252,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_gray = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_small.apt",
@@ -11311,7 +11311,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_green = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_small.apt",
@@ -11370,7 +11370,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_mustard = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rock_shelter_small.apt",
@@ -11429,7 +11429,7 @@ object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_red = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rock_shelter_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_rock_shelter_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_large.apt",
@@ -11488,7 +11488,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_large = SharedTangibleObject
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_large, "object/tangible/lair/base/shared_poi_all_lair_rocks_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_large.apt",
@@ -11547,7 +11547,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_large_evil_fire_green = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_rocks_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_large.apt",
@@ -11606,7 +11606,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_large_evil_fire_red = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_rocks_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_large.apt",
@@ -11665,7 +11665,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_large_evil_fire_small = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_rocks_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_large.apt",
@@ -11724,7 +11724,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_gray = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_large.apt",
@@ -11783,7 +11783,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_green = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_large.apt",
@@ -11842,7 +11842,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_mustard = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_large.apt",
@@ -11901,7 +11901,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_red = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_rocks_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_small.apt",
@@ -11960,7 +11960,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_small = SharedTangibleObject
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_small, "object/tangible/lair/base/shared_poi_all_lair_rocks_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_small.apt",
@@ -12019,7 +12019,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_small_evil_fire_green = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_rocks_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_small.apt",
@@ -12078,7 +12078,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_small_evil_fire_red = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_rocks_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_small.apt",
@@ -12137,7 +12137,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_small_evil_fire_small = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_rocks_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_small.apt",
@@ -12196,7 +12196,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_gray = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_small.apt",
@@ -12255,7 +12255,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_green = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_small.apt",
@@ -12314,7 +12314,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_mustard = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rocks_small.apt",
@@ -12373,7 +12373,7 @@ object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_red = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_rocks_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_rocks_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_large.apt",
@@ -12432,7 +12432,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_large = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_large, "object/tangible/lair/base/shared_poi_all_lair_thicket_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_large.apt",
@@ -12491,7 +12491,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_gray = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_gray, "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_large.apt",
@@ -12550,7 +12550,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_green = Sh
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_large.apt",
@@ -12609,7 +12609,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_red = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_large.apt",
@@ -12668,7 +12668,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_small = Sh
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_thicket_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_large.apt",
@@ -12727,7 +12727,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_gray = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_large.apt",
@@ -12786,7 +12786,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_green = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_large.apt",
@@ -12845,7 +12845,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_mustard = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_large.apt",
@@ -12904,7 +12904,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_red = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_thicket_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_small.apt",
@@ -12963,7 +12963,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_small = SharedTangibleObje
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_small, "object/tangible/lair/base/shared_poi_all_lair_thicket_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_small.apt",
@@ -13022,7 +13022,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_small_evil_fire_green = Sh
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_thicket_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_small.apt",
@@ -13081,7 +13081,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_small_evil_fire_red = Shar
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_thicket_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_small.apt",
@@ -13140,7 +13140,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_small_evil_fire_small = Sh
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_thicket_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_small.apt",
@@ -13199,7 +13199,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_gray = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_small.apt",
@@ -13258,7 +13258,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_green = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_small.apt",
@@ -13317,7 +13317,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_mustard = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_thicket_small.apt",
@@ -13376,7 +13376,7 @@ object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_red = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_thicket_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_thicket_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_large = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_large.apt",
@@ -13435,7 +13435,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_large = SharedTangibleObjec
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_large, "object/tangible/lair/base/shared_poi_all_lair_warren_large.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_large_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_large.apt",
@@ -13494,7 +13494,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_large_evil_fire_green = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_large_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_warren_large_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_large_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_large.apt",
@@ -13553,7 +13553,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_large_evil_fire_red = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_large_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_warren_large_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_large_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_large.apt",
@@ -13612,7 +13612,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_large_evil_fire_small = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_large_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_warren_large_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_large.apt",
@@ -13671,7 +13671,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_gray = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_large.apt",
@@ -13730,7 +13730,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_green = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_green, "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_large.apt",
@@ -13789,7 +13789,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_mustard = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_large.apt",
@@ -13848,7 +13848,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_red = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_large_fog_red, "object/tangible/lair/base/shared_poi_all_lair_warren_large_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_small.apt",
@@ -13907,7 +13907,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_small = SharedTangibleObjec
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_small, "object/tangible/lair/base/shared_poi_all_lair_warren_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_small_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_small.apt",
@@ -13966,7 +13966,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_small_evil_fire_green = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_small_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_warren_small_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_small_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_small.apt",
@@ -14025,7 +14025,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_small_evil_fire_red = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_small_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_warren_small_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_small_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_small.apt",
@@ -14084,7 +14084,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_small_evil_fire_small = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_small_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_warren_small_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_small.apt",
@@ -14143,7 +14143,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_gray = SharedTang
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_small.apt",
@@ -14202,7 +14202,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_green = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_green, "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_small.apt",
@@ -14261,7 +14261,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_mustard = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_warren_small.apt",
@@ -14320,7 +14320,7 @@ object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_red = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_warren_small_fog_red, "object/tangible/lair/base/shared_poi_all_lair_warren_small_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden.apt",
@@ -14379,7 +14379,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden = SharedTangibleObjectTempl
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden, "object/tangible/lair/base/shared_poi_all_lair_wooden.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden_destroyed.apt",
@@ -14438,7 +14438,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed = SharedTangibleO
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed, "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden_destroyed.apt",
@@ -14497,7 +14497,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_evil_fire_green =
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden_destroyed.apt",
@@ -14556,7 +14556,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_evil_fire_red = S
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden_destroyed.apt",
@@ -14615,7 +14615,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_evil_fire_small =
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden_destroyed.apt",
@@ -14674,7 +14674,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_gray = Shared
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden_destroyed.apt",
@@ -14733,7 +14733,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_green = Share
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_green, "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden_destroyed.apt",
@@ -14792,7 +14792,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_mustard = Sha
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden_destroyed.apt",
@@ -14851,7 +14851,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_red = SharedT
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_destroyed_fog_red, "object/tangible/lair/base/shared_poi_all_lair_wooden_destroyed_fog_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_evil_fire_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_evil_fire_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_evil_fire_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden.apt",
@@ -14910,7 +14910,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_evil_fire_green = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_evil_fire_green, "object/tangible/lair/base/shared_poi_all_lair_wooden_evil_fire_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_evil_fire_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_evil_fire_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_evil_fire_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden.apt",
@@ -14969,7 +14969,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_evil_fire_red = SharedTangi
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_evil_fire_red, "object/tangible/lair/base/shared_poi_all_lair_wooden_evil_fire_red.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_evil_fire_small = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_evil_fire_small.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_evil_fire_small.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden.apt",
@@ -15028,7 +15028,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_evil_fire_small = SharedTan
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_evil_fire_small, "object/tangible/lair/base/shared_poi_all_lair_wooden_evil_fire_small.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_fog_gray = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_gray.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_gray.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden.apt",
@@ -15087,7 +15087,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_fog_gray = SharedTangibleOb
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_fog_gray, "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_gray.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_fog_green = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_green.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_green.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden.apt",
@@ -15146,7 +15146,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_fog_green = SharedTangibleO
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_fog_green, "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_green.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_fog_mustard = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_mustard.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_mustard.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden.apt",
@@ -15205,7 +15205,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_fog_mustard = SharedTangibl
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_fog_mustard, "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_mustard.iff")
 
 object_tangible_lair_base_shared_poi_all_lair_wooden_fog_red = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_red.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_red.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_wooden.apt",
@@ -15264,7 +15264,7 @@ object_tangible_lair_base_shared_poi_all_lair_wooden_fog_red = SharedTangibleObj
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_poi_all_lair_wooden_fog_red, "object/tangible/lair/base/shared_poi_all_lair_wooden_fog_red.iff")
 
 object_tangible_lair_base_shared_rancor_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_rancor_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_rancor_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_dark.apt",
@@ -15323,7 +15323,7 @@ object_tangible_lair_base_shared_rancor_dark = SharedTangibleObjectTemplate:new 
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_rancor_dark, "object/tangible/lair/base/shared_rancor_dark.iff")
 
 object_tangible_lair_base_shared_rancor_light = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_rancor_light.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_rancor_light.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_rancor_light.apt",
@@ -15382,7 +15382,7 @@ object_tangible_lair_base_shared_rancor_light = SharedTangibleObjectTemplate:new
 ObjectTemplates:addClientTemplate(object_tangible_lair_base_shared_rancor_light, "object/tangible/lair/base/shared_rancor_light.iff")
 
 object_tangible_lair_base_shared_trash_dark = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/lair/base/shared_trash_dark.iff"
+	clientTemplateFileName = "object/tangible/lair/base/shared_trash_dark.iff",
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/poi_all_lair_trash_dark.apt",

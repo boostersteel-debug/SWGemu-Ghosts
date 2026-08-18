@@ -267,6 +267,14 @@ void MissionManagerImplementation::handleMissionAccept(MissionTerminal* missionT
 				return;
 			} else {
 				addBountyHunterToPlayerBounty(targetID, player->getObjectID());
+
+				ManagedReference<CreatureObject*> target = server->getObject(targetID).castTo<CreatureObject*>();
+				if (target != nullptr) {
+					if (target->hasSkill("jedi_grand_master_master") || target->hasSkill("jedi_dark_lord_master"))
+						player->sendSystemMessage("\\#ff2020APEX TARGET WARNING: This contract is against a master Grand Jedi Master or Dark Jedi Lord. Come fully prepared.");
+					else if (target->hasSkill("jedi_grand_master_novice") || target->hasSkill("jedi_dark_lord_novice"))
+						player->sendSystemMessage("\\#ff9b20HIGH-RISK TARGET: If properly geared, this Jedi will be extremely difficult to defeat.");
+				}
 			}
 		}
 	}
@@ -541,6 +549,8 @@ void MissionManagerImplementation::populateMissionList(MissionTerminal* missionT
 void MissionManagerImplementation::randomizeGeneralTerminalMissions(CreatureObject* player, int counter, bool slicer) {
 	SceneObject* missionBag = player->getSlottedObject("mission_bag");
 	int bagSize = missionBag->getContainerObjectsSize();
+	PlayerObject* ghost = player->getPlayerObject();
+	bool customMission = ghost != nullptr && ghost->getScreenPlayData("player_mission_creator", "enabled") == "1";
 
 	for (int i = 0; i < bagSize; ++i) {
 		Reference<MissionObject*> mission = missionBag->getContainerObject(i).castTo<MissionObject*>( );
@@ -556,12 +566,14 @@ void MissionManagerImplementation::randomizeGeneralTerminalMissions(CreatureObje
 			randomizeGenericDeliverMission(player, mission, Factions::FACTIONNEUTRAL);
 		}
 
-		if (slicer) {
+		if (slicer && !customMission) {
 			mission->setRewardCredits(mission->getRewardCredits() * 1.5);
 		}
 
-		float cityBonus = 1.f + player->getSkillMod("private_spec_missions") / 100.f;
-		mission->setRewardCredits(mission->getRewardCredits() * cityBonus);
+		if (!customMission) {
+			float cityBonus = 1.f + player->getSkillMod("private_spec_missions") / 100.f;
+			mission->setRewardCredits(mission->getRewardCredits() * cityBonus);
+		}
 
 		mission->setRefreshCounter(counter, true);
 	}
@@ -599,6 +611,18 @@ void MissionManagerImplementation::randomizeArtisanTerminalMissions(CreatureObje
 void MissionManagerImplementation::randomizeEntertainerTerminalMissions(CreatureObject* player, int counter, bool slicer) {
 	SceneObject* missionBag = player->getSlottedObject("mission_bag");
 	int bagSize = missionBag->getContainerObjectsSize();
+	PlayerObject* ghost = player->getPlayerObject();
+	bool customMission = ghost != nullptr && ghost->getScreenPlayData("player_entertainer_mission_creator", "enabled") == "1";
+	uint32 customType = MissionTypes::DANCER;
+	int customReward = 100000;
+
+	if (customMission) {
+		if (ghost->getScreenPlayData("player_entertainer_mission_creator", "type") == "music")
+			customType = MissionTypes::MUSICIAN;
+
+		if (ghost->getScreenPlayData("player_entertainer_mission_creator", "duration") == "60")
+			customReward = 750000;
+	}
 
 	for (int i = 0; i < bagSize; ++i) {
 		Reference<MissionObject*> mission = missionBag->getContainerObject(i).castTo<MissionObject*>( );
@@ -608,18 +632,23 @@ void MissionManagerImplementation::randomizeEntertainerTerminalMissions(Creature
 		//Clear mission type before calling mission generators.
 		mission->setTypeCRC(0);
 
-		if (i < 25) {
+		if (customMission) {
+			randomizeGenericEntertainerMission(player, mission, Factions::FACTIONNEUTRAL, customType);
+			mission->setRewardCredits(customReward);
+		} else if (i < 25) {
 			randomizeGenericEntertainerMission(player, mission, Factions::FACTIONNEUTRAL, MissionTypes::DANCER);
 		} else if (i < 50) {
 			randomizeGenericEntertainerMission(player, mission, Factions::FACTIONNEUTRAL, MissionTypes::MUSICIAN);
 		}
 
-		if (slicer) {
+		if (slicer && !customMission) {
 			mission->setRewardCredits(mission->getRewardCredits() * 1.5);
 		}
 
-		float cityBonus = 1.f + player->getSkillMod("private_spec_missions") / 100.f;
-		mission->setRewardCredits(mission->getRewardCredits() * cityBonus);
+		if (!customMission) {
+			float cityBonus = 1.f + player->getSkillMod("private_spec_missions") / 100.f;
+			mission->setRewardCredits(mission->getRewardCredits() * cityBonus);
+		}
 
 		mission->setRefreshCounter(counter, true);
 	}
@@ -682,6 +711,8 @@ void MissionManagerImplementation::randomizeBountyTerminalMissions(CreatureObjec
 void MissionManagerImplementation::randomizeFactionTerminalMissions(CreatureObject* player, int counter, bool slicer, const uint32 faction) {
 	SceneObject* missionBag = player->getSlottedObject("mission_bag");
 	int bagSize = missionBag->getContainerObjectsSize();
+	PlayerObject* ghost = player->getPlayerObject();
+	bool customMission = ghost != nullptr && ghost->getScreenPlayData("player_mission_creator", "enabled") == "1";
 
 	int numberOfCraftingMissions = 0;
 	int numberOfReconMissions = 0;
@@ -716,12 +747,14 @@ void MissionManagerImplementation::randomizeFactionTerminalMissions(CreatureObje
 			}
 		}
 
-		if (slicer) {
+		if (slicer && !customMission) {
 			mission->setRewardCredits(mission->getRewardCredits() * 1.5);
 		}
 
-		float cityBonus = 1.f + player->getSkillMod("private_spec_missions") / 100.f;
-		mission->setRewardCredits(mission->getRewardCredits() * cityBonus);
+		if (!customMission) {
+			float cityBonus = 1.f + player->getSkillMod("private_spec_missions") / 100.f;
+			mission->setRewardCredits(mission->getRewardCredits() * cityBonus);
+		}
 
 		mission->setRefreshCounter(counter, true);
 	}
@@ -758,12 +791,17 @@ void MissionManagerImplementation::randomizeGenericDestroyMission(CreatureObject
 
 	int diffDisplay = difficultyLevel + 7;
 	PlayerObject* targetGhost = player->getPlayerObject();
+	bool customMission = targetGhost != nullptr && targetGhost->getScreenPlayData("player_mission_creator", "enabled") == "1";
 
 	String level = targetGhost->getScreenPlayData("mission_level_choice", "levelChoice");
 
   	int levelChoice = Integer::valueOf(level);
 
-	if (levelChoice > 0) 
+	if (customMission) {
+		levelChoice = Math::max(1, Math::min(250, Integer::valueOf(targetGhost->getScreenPlayData("player_mission_creator", "level"))));
+		difficultyLevel = levelChoice;
+		diffDisplay = levelChoice;
+	} else if (levelChoice > 0) 
 		diffDisplay += levelChoice;
 
 	else if (player->isGrouped())
@@ -771,7 +809,7 @@ void MissionManagerImplementation::randomizeGenericDestroyMission(CreatureObject
 	else
 		diffDisplay += playerLevel;
 
-	String dir = targetGhost->getScreenPlayData("mission_direction_choice", "directionChoice");
+	String dir = customMission ? targetGhost->getScreenPlayData("player_mission_creator", "direction") : targetGhost->getScreenPlayData("mission_direction_choice", "directionChoice");
   	float dirChoice = Float::valueOf(dir);
 
 	String building = lairTemplateObject->getMissionBuilding(difficulty);
@@ -801,7 +839,9 @@ void MissionManagerImplementation::randomizeGenericDestroyMission(CreatureObject
 		float direction = (float)System::random(360);
 
 		// Player direction choice -/+ 8 degrees deviation from center to spread out the lairs a bit. Any higher will change the direction diplayed on the client.
-		if (dirChoice > 0){
+		if (customMission && dirChoice > 0) {
+			direction = dirChoice;
+		} else if (dirChoice > 0) {
 			int dev = System::random(8);
 			int isMinus = System::random(100);
 
@@ -816,7 +856,7 @@ void MissionManagerImplementation::randomizeGenericDestroyMission(CreatureObject
 		}
 
 		// Start position, always based on "facing north"
-		int distance = System::random(1000) + 1000;
+		int distance = customMission ? 1500 : System::random(1000) + 1000;
 		float angleRads = direction * (M_PI / 180.0f);
 		float newAngle = angleRads + (M_PI / 2);
 		startPos.setX(player->getWorldPositionX() + (cos(newAngle) * distance)); // client has x/y inverted
@@ -859,7 +899,15 @@ void MissionManagerImplementation::randomizeGenericDestroyMission(CreatureObject
 	mission->setMissionTargetName("@lair_n:" + lairTemplateObject->getName());
 	mission->setTargetTemplate(templateObject);
 	mission->setTargetOptionalTemplate(lairTemplate);
-	mission->setRewardCredits(System::random(diffDisplay * 15) + (difficultyLevel * 375));
+	if (customMission) {
+		int reward = levelChoice < 10 ? levelChoice * 200 : 2000 + ((levelChoice - 10) * 998000) / 240;
+		String missionTypeChoice = targetGhost->getScreenPlayData("player_mission_creator", "type");
+		if (missionTypeChoice == "single")
+			reward = (reward * 3) / 4;
+		mission->setRewardCredits(Math::min(1000000, reward));
+	} else {
+		mission->setRewardCredits(System::random(diffDisplay * 15) + (difficultyLevel * 375));
+	}
 	mission->setMissionDifficulty(difficultyLevel, diffDisplay, difficulty);
 	mission->setSize(randomLairSpawn->getSize());
 	mission->setFaction(faction);
@@ -1779,6 +1827,34 @@ LairSpawn* MissionManagerImplementation::getRandomLairSpawn(CreatureObject* play
 		return nullptr;
 	}
 
+	// Player-created destroy missions may request an exact planet template. If
+	// the Lua state could not enumerate templates, enforce the selected single
+	// creature or nest/lair category here and choose a valid planet entry.
+	PlayerObject* customGhost = player->getPlayerObject();
+	if (type == MissionTypes::DESTROY && customGhost != nullptr && customGhost->getScreenPlayData("player_mission_creator", "enabled") == "1") {
+		String requestedTemplate = customGhost->getScreenPlayData("player_mission_creator", "template");
+		String requestedType = customGhost->getScreenPlayData("player_mission_creator", "type");
+		Vector<LairSpawn*> matchingSpawns;
+
+		for (int i = 0; i < availableLairList->size(); ++i) {
+			LairSpawn* spawn = availableLairList->get(i);
+			if (spawn == nullptr)
+				continue;
+
+			String templateName = spawn->getLairTemplateName();
+			if (!requestedTemplate.isEmpty() && templateName == requestedTemplate)
+				return spawn;
+
+			bool isSingle = templateName.contains("boss_01");
+			bool isNest = templateName.contains("_lair_") || templateName.contains("_nest_");
+			if (requestedTemplate.isEmpty() && ((requestedType == "single" && isSingle) || (requestedType == "nest" && isNest)))
+				matchingSpawns.add(spawn);
+		}
+
+		if (!matchingSpawns.isEmpty())
+			return matchingSpawns.get(System::random(matchingSpawns.size() - 1));
+	}
+
 	bool foundLair = false;
 	int counter = availableLairList->size();
 	int playerLevel = server->getPlayerManager()->calculatePlayerLevel(player);
@@ -2054,7 +2130,9 @@ bool MissionManagerImplementation::isBountyValidForPlayer(CreatureObject* player
 
 	float terminalVisibilityThreshold = VisibilityManager::instance()->getTerminalVisThreshold();
 
-	if (targetGhost->getVisibility() < terminalVisibilityThreshold && !targetGhost->hasPlayerBounty())
+	bool isApexJedi = creature->hasSkill("jedi_grand_master_master") || creature->hasSkill("jedi_dark_lord_master");
+
+	if (targetGhost->getVisibility() < terminalVisibilityThreshold && !targetGhost->hasPlayerBounty() && !isApexJedi)
 		return false;
 
 	auto playerGhost = player->getPlayerObject();
@@ -2289,6 +2367,12 @@ void MissionManagerImplementation::deactivateMissions(CreatureObject* player) {
 int MissionManagerImplementation::getRealBountyReward(CreatureObject* creo, PlayerBounty* bounty)  {
 	if (creo == nullptr || bounty == nullptr)
 		return 0;
+
+	if (creo->hasSkill("jedi_grand_master_master") || creo->hasSkill("jedi_dark_lord_master"))
+		return 10000000;
+
+	if (creo->hasSkill("jedi_grand_master_novice") || creo->hasSkill("jedi_dark_lord_novice"))
+		return 7000000;
 
 	if (System::getMiliTime() - bounty->getLastBountyDebuff() < playerBountyDebuffLength) {
 		ManagedReference<PlayerObject*> player = creo->getPlayerObject();

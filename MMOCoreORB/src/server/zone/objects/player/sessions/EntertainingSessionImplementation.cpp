@@ -904,7 +904,9 @@ void EntertainingSessionImplementation::activateEntertainerBuff(CreatureObject* 
 			return;
 
 		// Returns the Number of Minutes for the Buff Duration
-		float buffDuration = getEntertainerBuffDuration(creature, performanceType);
+		// Server tuning: entertainer performance buffs last four times their
+		// normally accumulated base duration.
+		float buffDuration = getEntertainerBuffDuration(creature, performanceType) * 4.0f;
 
 		if (buffDuration * 60 < 10.0f) { //10 sec minimum buff duration
 			return;
@@ -921,7 +923,9 @@ void EntertainingSessionImplementation::activateEntertainerBuff(CreatureObject* 
 		int campModTemp = 100;
 
 
-		float buffStrength = getEntertainerBuffStrength(creature, performanceType) / 100.0f;
+		// Server tuning: dancer and musician performance buffs provide four
+		// times their normally accumulated base strength.
+		float buffStrength = (getEntertainerBuffStrength(creature, performanceType) / 100.0f) * 4.0f;
 
 		if(buffStrength == 0)
 			return;

@@ -18,6 +18,9 @@
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/chat/ChatManager.h"
 #include "server/zone/objects/player/events/DisconnectClientEvent.h"
+#include "server/login/account/Account.h"
+#include "server/login/account/AccountManager.h"
+#include "server/zone/objects/player/events/RefreshAdminPermissionsTask.h"
 
 class SelectCharacterCallback : public MessageCallback {
 	uint64 characterID;
@@ -37,6 +40,25 @@ public:
 
 		if (ghost == nullptr) {
 			return;
+		}
+
+		// Keep the persisted character permission level in sync with the
+		// authoritative account permission. This also restores staff skills
+		// when an owner's existing character has lost its admin state.
+		// Refresh from the SQL account row associated with this authenticated
+		// zone session. The PlayerObject account reference can be stale or null
+		// while an existing character is being attached, which leaves the client
+		// without its administrator command list even when accounts.admin_level
+		// is correct.
+		ManagedReference<Account*> account = AccountManager::getAccount(client->getAccountID(), true);
+
+		if (account == nullptr)
+			account = ghost->getAccount();
+
+		if (account != nullptr && account->getAdminLevel() > 0) {
+			zoneServer->getPlayerManager()->updatePermissionLevel(player, account->getAdminLevel());
+		} else if (account != nullptr && ghost->getAdminLevel() != 0) {
+			zoneServer->getPlayerManager()->updatePermissionLevel(player, 0);
 		}
 
 		if (ghost->getAdminLevel() == 0 && (zoneServer->getConnectionCount() >= zoneServer->getServerCap())) {
@@ -140,6 +162,13 @@ public:
 		chatManager->loadMail(player);
 
 		ghost->notifyOnline();
+
+		// The client builds its slash-command table asynchronously while entering
+		// the world. Re-send staff abilities after that process has settled.
+		if (account != nullptr && account->getAdminLevel() > 0) {
+			Reference<RefreshAdminPermissionsTask*> refreshTask = new RefreshAdminPermissionsTask(player, account->getAdminLevel());
+			refreshTask->schedule(5 * 1000);
+		}
 
 		PlayerManager* playerManager = zoneServer->getPlayerManager();
 		playerManager->sendLoginMessage(player);

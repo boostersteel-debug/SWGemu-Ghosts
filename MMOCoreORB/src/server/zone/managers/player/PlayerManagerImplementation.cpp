@@ -2228,6 +2228,14 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 	int xp;
 	if (amount <= 0){
 		xp = playerObject->addExperience(xpType, amount);
+	} else if (xpType == "medical" ||
+		xpType == "entertainer_healing" ||
+		xpType == "resource_harvesting_inorganic" ||
+		xpType == "resource_harvesting_organic") {
+		// Four-times progression for medical/healing and surveying/resource
+		// harvesting experience. Keep this targeted so other XP rates retain
+		// their existing server multipliers.
+		xp = playerObject->addExperience(xpType, (int)(amount * 4.0f));
 	} else if (xpType == "imagedesigner" ||
 		xpType == "bio_engineer" ||
 		xpType == "bio_engineer_dna_harvesting" ||
@@ -2266,10 +2274,8 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 		xpType == "crafting_weapons_ranged" ||
 		xpType == "creaturehandler" ||
 		xpType == "dance" ||
-		xpType == "entertainer_healing" ||
 		xpType == "jedi_general" ||
 		xpType == "combat_jedi_novice" ||
-		xpType == "medical" ||
 		xpType == "merchant" ||
 		xpType == "music" ||
 		xpType == "pilot_general" ||
@@ -2280,8 +2286,6 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 		xpType == "prestige_pilot" ||
 		xpType == "prestige_rebel" ||
 		xpType == "ranger" ||
-		xpType == "resource_harvesting_inorganic" ||
-		xpType == "resource_harvesting_organic" ||
 		xpType == "reverse_engineering" ||
 		xpType == "scout" ||
 		xpType == "slicing" ||
@@ -3667,8 +3671,33 @@ void PlayerManagerImplementation::updatePermissionLevel(CreatureObject* targetPl
 			for (int i = 0; i < skillsToBeAdded->size(); ++i) {
 				const String& skill = skillsToBeAdded->get(i);
 				targetPlayer->sendSystemMessage("Staff skill granted: " + skill);
-				skillManager->awardSkill(skill, targetPlayer, false, true, true);
+				// Staff skills are godOnly. Bypass normal learning requirements so
+				// a missing admin ability cannot prevent admin_base from restoring it.
+				skillManager->awardSkill(skill, targetPlayer, false, true, true, true);
+
+				// An existing skill makes awardSkill return early, so also rebuild
+				// every transient ability supplied by that staff skill.
+				Skill* staffSkill = skillManager->getSkill(skill);
+				if (staffSkill != nullptr) {
+					auto abilities = staffSkill->getAbilities();
+					for (int j = 0; j < abilities->size(); ++j) {
+						const String& abilityName = abilities->get(j);
+
+						// Re-send every staff command after login even when it already
+						// exists in the server-side list. The SWG client maintains its own
+						// command table and otherwise reports valid commands as unknown.
+						if (targetPlayer->isOnline() && ghost->hasAbility(abilityName))
+							skillManager->removeAbility(ghost, abilityName, true);
+
+						skillManager->addAbility(ghost, abilityName, targetPlayer->isOnline());
+					}
+				}
 			}
+
+			// Keep the fundamental staff/God Mode invariant explicit.
+			if (targetPlayer->isOnline() && ghost->hasAbility("admin"))
+				skillManager->removeAbility(ghost, "admin", true);
+			skillManager->addAbility(ghost, "admin", targetPlayer->isOnline());
 		}
 	}
 
@@ -3682,7 +3711,9 @@ void PlayerManagerImplementation::updatePermissionName(CreatureObject* player, i
 	ghost->setPriviledgeFlag(priviledgeFlag);
 	//Send deltas
 	if (player->isOnline()) {
-		UnicodeString tag = permissionLevelList->getPermissionTag(permissionLevel);
+		// Staff status is private. Keep the permission level and privilege flag,
+		// but never append a visible staff tag to the character's world name.
+		UnicodeString tag = "";
 
 		TangibleObjectDeltaMessage3* tanod3 = new TangibleObjectDeltaMessage3(player);
 		tanod3->updateCustomName(player->getDisplayedName(), tag);

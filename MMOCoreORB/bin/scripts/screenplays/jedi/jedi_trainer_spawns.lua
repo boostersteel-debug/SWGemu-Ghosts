@@ -14,11 +14,6 @@ function JediTrainerSpawns:start()
 end
 
 function JediTrainerSpawns:doSpawn(pPlayer, params)
-    -- Prevent duplicate trainers from spawning every restart / reload.
-    if readScreenPlayData("JediTrainerSpawns", "spawned") == "1" then
-        return 0
-    end
-
     -- YAVIN 4 — Grand Jedi Master Trainer (Light Enclave)
     spawnMobile("yavin4", "jedi_grand_master_trainer", 0, -5575, 0, 4905, 0, 0)
 
@@ -31,6 +26,5 @@ function JediTrainerSpawns:doSpawn(pPlayer, params)
     -- CORELLIA — Dark Jedi Lord Trainer
     spawnMobile("corellia", "jedi_dark_lord_trainer", 0, -171, 0, -4730, 0, 0)
 
-    writeScreenPlayData("JediTrainerSpawns", "spawned", "1")
     return 0
 end

@@ -1589,14 +1589,20 @@ void PlayerObjectImplementation::notifyOnline() {
 	if (missionManager != nullptr) {
 		uint64 id = playerCreature->getObjectID();
 		bool isJedi = playerCreature->hasSkill("force_title_jedi_rank_02");
+		bool isApexJedi = playerCreature->hasSkill("jedi_grand_master_master") || playerCreature->hasSkill("jedi_dark_lord_master");
+		bool isHighRiskJedi = isApexJedi || playerCreature->hasSkill("jedi_grand_master_novice") || playerCreature->hasSkill("jedi_dark_lord_novice");
 		int reward = 0;
 
-		if (isJedi)
+		if (isApexJedi)
+			reward = 10000000;
+		else if (isHighRiskJedi)
+			reward = 7000000;
+		else if (isJedi)
 			reward = calculateBhReward();
 		else if (hasPlayerBounty())
 			reward = getBountyReward();
 
-		if (isJedi || hasPlayerBounty()) {
+		if (isJedi || isHighRiskJedi || hasPlayerBounty()) {
 			if (!missionManager->hasPlayerBountyTargetInList(id)) {
 				missionManager->addPlayerToBountyList(id, reward);
 			} else {

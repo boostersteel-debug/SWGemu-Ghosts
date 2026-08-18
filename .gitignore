@@ -65,6 +65,16 @@ MMOCoreORB/src/CMakeFiles/
 
 MMOCoreORB/src/core3
 
+# Live server state (never commit player/account/world data)
+MMOCoreORB/bin/databases/
+MMOCoreORB/bin/databases_backup/
+MMOCoreORB/bin/navmeshes/
+
+# Local server helper/backup artifacts
+MMOCoreORB/bin/custom_scripts/
+MMOCoreORB/bin/sudo
+MMOCoreORB/src/**/CMakeFiles/
+
 # Logs / temporary files
 *.log
 *.tmp

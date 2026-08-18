@@ -11,6 +11,6 @@ require("scripts.managers.spawn_manager.regions")
 
 nalhutta_regions = {
 	{"huttcity",0,0,{CIRCLE,750},NOSPAWNAREA + NOBUILDZONEAREA},
-	{"world_spawner",0,0,{CIRCLE,-1},SPAWNAREA + WORLDSPAWNAREA,{"nalhutta_world"},2048},
+	{"world_spawner",0,0,{CIRCLE,-1},SPAWNAREA + WORLDSPAWNAREA,{"hutta_world"},2048},
 
 }

@@ -258,6 +258,76 @@ korriban_terentatek_lair = {
 	mobType = "creature",
 }
 
+korriban_terentatek_pack = {
+	tier = "lair",
+	difficulty = "medium",
+	size = 25,
+	mobiles = {{"terentatek", 2}, {"terentatek", 1}},
+	spawnLimit = 35,
+	buildingsVeryEasy = {},
+	buildingsEasy = {},
+	buildingsMedium = {},
+	buildingsHard = {},
+	buildingsVeryHard = {},
+	mobType = "creature",
+}
+
+korriban_tukata_pack = {
+	tier = "lair",
+	difficulty = "easy",
+	size = 25,
+	mobiles = {{"tukata", 2}, {"tukata", 1}},
+	spawnLimit = 35,
+	buildingsVeryEasy = {},
+	buildingsEasy = {},
+	buildingsMedium = {},
+	buildingsHard = {},
+	buildingsVeryHard = {},
+	mobType = "creature",
+}
+
+korriban_klor_slug_pack = {
+	tier = "lair",
+	difficulty = "easy",
+	size = 25,
+	mobiles = {{"klor_slug", 2}, {"klor_slug", 1}},
+	spawnLimit = 35,
+	buildingsVeryEasy = {},
+	buildingsEasy = {},
+	buildingsMedium = {},
+	buildingsHard = {},
+	buildingsVeryHard = {},
+	mobType = "creature",
+}
+
+korriban_hssiss_pack = {
+	tier = "lair",
+	difficulty = "easy",
+	size = 25,
+	mobiles = {{"hssiss", 2}, {"hssiss", 1}},
+	spawnLimit = 35,
+	buildingsVeryEasy = {},
+	buildingsEasy = {},
+	buildingsMedium = {},
+	buildingsHard = {},
+	buildingsVeryHard = {},
+	mobType = "creature",
+}
+
+korriban_shyrack_pack = {
+	tier = "lair",
+	difficulty = "easy",
+	size = 25,
+	mobiles = {{"shyrack", 2}, {"shyrack", 1}},
+	spawnLimit = 35,
+	buildingsVeryEasy = {},
+	buildingsEasy = {},
+	buildingsMedium = {},
+	buildingsHard = {},
+	buildingsVeryHard = {},
+	mobType = "creature",
+}
+
 -- Register all templates
 addLairTemplate("korriban_dark_jedi_master_lair_neutral_large", korriban_dark_jedi_master_lair_neutral_large)
 addLairTemplate("korriban_dark_jedi_knight_lair_neutral_medium", korriban_dark_jedi_knight_lair_neutral_medium)
@@ -277,3 +347,8 @@ addLairTemplate("korriban_shyrack_lair", korriban_shyrack_lair)
 addLairTemplate("korriban_klor_slug_lair", korriban_klor_slug_lair)
 addLairTemplate("korriban_tukata_lair", korriban_tukata_lair)
 addLairTemplate("korriban_terentatek_lair", korriban_terentatek_lair)
+addLairTemplate("korriban_terentatek_pack", korriban_terentatek_pack)
+addLairTemplate("korriban_tukata_pack", korriban_tukata_pack)
+addLairTemplate("korriban_klor_slug_pack", korriban_klor_slug_pack)
+addLairTemplate("korriban_hssiss_pack", korriban_hssiss_pack)
+addLairTemplate("korriban_shyrack_pack", korriban_shyrack_pack)

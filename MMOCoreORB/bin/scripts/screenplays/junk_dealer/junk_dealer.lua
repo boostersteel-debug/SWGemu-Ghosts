@@ -41,6 +41,31 @@ function JunkDealer:getDealerNum(dealerType)
 	return dealerNum
 end
 
+function JunkDealer:isEligibleItem(pItem)
+	if pItem == nil then
+		return false
+	end
+
+	local tano = TangibleObject(pItem)
+	local sceno = SceneObject(pItem)
+	local isLoot = tano:getJunkDealerNeeded() > 0
+	local isCrafted = tano:getCraftersName() ~= ""
+
+	return (isLoot or isCrafted) and not tano:isNoTrade() and sceno:getContainerObjectsSize() == 0
+end
+
+function JunkDealer:getSaleValue(pItem)
+	local value = TangibleObject(pItem):getJunkValue()
+
+	-- Most crafted templates have no junk value. Keep their resale nominal so
+	-- junk dealers can dispose of them without creating a crafting-credit loop.
+	if value < 1 then
+		return 1
+	end
+
+	return value
+end
+
 function JunkDealer:getEligibleJunk(pPlayer, dealerType)
 	local junkList = {}
 
@@ -50,9 +75,7 @@ function JunkDealer:getEligibleJunk(pPlayer, dealerType)
 		return junkList
 	end
 
-	local dealerNum = self:getDealerNum(dealerType)
-
-	if dealerNum == 0 then
+	if self:getDealerNum(dealerType) == 0 then
 		return junkList
 	end
 
@@ -60,11 +83,10 @@ function JunkDealer:getEligibleJunk(pPlayer, dealerType)
 		local pItem = SceneObject(pInventory):getContainerObject(i)
 
 		if pItem ~= nil then
-			local tano = TangibleObject(pItem)
 			local sceno = SceneObject(pItem)
-			if tano:getJunkDealerNeeded() & dealerNum > 0 and tano:getCraftersName() == "" and not tano:isBroken() and not tano:isSliced() and not tano:isNoTrade() and sceno:getContainerObjectsSize() == 0 then
+			if self:isEligibleItem(pItem) then
 				local name = sceno:getDisplayedName()
-				local value = tano:getJunkValue()
+				local value = self:getSaleValue(pItem)
 				local textTable = {"[" .. value .. "] " .. name, sceno:getObjectID()}
 				table.insert(junkList, textTable)
 			end
@@ -112,8 +134,8 @@ function JunkDealer:sellAllItems(pPlayer, pSui, pInventory)
 		local oid = listBox:getMenuObjectID(i)
 		local pItem = SceneObject(pInventory):getContainerObjectById(oid)
 
-		if pItem ~= nil then
-			local value = TangibleObject(pItem):getJunkValue()
+		if self:isEligibleItem(pItem) then
+			local value = self:getSaleValue(pItem)
 			createEvent(10, "JunkDealer", "destroyItem", pItem, "")
 			
 			amount = amount + value
@@ -143,14 +165,14 @@ function JunkDealer:sellItem(pPlayer, pSui, rowIndex, pInventory)
 	local oid = listBox:getMenuObjectID(rowIndex)
 	local pItem = SceneObject(pInventory):getContainerObjectById(oid)
 
-	if pItem == nil or pNpc == nil then
+	if pNpc == nil or not self:isEligibleItem(pItem) then
 		deleteStringData(SceneObject(pPlayer):getObjectID() .. ":junkDealerType")
 		return
 	end
 
 	local item = SceneObject(pItem)
 	local name = item:getDisplayedName()
-	local value = TangibleObject(pItem):getJunkValue()
+	local value = self:getSaleValue(pItem)
 
 	createEvent(10, "JunkDealer", "destroyItem", pItem, "")
 

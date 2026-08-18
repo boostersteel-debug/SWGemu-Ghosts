@@ -279,6 +279,12 @@ float ArmorObjectImplementation::getTypeValue(int type, float value) {
 		}
 	}
 
+	// Lightsaber protection has a server-wide hard cap. Apply it after all
+	// template, component, experimentation, and slicing bonuses so no armor
+	// source can raise the effective resistance above 50 percent.
+	if (type == SharedWeaponObjectTemplate::LIGHTSABER && newValue > 50)
+		newValue = 50;
+
 	return newValue;
 }
 

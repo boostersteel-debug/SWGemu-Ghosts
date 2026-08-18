@@ -37,6 +37,8 @@ includeFile("../custom_scripts/screenplays/screenplays.lua")
 includeFile("tools/FlurryBuffTerminal.lua")
 includeFile("tools/mission_level_choice.lua")
 includeFile("tools/mission_direction_choice.lua")
+includeFile("tools/player_mission_creator.lua")
+includeFile("tools/player_entertainer_mission_creator.lua")
 includeFile("helperfuncs.lua")
 includeFile("playerTriggers.lua")
 --includeFile("jedi/jedi_knight_poll.lua")
@@ -836,8 +838,119 @@ includeFile("merchants/tcgtwovendorData.lua")
 includeFile("cities/chandrila_hanna_city.lua")
 includeFile("cities/coruscant_city.lua")
 includeFile("cities/hoth_city.lua")
-includeFile("cities/hutta_city.lua")
+includeFile("custom_screenplays/nalhutta/nalhutta_huttcity.lua")
+includeFile("custom_screenplays/nalhutta/nalhutta_volcano.lua")
 includeFile("cities/jakku_city.lua")
 includeFile("cities/kaas_city.lua")
 includeFile("cities/korriban_city.lua")
+includeFile("cities/korriban_valley.lua")
+includeFile("heroics/korriban_bunker_protocol_droid.lua")
 includeFile("cities/mandalore_city.lua")
+
+--Moraband
+includeFile("cities/moraband_valley.lua")
+includeFile("heroics/archaeologist_leader.lua")
+includeFile("heroics/moraband_bunker_protocol_droid.lua")
+includeFile("heroics/reltha_aiden.lua")
+includeFile("heroics/bex_delata.lua")
+includeFile("heroics/omor_rikan.lua")
+includeFile("heroics/taelan_delar.lua")
+includeFile("heroics/bray_terex.lua")
+
+-- Nal Hutta
+includeFile("cities/hutta_bilbousa_city.lua")
+includeFile("heroics/hutt_slave_auctioneer.lua")
+
+-- Florrum hidden world.
+includeFile("cities/florrum_outpost.lua")
+includeFile("heroics/hondo_return_teleporter.lua")
+includeFile("heroics/hondo_send_teleporter.lua")
+
+
+-- Lothal
+includeFile("poi/lothal_easthills_bunker.lua")
+includeFile("cities/lothal_capital_city.lua")
+--includeFile("cities/lothal_capital_city_patrol_mobs.lua")   -- Need to re-write (Low priority)
+includeFile("heroics/oowroora.lua")
+includeFile("themepark/lothal/lothal_theme_park.lua")
+includeFile("themepark/lothal/themeParkLothal.lua")
+
+
+-- Jakku
+includeFile("gcw/jakku_battle_boundary.lua")
+includeFile("gcw/jakku_battle_spawns.lua")
+includeFile("heroics/rebel_jakku_teleporter.lua")
+includeFile("gcw/jakku_weapons_facility.lua")
+includeFile("gcw/jakku_weapons_facility_boss_1.lua")
+includeFile("gcw/jakku_weapons_facility_boss_2.lua")
+includeFile("gcw/jakku_weapons_facility_boss_3.lua")
+includeFile("gcw/jakku_weapons_facility_boss_4.lua")
+includeFile("gcw/jakku_weapons_facility_boss_5.lua")
+includeFile("gcw/jakku_weapons_facility_boss_6.lua")  --pending debug
+includeFile("heroics/jakku_overseer.lua")
+
+-- Jar Jar
+includeFile("heroics/jar_jar_binks.lua")
+
+-- Dungeon2
+includeFile("poi/republic_corvette.lua")
+includeFile("poi/isd_active_areas.lua")
+includeFile("heroics/imperial_isd_teleporter.lua")
+includeFile("heroics/rebel_vette_teleporter.lua")
+
+--Elysium WbW
+includeFile("events/buffTerminalMenuComponent2.lua")
+includeFile("events/elysiumTerminalMenuComponent_01.lua")
+includeFile("events/elysiumTerminalMenuComponent_02.lua")
+includeFile("poi/elysium_teleportation_network.lua")
+includeFile("events/elysiumTerminalMenuComponent_03.lua")
+includeFile("heroics/obi_wan_elysium.lua")
+includeFile("poi/elysium_vision.lua")
+
+-- Exar Kun
+includeFile("dungeon/exar_kun/exarKun.lua")
+includeFile("dungeon/exar_kun/exarKun2.lua")
+includeFile("dungeon/exar_kun/exarKun3.lua")
+includeFile("dungeon/exar_kun/exarKun4.lua")
+
+includeFile("events/exarKunEntryMenuComponent.lua")
+includeFile("dungeon/exar_kun/exarKunEntryWay.lua")
+
+-- Axkva Min
+includeFile("dungeon/axkva_min/axkvaMin.lua")
+includeFile("dungeon/axkva_min/axkvaMinEntryWay.lua")
+includeFile("events/axkvaMinEntryMenuComponent.lua")
+
+-- Mustafar
+includeFile("mustafar/boundaries/mustafar_boundaries.lua")
+
+includeFile("mustafar/mensix/mensix_mining_facility_main.lua")
+
+includeFile("mustafar/quest/mustafar_quest_manager.lua")
+includeFile("mustafar/quest/map_exploration.lua")
+includeFile("mustafar/quest/mining_field_markers.lua")
+
+includeFile("mustafar/regions/mensix_facility_region.lua")
+includeFile("mustafar/regions/storm_lord_region.lua")
+includeFile("mustafar/regions/smoking_forest_region.lua")
+includeFile("mustafar/regions/north_west_region.lua")
+
+--Timeline Fixes
+includeFile("heroics/boba_fett_tusken.lua")
+includeFile("poi/talus_mandalorian_covert.lua")
+includeFile("poi/naboo_memorial.lua")
+includeFile("poi/republic_corvette.lua")
+includeFile("poi/isd_active_areas.lua")
+-- Village enhancements
+includeFile("heroics/aurilian_teleporter.lua")
+
+--Custom Bosses
+includeFile("dungeon/tusken/tusken_king_boss.lua")
+includeFile("dungeon/rori/imperial_remnant.lua")
+includeFile("dungeon/the_collector_spawn.lua")
+includeFile("dungeon/lok/kimo_matriarch.lua")
+includeFile("dungeon/dantooine/dant_disciple_boss.lua")
+includeFile("dungeon/dathomir/dath_disciple_boss.lua")
+includeFile("dungeon/endor/endor_wb.lua")
+includeFile("dungeon/lothal/lothal_wb.lua")
+

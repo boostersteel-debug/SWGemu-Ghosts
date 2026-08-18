@@ -54,7 +54,7 @@ includeFile("custom_loot/items/player_house_deeds/vipbunker_house_loot_deed.lua"
 includeFile("custom_loot/items/player_house_deeds/yoda_house_loot_deed.lua")
 includeFile("custom_loot/items/player_house_deeds/yt1300_house_loot_deed.lua")
 
-includeFile("custom_loot/items/vehicle_loot_deeds/barc_speeder_loot_deed.lua")
+-- Disabled: barc_speeder_loot_deed.lua is not present in this content pack.
 includeFile("custom_loot/items/vehicle_loot_deeds/pod_racer_one_loot_deed.lua")
 includeFile("custom_loot/items/vehicle_loot_deeds/pod_racer_two_loot_deed.lua")
 

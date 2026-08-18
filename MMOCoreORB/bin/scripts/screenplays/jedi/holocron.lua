@@ -58,7 +58,7 @@ HolocronJedi = ScreenPlay:new {
     numberOfActs = 1,
 }
 
-registerScreenPlay("HolocronJedi", true)
+registerScreenPlay("HolocronJedi", false)
 
 -- ============================================================
 -- FIRST HOLOCRON PICKUP — One-time lore SUI

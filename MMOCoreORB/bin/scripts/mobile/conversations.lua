@@ -146,6 +146,7 @@ includeFile("conversations/dungeon/warren/captain_heff_conv.lua")
 includeFile("conversations/dungeon/warren/manx_try_conv.lua")
 includeFile("conversations/dungeon/warren/phy_hudgen_conv.lua")
 includeFile("conversations/dungeon/warren/warren_worker_conv.lua")
+includeFile("conversations/dungeon/korriban_bunker_protocol_droid.lua")
 
 -- Geonosian Lab
 includeFile("conversations/dungeon/geonosian_lab/biogenic_assistant_convo.lua")
@@ -326,4 +327,5 @@ includeFile("conversations/events/event_exchange_dealer.lua")
 
 includeFile("conversations/merchants/vendor_conv.lua") 
 includeFile("conversations/tasks/myswg_vendor_conv.lua")
+
 

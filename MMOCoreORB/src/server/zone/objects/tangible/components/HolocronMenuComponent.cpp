@@ -436,24 +436,24 @@ void HolocronMenuComponent::grantMasterPhase1Skills(CreatureObject* creature) co
 
 	// Ensure Knight prereqs are present (idempotent — safe to re-grant)
 	if (!creature->hasSkill("force_title_jedi_rank_03"))
-		skillManager->awardSkill("force_title_jedi_rank_03", creature, false, false, true);
+		skillManager->awardSkill("force_title_jedi_rank_03", creature, false, false, true, true);
 
 	if (councilType == 2) {
 		// Dark path — Knight FRS prereqs + novice directly
 		if (!creature->hasSkill("force_rank_dark"))
-			skillManager->awardSkill("force_rank_dark", creature, false, false, true);
+			skillManager->awardSkill("force_rank_dark", creature, false, false, true, true);
 		if (!creature->hasSkill("force_rank_dark_novice"))
-			skillManager->awardSkill("force_rank_dark_novice", creature, false, false, true);
+			skillManager->awardSkill("force_rank_dark_novice", creature, false, false, true, true);
 		if (!creature->hasSkill("jedi_dark_lord_novice"))
-			skillManager->awardSkill("jedi_dark_lord_novice", creature, false, false, true);
+			skillManager->awardSkill("jedi_dark_lord_novice", creature, false, false, true, true);
 	} else {
 		// Light path — Knight FRS prereqs + novice directly
 		if (!creature->hasSkill("force_rank_light"))
-			skillManager->awardSkill("force_rank_light", creature, false, false, true);
+			skillManager->awardSkill("force_rank_light", creature, false, false, true, true);
 		if (!creature->hasSkill("force_rank_light_novice"))
-			skillManager->awardSkill("force_rank_light_novice", creature, false, false, true);
+			skillManager->awardSkill("force_rank_light_novice", creature, false, false, true, true);
 		if (!creature->hasSkill("jedi_grand_master_novice"))
-			skillManager->awardSkill("jedi_grand_master_novice", creature, false, false, true);
+			skillManager->awardSkill("jedi_grand_master_novice", creature, false, false, true, true);
 	}
 
 	creature->setScreenPlayState("HolocronMasterPhase1Granted", 1);
@@ -468,11 +468,11 @@ void HolocronMenuComponent::grantMasterFinalSkills(CreatureObject* creature) con
 		// Dark — grant jedi_dark_lord_master
 		// checkRequirements=false bypasses the 75M credit and 75M gcw_skill_xp cost
 		if (!creature->hasSkill("jedi_dark_lord_master"))
-			skillManager->awardSkill("jedi_dark_lord_master", creature, false, false, true);
+			skillManager->awardSkill("jedi_dark_lord_master", creature, false, false, true, true);
 	} else {
 		// Light — grant jedi_grand_master_master
 		if (!creature->hasSkill("jedi_grand_master_master"))
-			skillManager->awardSkill("jedi_grand_master_master", creature, false, false, true);
+			skillManager->awardSkill("jedi_grand_master_master", creature, false, false, true, true);
 	}
 
 	creature->setScreenPlayState("HolocronMasterFinalGranted", 1);
@@ -483,7 +483,7 @@ void HolocronMenuComponent::grantKnightSkills(CreatureObject* creature) const {
 
 	// Grant Jedi Knight rank skill
 	if (!creature->hasSkill("force_title_jedi_rank_03"))
-		skillManager->awardSkill("force_title_jedi_rank_03", creature, false, false, true);
+		skillManager->awardSkill("force_title_jedi_rank_03", creature, false, false, true, true);
 
 	// Grant FRS rank skills. The tree is:
 	//   force_rank (GOD_ONLY) -> force_rank_light -> force_rank_light_novice
@@ -494,15 +494,15 @@ void HolocronMenuComponent::grantKnightSkills(CreatureObject* creature) const {
 	if (councilType == 2) {
 		// Dark council
 		if (!creature->hasSkill("force_rank_dark"))
-			skillManager->awardSkill("force_rank_dark", creature, false, false, true);
+			skillManager->awardSkill("force_rank_dark", creature, false, false, true, true);
 		if (!creature->hasSkill("force_rank_dark_novice"))
-			skillManager->awardSkill("force_rank_dark_novice", creature, false, false, true);
+			skillManager->awardSkill("force_rank_dark_novice", creature, false, false, true, true);
 	} else {
 		// Light council
 		if (!creature->hasSkill("force_rank_light"))
-			skillManager->awardSkill("force_rank_light", creature, false, false, true);
+			skillManager->awardSkill("force_rank_light", creature, false, false, true, true);
 		if (!creature->hasSkill("force_rank_light_novice"))
-			skillManager->awardSkill("force_rank_light_novice", creature, false, false, true);
+			skillManager->awardSkill("force_rank_light_novice", creature, false, false, true, true);
 	}
 
 	// Set flag so Lua pollKnightGrant proceeds with FRS council/faction/jediState
@@ -514,7 +514,7 @@ void HolocronMenuComponent::grantPadawanSkills(CreatureObject* creature) const {
 
 	// Step 1: force_title_jedi_novice — root of the entire FS tree
 	if (!creature->hasSkill("force_title_jedi_novice"))
-		skillManager->awardSkill("force_title_jedi_novice", creature, false, false, true);
+		skillManager->awardSkill("force_title_jedi_novice", creature, false, false, true, true);
 
 	// Step 2: Set VillageUnlockScreenPlay states so canLearnSkill passes
 	// C++ order: setScreenPlayState(name, value)
@@ -551,7 +551,7 @@ void HolocronMenuComponent::grantPadawanSkills(CreatureObject* creature) const {
 		anyGranted = false;
 		for (int i = 0; FS_SKILLS[i] != nullptr; i++) {
 			if (!creature->hasSkill(FS_SKILLS[i])) {
-				if (skillManager->awardSkill(FS_SKILLS[i], creature, false, false, true))
+				if (skillManager->awardSkill(FS_SKILLS[i], creature, false, false, true, true))
 					anyGranted = true;
 			}
 		}
@@ -562,9 +562,9 @@ void HolocronMenuComponent::grantPadawanSkills(CreatureObject* creature) const {
 
 	// Step 5: Jedi title ranks
 	if (!creature->hasSkill("force_title_jedi_rank_01"))
-		skillManager->awardSkill("force_title_jedi_rank_01", creature, false, false, true);
+		skillManager->awardSkill("force_title_jedi_rank_01", creature, false, false, true, true);
 	if (!creature->hasSkill("force_title_jedi_rank_02"))
-		skillManager->awardSkill("force_title_jedi_rank_02", creature, false, false, true);
+		skillManager->awardSkill("force_title_jedi_rank_02", creature, false, false, true, true);
 }
 
 // ============================================================

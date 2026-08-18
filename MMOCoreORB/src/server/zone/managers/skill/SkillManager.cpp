@@ -235,7 +235,7 @@ void SkillManager::removeAbilities(PlayerObject* ghost, const Vector<String>& ab
 	return true;
 }*/
 
-bool SkillManager::awardSkill(const String& skillName, CreatureObject* creature, bool notifyClient, bool awardRequiredSkills, bool noXpRequired) {
+bool SkillManager::awardSkill(const String& skillName, CreatureObject* creature, bool notifyClient, bool awardRequiredSkills, bool noXpRequired, bool bypassRequirements) {
 	auto skill = skillMap.get(skillName.hashCode());
 
 	if (skill == nullptr)
@@ -243,24 +243,26 @@ bool SkillManager::awardSkill(const String& skillName, CreatureObject* creature,
 
 	Locker locker(creature);
 
-	//Check for required skills.
-	auto requiredSkills = skill->getSkillsRequired();
-	for (int i = 0; i < requiredSkills->size(); ++i) {
-		const String& requiredSkillName = requiredSkills->get(i);
-		auto requiredSkill = skillMap.get(requiredSkillName.hashCode());
+	if (!bypassRequirements) {
+		//Check for required skills.
+		auto requiredSkills = skill->getSkillsRequired();
+		for (int i = 0; i < requiredSkills->size(); ++i) {
+			const String& requiredSkillName = requiredSkills->get(i);
+			auto requiredSkill = skillMap.get(requiredSkillName.hashCode());
 
-		if (requiredSkill == nullptr)
-			continue;
+			if (requiredSkill == nullptr)
+				continue;
 
-		if (awardRequiredSkills)
-			awardSkill(requiredSkillName, creature, notifyClient, awardRequiredSkills, noXpRequired);
+			if (awardRequiredSkills)
+				awardSkill(requiredSkillName, creature, notifyClient, awardRequiredSkills, noXpRequired);
 
-		if (!creature->hasSkill(requiredSkillName))
+			if (!creature->hasSkill(requiredSkillName))
+				return false;
+		}
+
+		if (!canLearnSkill(skillName, creature, noXpRequired)) {
 			return false;
-	}
-
-	if (!canLearnSkill(skillName, creature, noXpRequired)) {
-		return false;
+		}
 	}
 
 	//If they already have the skill, then return true.
@@ -270,12 +272,14 @@ bool SkillManager::awardSkill(const String& skillName, CreatureObject* creature,
 	ManagedReference<PlayerObject*> ghost = creature->getPlayerObject();
 
 	if (ghost != nullptr) {
-		//Withdraw skill points.
-		ghost->addSkillPoints(-skill->getSkillPointsRequired());
+		if (!bypassRequirements) {
+			//Withdraw skill points.
+			ghost->addSkillPoints(-skill->getSkillPointsRequired());
 
-		//Witdraw experience.
-		if (!noXpRequired) {
-			ghost->addExperience(skill->getXpType(), -skill->getXpCost(), true);
+			//Withdraw experience.
+			if (!noXpRequired) {
+				ghost->addExperience(skill->getXpType(), -skill->getXpCost(), true);
+			}
 		}
 
 		creature->addSkill(skill, notifyClient);
@@ -353,6 +357,9 @@ bool SkillManager::awardSkill(const String& skillName, CreatureObject* creature,
 			JediManager::instance()->onFSTreeCompleted(creature, skill->getSkillName());
 
 		MissionManager* missionManager = creature->getZoneServer()->getMissionManager();
+		const bool isApexJedi = creature->hasSkill("jedi_grand_master_master") || creature->hasSkill("jedi_dark_lord_master");
+		const bool isHighRiskJedi = isApexJedi || creature->hasSkill("jedi_grand_master_novice") || creature->hasSkill("jedi_dark_lord_novice");
+		const int eliteJediBounty = isApexJedi ? 10000000 : (isHighRiskJedi ? 7000000 : 0);
 
 		if (skill->getSkillName() == "force_title_jedi_rank_02") {
 			if (missionManager != nullptr) {
@@ -364,6 +371,15 @@ bool SkillManager::awardSkill(const String& skillName, CreatureObject* creature,
 				missionManager->addPlayerToBountyList(creature->getObjectID(), ghost->calculateBhReward());
 				if (ghost->isOnline())
 					missionManager->updatePlayerBountyOnlineStatus(creature->getObjectID(), true);
+			}
+		} else if (eliteJediBounty > 0) {
+			if (missionManager != nullptr) {
+				if (!missionManager->hasPlayerBountyTargetInList(creature->getObjectID()))
+					missionManager->addPlayerToBountyList(creature->getObjectID(), eliteJediBounty);
+				else
+					missionManager->updatePlayerBountyReward(creature->getObjectID(), eliteJediBounty);
+
+				missionManager->updatePlayerBountyOnlineStatus(creature->getObjectID(), ghost->isOnline());
 			}
 		} else if (skill->getSkillName().contains("force_discipline")) {
 			if (missionManager != nullptr)

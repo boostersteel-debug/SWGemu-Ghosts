@@ -9,8 +9,10 @@
 #include "server/zone/managers/objectcontroller/command/CommandConfigManager.h"
 #include "server/zone/managers/objectcontroller/command/CommandList.h"
 #include "server/zone/managers/skill/SkillModManager.h"
+#include "server/zone/managers/player/PermissionLevelList.h"
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "server/zone/objects/player/PlayerObject.h"
+#include "server/login/account/Account.h"
 
 void ObjectControllerImplementation::loadCommands() {
 	configManager = new CommandConfigManager(server);
@@ -95,8 +97,17 @@ float ObjectControllerImplementation::activateCommand(CreatureObject* object, un
 
 		if (object->isPlayerCreature()) {
 			Reference<PlayerObject*> playerObject =  object->getSlottedObject("ghost").castTo<PlayerObject*>();
+			const int administratorLevel = PermissionLevelList::instance()->getLevelNumber("admin");
+			Account* account = playerObject != nullptr ? playerObject->getAccount() : nullptr;
+			const int effectiveAdminLevel = account != nullptr ?
+					Math::max((int)playerObject->getAdminLevel(), (int)account->getAdminLevel()) :
+					(playerObject != nullptr ? playerObject->getAdminLevel() : 0);
+			const bool isAdministrator = effectiveAdminLevel >= administratorLevel;
 
-			if (!playerObject->hasAbility(characterAbility)) {
+			// Full administrators are authorized by their account-backed level.
+			// This prevents a stale persisted character ability list from silently
+			// swallowing every admin command before the admin gate below.
+			if (!isAdministrator && !playerObject->hasAbility(characterAbility)) {
 				object->clearQueueAction(actionCount, 0, 2);
 
 				return 0.f;
@@ -120,8 +131,18 @@ float ObjectControllerImplementation::activateCommand(CreatureObject* object, un
 		try {
 			if(object->isPlayerCreature()) {
 				Reference<PlayerObject*> ghost =  object->getSlottedObject("ghost").castTo<PlayerObject*>();
+				const int administratorLevel = PermissionLevelList::instance()->getLevelNumber("admin");
+				Account* account = ghost != nullptr ? ghost->getAccount() : nullptr;
+				const int effectiveAdminLevel = account != nullptr ?
+						Math::max((int)ghost->getAdminLevel(), (int)account->getAdminLevel()) :
+						(ghost != nullptr ? ghost->getAdminLevel() : 0);
+				const bool isAdministrator = effectiveAdminLevel >= administratorLevel;
 
-				if (ghost == nullptr || !ghost->hasGodMode() || !ghost->hasAbility(queueCommand->getQueueCommandName())) {
+				// The account permission level is authoritative for full administrators.
+				// Lower staff levels must still have God Mode and the command-specific
+				// ability granted by their configured staff skills.
+				if (ghost == nullptr || (!isAdministrator &&
+						(!ghost->hasGodMode() || !ghost->hasAbility(queueCommand->getQueueCommandName())))) {
 					StringBuffer logEntry;
 					logEntry << object->getDisplayedName() << " attempted to use the '/" << queueCommand->getQueueCommandName()
 							<< "' command without permissions";

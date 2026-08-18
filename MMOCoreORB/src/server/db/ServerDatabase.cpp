@@ -115,4 +115,20 @@ void ServerDatabase::updateDatabaseSchema() {
 		"ALTER TABLE `session_stats`"
 		" ADD COLUMN `uptime` INT(11) DEFAULT '-1' AFTER `timestamp`;"
 	);
+
+	// Older SWGEmu account_ips tables do not contain this column even though
+	// OnlineZoneClientMap updates it on every login and logout.
+	alterDatabase(1004,
+		"ALTER TABLE `account_ips`"
+		" ADD COLUMN `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP"
+		" ON UPDATE CURRENT_TIMESTAMP AFTER `online_count`;"
+	);
+
+	// This server's legacy schema used `logout` as a date/time value. Preserve
+	// that history and create the numeric online/offline flag expected by Core3.
+	alterDatabase(1005,
+		"ALTER TABLE `account_ips`"
+		" CHANGE COLUMN `logout` `logout_legacy` DATETIME NULL,"
+		" ADD COLUMN `logout` TINYINT(1) NOT NULL DEFAULT 0 AFTER `ip`;"
+	);
 }

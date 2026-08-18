@@ -45,4 +45,4 @@ GmPlayClientEffectCommand = {
         name = "gmPlayClientEffect",
 }
 
-AddCommand(GmPlayClientEffectCommand)
+-- Disabled: this Core3 build does not provide the matching command implementation.

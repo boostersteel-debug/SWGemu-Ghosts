@@ -48,7 +48,7 @@ includeFile("tangible/medicine/crafted/serverobjects.lua")
 includeFile("tangible/medicine/pet/serverobjects.lua")
 
 -- Server Objects
-includeFile("tangible/medicine/buff_pack_jedi_mental.lua")
+-- Disabled: this custom buff pack has no matching client/server IFF template.
 includeFile("tangible/medicine/antidote_sm_s1.lua")
 includeFile("tangible/medicine/grenade_area_disease.lua")
 includeFile("tangible/medicine/grenade_area_poison.lua")

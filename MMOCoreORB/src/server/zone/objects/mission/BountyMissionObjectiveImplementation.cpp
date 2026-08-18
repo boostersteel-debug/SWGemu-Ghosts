@@ -648,6 +648,28 @@ void BountyMissionObjectiveImplementation::handlePlayerKilled(ManagedObject* arg
 			complete();
 		} else if (mission->getTargetObjectId() == killer->getObjectID() ||
 				(npcTarget != nullptr && npcTarget->getObjectID() == killer->getObjectID())) {
+			PlayerObject* hunterGhost = owner->getPlayerObject();
+			int xpLoss = 0;
+			if (hunterGhost != nullptr) {
+				xpLoss = hunterGhost->getExperience("bountyhunter") / 10;
+				if (xpLoss > 0)
+					owner->getZoneServer()->getPlayerManager()->awardExperience(owner, "bountyhunter", -xpLoss, true, 1.0f, false);
+			}
+
+			int cashCredits = owner->getCashCredits();
+			int bankCredits = owner->getBankCredits();
+			int creditFee = (int)(((int64)cashCredits + (int64)bankCredits) / 10);
+			int cashFee = creditFee < cashCredits ? creditFee : cashCredits;
+			int bankFee = creditFee - cashFee;
+
+			if (cashFee > 0)
+				owner->subtractCashCredits(cashFee);
+			if (bankFee > 0)
+				owner->subtractBankCredits(bankFee);
+
+			StringBuffer penaltyMessage;
+			penaltyMessage << "Bounty failure penalty: " << xpLoss << " bounty hunter XP and " << creditFee << " credits lost.";
+			owner->sendSystemMessage(penaltyMessage.toString());
 
 			owner->sendSystemMessage("@mission/mission_generic:failed"); // Mission failed
 			killer->sendSystemMessage("You have defeated a bounty hunter, ruining his mission against you!");
