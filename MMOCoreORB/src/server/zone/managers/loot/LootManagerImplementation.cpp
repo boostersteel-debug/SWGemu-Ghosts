@@ -759,6 +759,14 @@ bool LootManagerImplementation::createLoot(SceneObject* container, AiAgent* crea
 
 	//Creature Loot System based on creature level
 	int creatureLevel = Math::min(300, creature->getLevel());
+
+	// Low-level NPC holocron drop: levels 1-50 have a combined 1% chance
+	// to drop one holocron, split evenly between light and dark.
+	if (creatureLevel >= 1 && creatureLevel <= 50 && System::random(9999) < 100) {
+		const String holocronGroup = System::random(1) == 0 ? "holocron_light" : "holocron_dark";
+		createLoot(container, holocronGroup, creatureLevel, false);
+	}
+
 	//Rare Loot System
 	if (creatureLevel >= 200){
 		if (System::random(100) < 2) { //2% Rare Loot System

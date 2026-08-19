@@ -20,7 +20,6 @@
 #include "server/zone/objects/player/events/DisconnectClientEvent.h"
 #include "server/login/account/Account.h"
 #include "server/login/account/AccountManager.h"
-#include "server/zone/objects/player/events/RefreshAdminPermissionsTask.h"
 
 class SelectCharacterCallback : public MessageCallback {
 	uint64 characterID;
@@ -57,6 +56,14 @@ public:
 
 		if (account != nullptr && account->getAdminLevel() > 0) {
 			zoneServer->getPlayerManager()->updatePermissionLevel(player, account->getAdminLevel());
+
+			// The previous login refresh could persist duplicate abilities. Repair
+			// only duplicate entries before PLAY9 sends the ability list to the client.
+			int duplicateAbilitiesRemoved = ghost->getAbilityList()->deduplicateAbilities();
+			if (duplicateAbilitiesRemoved > 0) {
+				player->info("Removed " + String::valueOf(duplicateAbilitiesRemoved) +
+					" duplicate administrator ability entries before login.", true);
+			}
 		} else if (account != nullptr && ghost->getAdminLevel() != 0) {
 			zoneServer->getPlayerManager()->updatePermissionLevel(player, 0);
 		}
@@ -162,13 +169,6 @@ public:
 		chatManager->loadMail(player);
 
 		ghost->notifyOnline();
-
-		// The client builds its slash-command table asynchronously while entering
-		// the world. Re-send staff abilities after that process has settled.
-		if (account != nullptr && account->getAdminLevel() > 0) {
-			Reference<RefreshAdminPermissionsTask*> refreshTask = new RefreshAdminPermissionsTask(player, account->getAdminLevel());
-			refreshTask->schedule(5 * 1000);
-		}
 
 		PlayerManager* playerManager = zoneServer->getPlayerManager();
 		playerManager->sendLoginMessage(player);

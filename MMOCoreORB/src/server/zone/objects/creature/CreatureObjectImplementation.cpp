@@ -3445,7 +3445,7 @@ int CreatureObjectImplementation::handleObjectMenuSelect(CreatureObject* player,
 	if (isDead() && !isPet()) {
 		switch (selectedID) {
 		case 35:
-			player->executeObjectControllerAction(STRING_HASHCODE("loot"), getObjectID(), "");
+			player->executeObjectControllerAction(STRING_HASHCODE("loot"), getObjectID(), "area");
 
 			return 0;
 		case 36:

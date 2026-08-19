@@ -37,8 +37,6 @@ public:
 		if (ai == nullptr)
 			return INVALIDTARGET;
 
-		Locker locker(ai, creature);
-
 		if (!ai->isDead() || creature->isDead())
 			return GENERALERROR;
 
@@ -47,7 +45,14 @@ public:
 			return GENERALERROR;
 		}
 
-		bool lootAll = arguments.toString().beginsWith("all");
+		String lootArguments = arguments.toString();
+
+		if (lootArguments.beginsWith("area"))
+			return lootArea(creature);
+
+		Locker locker(ai, creature);
+
+		bool lootAll = lootArguments.beginsWith("all");
 
 		//Get the corpse's inventory.
 		SceneObject* lootContainer = ai->getSlottedObject("inventory");
@@ -118,6 +123,43 @@ public:
 		task->execute();
 		return SUCCESS;
 
+	}
+
+	int lootArea(CreatureObject* creature) const {
+		Zone* zone = creature->getZone();
+
+		if (zone == nullptr)
+			return GENERALERROR;
+
+		SortedVector<ManagedReference<QuadTreeEntry*>> closeObjects;
+		zone->getInRangeObjects(creature->getWorldPositionX(), creature->getWorldPositionY(), 10.f, &closeObjects, true);
+
+		for (int i = 0; i < closeObjects.size(); ++i) {
+			ManagedReference<AiAgent*> corpse = closeObjects.get(i).castTo<AiAgent*>();
+
+			if (corpse == nullptr || !corpse->isDead() || corpse->isPet())
+				continue;
+
+			// Prevent looting through walls or between separate building cells.
+			if (corpse->getParentID() != creature->getParentID() || !corpse->isInRange(creature, 10.f))
+				continue;
+
+			SceneObject* lootContainer = corpse->getSlottedObject("inventory");
+
+			if (lootContainer == nullptr)
+				continue;
+
+			uint64 ownerID = lootContainer->getContainerPermissions()->getOwnerID();
+
+			if (ownerID != creature->getObjectID() && ownerID != creature->getGroupID())
+				continue;
+
+			// Reuse the normal command path so every corpse receives the existing
+			// ownership, group-loot, credit-splitting and inventory checks.
+			creature->executeObjectControllerAction(STRING_HASHCODE("loot"), corpse->getObjectID(), "all");
+		}
+
+		return SUCCESS;
 	}
 
 	int pickupOwnedItems(CreatureObject* creature, SceneObject* lootContainer) const {

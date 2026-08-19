@@ -3674,30 +3674,7 @@ void PlayerManagerImplementation::updatePermissionLevel(CreatureObject* targetPl
 				// Staff skills are godOnly. Bypass normal learning requirements so
 				// a missing admin ability cannot prevent admin_base from restoring it.
 				skillManager->awardSkill(skill, targetPlayer, false, true, true, true);
-
-				// An existing skill makes awardSkill return early, so also rebuild
-				// every transient ability supplied by that staff skill.
-				Skill* staffSkill = skillManager->getSkill(skill);
-				if (staffSkill != nullptr) {
-					auto abilities = staffSkill->getAbilities();
-					for (int j = 0; j < abilities->size(); ++j) {
-						const String& abilityName = abilities->get(j);
-
-						// Re-send every staff command after login even when it already
-						// exists in the server-side list. The SWG client maintains its own
-						// command table and otherwise reports valid commands as unknown.
-						if (targetPlayer->isOnline() && ghost->hasAbility(abilityName))
-							skillManager->removeAbility(ghost, abilityName, true);
-
-						skillManager->addAbility(ghost, abilityName, targetPlayer->isOnline());
-					}
-				}
 			}
-
-			// Keep the fundamental staff/God Mode invariant explicit.
-			if (targetPlayer->isOnline() && ghost->hasAbility("admin"))
-				skillManager->removeAbility(ghost, "admin", true);
-			skillManager->addAbility(ghost, "admin", targetPlayer->isOnline());
 		}
 	}
 
