@@ -1,4 +1,5 @@
 ghosts_pureblood_male_npc_r01 = Creature:new {
+ outfit = "ghosts_wardrobe_pureblood_male_r01",
  customName = "Sith Pureblood (Model Test)",
  mobType = MOB_NPC,
  socialGroup = "",
@@ -26,6 +27,7 @@ ghosts_pureblood_male_npc_r01 = Creature:new {
 CreatureTemplates:addCreatureTemplate(ghosts_pureblood_male_npc_r01, "ghosts_pureblood_male_npc_r01")
 
 ghosts_rakata_male_npc_r01 = Creature:new {
+ outfit = "ghosts_wardrobe_rakata_male_r01",
  customName = "Rakata (Model Test)",
  mobType = MOB_NPC,
  socialGroup = "",

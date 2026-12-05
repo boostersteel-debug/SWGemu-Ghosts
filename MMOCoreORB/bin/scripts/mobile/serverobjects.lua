@@ -51,3 +51,7 @@ includeFile("outfits/serverobjects.lua")
 includeFile("../custom_scripts/mobile/serverobjects.lua")
 
 includeFile("ghosts_male_species_npc_r01.lua")
+
+includeFile("ghosts_female_species_npc_r01.lua")
+
+includeFile("ghosts_species_endgame_r01.lua")

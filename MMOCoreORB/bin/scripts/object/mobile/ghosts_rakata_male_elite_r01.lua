@@ -1,0 +1,2 @@
+object_mobile_ghosts_rakata_male_elite_r01 = object_mobile_shared_ghosts_rakata_male_elite_r01:new {}
+ObjectTemplates:addTemplate(object_mobile_ghosts_rakata_male_elite_r01, "object/mobile/ghosts_rakata_male_elite_r01.iff")
