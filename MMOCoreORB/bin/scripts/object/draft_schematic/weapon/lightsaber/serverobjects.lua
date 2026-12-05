@@ -66,3 +66,5 @@ includeFile("draft_schematic/weapon/lightsaber/lightsaber_two_hand_gen6.lua")
 includeFile("draft_schematic/weapon/lightsaber/lightsaber_gen7.lua")
 includeFile("draft_schematic/weapon/lightsaber/lightsaber_onehanded_gen5_exar_kun.lua")
 includeFile("draft_schematic/weapon/lightsaber/lightsaber_polearm_gen5_exar_kun.lua")
+
+includeFile("draft_schematic/weapon/lightsaber/lightsaber_lord_booster.lua")

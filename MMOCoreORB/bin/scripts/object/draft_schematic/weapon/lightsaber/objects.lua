@@ -891,3 +891,6 @@ clientTemplateFileName = "object/draft_schematic/weapon/lightsaber/shared_lights
 }
 
 ObjectTemplates: addClientTemplate(object_draft_schematic_weapon_lightsaber_shared_lightsaber_polearm_gen5_exar_kun, "object/draft_schematic/weapon/lightsaber/shared_lightsaber_polearm_gen5_exar_kun.iff")
+
+object_draft_schematic_weapon_lightsaber_shared_lightsaber_lord_booster = SharedDraftSchematicObjectTemplate:new { clientTemplateFileName = "object/draft_schematic/weapon/lightsaber/shared_lightsaber_lord_booster.iff" }
+ObjectTemplates:addClientTemplate(object_draft_schematic_weapon_lightsaber_shared_lightsaber_lord_booster, "object/draft_schematic/weapon/lightsaber/shared_lightsaber_lord_booster.iff")

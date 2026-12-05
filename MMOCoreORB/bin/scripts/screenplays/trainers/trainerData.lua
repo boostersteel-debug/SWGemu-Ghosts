@@ -552,7 +552,25 @@ trainerSkills = {
 		"social_politician_urban_01",
 		"social_politician_urban_02",
 		"social_politician_urban_03",
-		"social_politician_urban_04"
+		"social_politician_urban_04",
+		"social_politician_advanced_novice",
+		"social_politician_advanced_accuracy_01",
+		"social_politician_advanced_accuracy_02",
+		"social_politician_advanced_accuracy_03",
+		"social_politician_advanced_accuracy_04",
+		"social_politician_advanced_speed_01",
+		"social_politician_advanced_speed_02",
+		"social_politician_advanced_speed_03",
+		"social_politician_advanced_speed_04",
+		"social_politician_advanced_ability_01",
+		"social_politician_advanced_ability_02",
+		"social_politician_advanced_ability_03",
+		"social_politician_advanced_ability_04",
+		"social_politician_advanced_support_01",
+		"social_politician_advanced_support_02",
+		"social_politician_advanced_support_03",
+		"social_politician_advanced_support_04",
+		"social_politician_advanced_master"
 	},
 
 	trainer_ranger = {
@@ -1037,3 +1055,46 @@ trainerSkills = {
 		"jedi_dark_lord_master"
 	},
 }
+
+-- Advanced professions use the corresponding existing profession trainer.
+-- Skill prerequisites, XP requirements and skill mods remain authoritative in skills.iff.
+local advancedTrainerTrees = {
+	trainer_dancer = "social_dancer_advanced",
+	trainer_musician = "social_musician_advanced",
+	trainer_artisan = "crafting_artisan_advanced",
+	trainer_droidengineer = "crafting_droidengineer_advanced",
+	trainer_weaponsmith = "crafting_weaponsmith_advanced",
+	trainer_armorsmith = "crafting_armorsmith_advanced",
+	trainer_chef = "crafting_chef_advanced",
+	trainer_doctor = "science_doctor_advanced",
+	trainer_bountyhunter = "combat_bountyhunter_advanced",
+	trainer_unarmed = "combat_unarmed_advanced",
+	trainer_carbine = "combat_carbine_advanced",
+	trainer_commando = "combat_commando_advanced",
+	trainer_pistol = "combat_pistol_advanced",
+	trainer_rifleman = "combat_rifleman_advanced",
+	trainer_1hsword = "combat_1hsword_advanced",
+	trainer_2hsword = "combat_2hsword_advanced",
+	trainer_polearm = "combat_polearm_advanced",
+	trainer_smuggler = "combat_smuggler_advanced",
+	trainer_ranger = "outdoors_ranger_advanced",
+	trainer_creaturehandler = "outdoors_creaturehandler_advanced",
+	trainer_bioengineer = "outdoors_bio_engineer_advanced",
+	trainer_merchant = "crafting_merchant_advanced",
+	trainer_architect = "crafting_architect_advanced",
+	trainer_tailor = "crafting_tailor_advanced"
+}
+
+local advancedBranches = { "accuracy", "speed", "ability", "support" }
+
+for trainerType, skillTree in pairs(advancedTrainerTrees) do
+	local skills = trainerSkills[trainerType]
+
+	table.insert(skills, skillTree .. "_novice")
+	for _, branch in ipairs(advancedBranches) do
+		for tier = 1, 4 do
+			table.insert(skills, skillTree .. "_" .. branch .. "_0" .. tier)
+		end
+	end
+	table.insert(skills, skillTree .. "_master")
+end

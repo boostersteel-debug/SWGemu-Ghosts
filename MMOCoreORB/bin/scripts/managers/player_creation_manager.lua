@@ -35,7 +35,7 @@ survivalKnife = "object/weapon/melee/knife/knife_survival.iff"
 
 genericTool = "object/tangible/crafting/station/generic_tool.iff"
 
-unitool = "object/tangible/survey_tool/survey_tool_all.iff"
+organictool = "object/tangible/survey_tool/survey_tool_organic.iff"
 
 foodTool = "object/tangible/crafting/station/food_tool.iff"
 
@@ -54,7 +54,7 @@ padawanRobe = "object/tangible/wearables/robe/robe_jedi_padawan.iff"
 professionSpecificItems = {
 	combat_brawler = { brawlerOneHander, brawlerTwoHander, brawlerPolearm },
 	combat_marksman = { marksmanPistol, marksmanCarbine, marksmanRifle },
-	crafting_artisan = { genericTool, mineralTool, chemicalTool,unitool },
+	crafting_artisan = { genericTool, mineralTool, chemicalTool, organictool },
 	combat_jedi = { padawanRobe },
 	outdoors_scout = { genericTool },
 	science_medic = { foodTool },

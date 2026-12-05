@@ -53,8 +53,8 @@ Saber2hHit2Command = {
 	forceCostMultiplier = 1.5,
 	visMod = 25,
 
-	animation = "combo_jedi_1",
-	animType = GENERATE_INTENSITY,
+	animation = "sword_2h_combo_2b",
+	animType = GENERATE_NONE,
 
 	combatSpam = "saber2hhit2",
 

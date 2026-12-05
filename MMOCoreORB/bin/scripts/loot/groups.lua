@@ -738,3 +738,10 @@ includeFile("groups/wearables/wearables_common.lua")
 includeFile("groups/wearables/wearables_rare.lua")
 includeFile("groups/wearables/wearables_scarce.lua")
 includeFile("groups/wearables/wearables_uncommon.lua")
+
+
+includeFile("groups/armor/ghosts_revan_helmets.lua")
+includeFile("groups/armor/ghosts_revan_drop_sith_hup.lua")
+includeFile("groups/armor/ghosts_revan_drop_sith_hdn.lua")
+includeFile("groups/armor/ghosts_revan_drop_jedi_hup.lua")
+includeFile("groups/armor/ghosts_revan_drop_jedi_hdn.lua")

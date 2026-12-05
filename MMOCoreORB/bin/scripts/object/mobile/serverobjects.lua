@@ -2666,3 +2666,6 @@ includeFile("mobile/ghost_lifeday_bacca.lua")
 includeFile("mobile/ghost_lifeday_freyyr.lua")
 includeFile("mobile/ghost_lifeday_chaldrrl.lua")
 includeFile("mobile/passenger_flash_speeder.lua")
+
+includeFile("mobile/ghosts_pureblood_male_npc_r01.lua")
+includeFile("mobile/ghosts_rakata_male_npc_r01.lua")

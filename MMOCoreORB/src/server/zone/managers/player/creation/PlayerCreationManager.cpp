@@ -368,6 +368,10 @@ bool PlayerCreationManager::createCharacter(ClientCreateCharacterCallback* callb
 	callback->getHairObject(hairTemplate);
 	callback->getHairCustomization(hairCustomization);
 
+	info(true) << "Character creation appearance race=" << raceFile
+			<< " hairTemplate=" << (hairTemplate.isEmpty() ? "<empty>" : hairTemplate)
+			<< " hairCustomizationBytes=" << hairCustomization.length();
+
 	float height = callback->getHeight();
 	height = Math::max(Math::min(height, playerTemplate->getMaxScale()), playerTemplate->getMinScale());
 
@@ -873,6 +877,9 @@ void PlayerCreationManager::addHair(CreatureObject* creature,
 		tanoHair->setCustomizationString(hairCustomization);
 
 	creature->transferObject(tanoHair, 4);
+
+	info(true) << "Character creation hair attached player=" << creature->getFirstName()
+			<< " template=" << hairTemplate << " objectID=" << tanoHair->getObjectID();
 }
 
 void PlayerCreationManager::addCustomization(CreatureObject* creature,

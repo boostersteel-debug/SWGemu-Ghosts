@@ -20,7 +20,12 @@ social_language_basic_comprehend = {
 	speciesRequired = {},
 	jediStateRequired = 0,
 	skillAbility = {},
-	commands = {},
+	-- Used by the travel-map purchase button. Every playable species receives
+	-- this common starting skill, so the command must be present in the
+	-- PlayerObject ability list for ordinary (non-privileged) characters.
+	commands = {
+		"purchaseTicket"
+	},
 	skillModifiers = {
 		{ "language_basic_comprehend", 100 }
 	},

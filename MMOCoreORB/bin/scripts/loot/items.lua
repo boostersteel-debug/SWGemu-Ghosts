@@ -2294,3 +2294,9 @@ includeFile("items/wearables/wookiee/wke_skirt_s04.lua")
 includeFile("items/lightsabers/ls_one_hand_gen5_scheme.lua")
 includeFile("items/lightsabers/ls_polearm_gen5_scheme.lua")
 includeFile("items/lightsabers/ls_two_hand_gen5_scheme.lua")
+
+
+includeFile("items/armor/ghosts_revan_sith_hup.lua")
+includeFile("items/armor/ghosts_revan_sith_hdn.lua")
+includeFile("items/armor/ghosts_revan_jedi_hup.lua")
+includeFile("items/armor/ghosts_revan_jedi_hdn.lua")

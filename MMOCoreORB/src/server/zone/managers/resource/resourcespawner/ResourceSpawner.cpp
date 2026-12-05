@@ -784,7 +784,15 @@ void ResourceSpawner::sendResourceListForSurvey(CreatureObject* player,
 		if (!resourceSpawn->inShift())
 			continue;
 
-		if (resourceSpawn->getSurveyToolType() == toolType || (toolType == SurveyTool::INORGANIC && resourceSpawn->isType("inorganic"))) {
+		const bool completeSurveyTool = toolType == SurveyTool::ALL;
+		const bool standardSurveyTool = resourceSpawn->getSurveyToolType() == toolType;
+		const bool organicSurveyTool = toolType == SurveyTool::ORGANIC &&
+			resourceSpawn->getSurveyToolType() != SurveyTool::NOTYPE && resourceSpawn->isType("organic");
+		const bool inorganicSurveyTool = toolType == SurveyTool::INORGANIC && resourceSpawn->isType("inorganic");
+
+		// NOTYPE resources cannot be surveyed by any standard device and must not
+		// appear in the complete tool either.
+		if ((completeSurveyTool && resourceSpawn->getSurveyToolType() != SurveyTool::NOTYPE) || standardSurveyTool || organicSurveyTool || inorganicSurveyTool) {
 			matchingResources.put(resourceSpawn->getDespawned(), resourceSpawn);
 		}
 	}
@@ -793,6 +801,10 @@ void ResourceSpawner::sendResourceListForSurvey(CreatureObject* player,
 		auto resourceSpawn = matchingResources.elementAt(i).getValue();
 		message->addResource(resourceSpawn->getName(), resourceSpawn->getType(), resourceSpawn->_getObjectID());
 	}
+
+	info("Survey list toolType=" + String::valueOf(toolType) + " surveyType=" + surveyType +
+		" zone=" + zone->getZoneName() + " active=" + String::valueOf(zoneMap->size()) +
+		" matched=" + String::valueOf(matchingResources.size()) + " player=" + player->getFirstName());
 
 	message->finish(surveyType, player->getObjectID());
 

@@ -18,6 +18,10 @@ public:
 	}
 
 	int doQueueCommand(CreatureObject* creature, const uint64& target, const UnicodeString& arguments) const {
+		info(true) << "PurchaseTicket received player=" << creature->getFirstName()
+				<< " adminLevel=" << (creature->getPlayerObject() == nullptr ? -1 : creature->getPlayerObject()->getAdminLevel())
+				<< " arguments=" << arguments.toString();
+
 		if (!checkStateMask(creature))
 			return INVALIDSTATE;
 
@@ -143,11 +147,17 @@ public:
 		}
 
 		//Check to see if this point can be reached from this location.
-		if (!pmDeparture->isTravelToLocationPermitted(departurePoint, arrivalPlanet, arrivalPoint))
+		if (!pmDeparture->isTravelToLocationPermitted(departurePoint, arrivalPlanet, arrivalPoint)) {
+			info(true) << "PurchaseTicket rejected outbound route departure=" << departurePlanet << ":" << departurePoint
+					<< " arrival=" << arrivalPlanet << ":" << arrivalPoint;
 			return GENERALERROR;
+		}
 
-		if (roundTrip && !pmArrival->isTravelToLocationPermitted(arrivalPoint, departurePlanet, departurePoint))
+		if (roundTrip && !pmArrival->isTravelToLocationPermitted(arrivalPoint, departurePlanet, departurePoint)) {
+			info(true) << "PurchaseTicket rejected return route departure=" << arrivalPlanet << ":" << arrivalPoint
+					<< " arrival=" << departurePlanet << ":" << departurePoint;
 			return GENERALERROR; //If they are doing a round trip, make sure they can travel back.
+		}
 
 		int baseFare = pmDeparture->getTravelFare(departurePlanet, arrivalPlanet);
 

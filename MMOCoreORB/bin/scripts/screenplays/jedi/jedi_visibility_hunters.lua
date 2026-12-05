@@ -1,456 +1,257 @@
--- Coded by BoosterSteel 19-03-2026
---[[
-    Jedi Visibility Hunter System
-    Location: MMOCoreORB/bin/scripts/screenplays/jedi/jedi_visibility_hunters.lua
-
-    SYSTEM 1 - Bounty Hunters (visibility >= 75):
-      A bounty hunter spawns near any Jedi with 75+ visibility.
-      Checked every 30-90 minutes randomly.
-      Awards gcw_skill_xp on kill.
-
-    SYSTEM 2 - Imperial Squad (FRS rank >= 8):
-      Darth Vader + 1 Shadow Guard + 5 Dark Troopers spawn as a squad.
-      Spawn interval: every 2 hours.
-      50,000 gcw_skill_xp split across all mobs (Vader=20k, Guard=10k, Troopers=4k each)
-]]
-
-JediVisibilityHunters = ScreenPlay:new {
-    numberOfActs = 1,
-    screenPlayName = "JediVisibilityHunters",
-}
-
+-- Authoritative NPC bounty encounters for Ghosts of the Old Republic.
+JediVisibilityHunters = ScreenPlay:new { numberOfActs = 1, screenPlayName = "JediVisibilityHunters" }
 registerScreenPlay("JediVisibilityHunters", false)
 
--- ============================================================
--- CONSTANTS
--- ============================================================
+local BH_MIN_MS, BH_MAX_MS = 30 * 60 * 1000, 90 * 60 * 1000
+local ELITE_MS, POLL_MS = 2 * 60 * 60 * 1000, 10000
 
-local VISIBILITY_THRESHOLD  = 75
-local BH_SPAWN_MIN_MS       = 5 * 60 * 1000     -- 5 minutes (TESTING - change back to 30 * 60 * 1000)
-local BH_SPAWN_MAX_MS       = 5 * 60 * 1000     -- 5 minutes (TESTING - change back to 90 * 60 * 1000)
-local BH_XP                 = 5000
-local IMPERIAL_INTERVAL_MS  = 2 * 60 * 60 * 1000 -- 2 hours
-local IMPERIAL_MIN_RANK     = 8
-local VADER_XP              = 20000
-local SHADOW_GUARD_XP       = 10000
-local DARK_TROOPER_XP       = 4000  -- x5 = 20000, total = 50000
-local POLL_MS               = 10000
-
--- ============================================================
--- HELPERS
--- ============================================================
-
-local function playerKey(pPlayer, prefix, suffix)
-    return prefix .. ":" .. SceneObject(pPlayer):getObjectID() .. ":" .. suffix
+local function k(p, kind, suffix)
+    return "NpcHunter:" .. SceneObject(p):getObjectID() .. ":" .. kind .. ":" .. suffix
 end
 
-local function bhKey(pPlayer, suffix)
-    return playerKey(pPlayer, "BHHunter", suffix)
+local function visibility(p)
+    local ghost = CreatureObject(p):getPlayerObject()
+    return ghost ~= nil and PlayerObject(ghost):getVisibility() or 0
 end
 
-local function impKey(pPlayer, suffix)
-    return playerKey(pPlayer, "ImpSquad", suffix)
-end
-
-local function getVisibility(pPlayer)
-    local pGhost = CreatureObject(pPlayer):getPlayerObject()
-    if pGhost == nil then return 0 end
-    return PlayerObject(pGhost):getVisibility()
-end
-
-local function getFrsRank(pPlayer)
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_master") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_master")  then return 11 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_10") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_10") then return 10 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_09") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_09") then return 9 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_08") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_08") then return 8 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_07") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_07") then return 7 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_06") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_06") then return 6 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_05") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_05") then return 5 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_04") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_04") then return 4 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_03") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_03") then return 3 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_02") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_02") then return 2 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_rank_01") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_rank_01") then return 1 end
-    if CreatureObject(pPlayer):hasSkill("force_rank_light_novice") or
-       CreatureObject(pPlayer):hasSkill("force_rank_dark_novice")  then return 0 end
+local function rank(p)
+    if CreatureObject(p):hasSkill("force_rank_light_master") or CreatureObject(p):hasSkill("force_rank_dark_master") then return 11 end
+    for i = 10, 1, -1 do
+        local box = string.format("rank_%02d", i)
+        if CreatureObject(p):hasSkill("force_rank_light_" .. box) or CreatureObject(p):hasSkill("force_rank_dark_" .. box) then return i end
+    end
+    if CreatureObject(p):hasSkill("force_rank_light_novice") or CreatureObject(p):hasSkill("force_rank_dark_novice") then return 0 end
     return -1
 end
 
-local function isJedi(pPlayer)
-    return CreatureObject(pPlayer):hasSkill("force_title_jedi_rank_01") or
-           CreatureObject(pPlayer):hasSkill("force_title_jedi_rank_02") or
-           CreatureObject(pPlayer):hasSkill("force_title_jedi_rank_03")
+local function isJedi(p)
+    return p ~= nil and (CreatureObject(p):hasSkill("force_title_jedi_rank_01") or
+        CreatureObject(p):hasSkill("force_title_jedi_rank_02") or CreatureObject(p):hasSkill("force_title_jedi_rank_03"))
 end
 
-local function spawnNearPlayer(pPlayer, template)
-    local zone = SceneObject(pPlayer):getZoneName()
+local function isElite(p)
+    return CreatureObject(p):hasSkill("jedi_grand_master_novice") or CreatureObject(p):hasSkill("jedi_grand_master_master") or
+        CreatureObject(p):hasSkill("jedi_dark_lord_novice") or CreatureObject(p):hasSkill("jedi_dark_lord_master")
+end
+
+local function eligible(p)
+    return isJedi(p) and isPlayerOnBountyList(p)
+end
+
+local function spawnNear(p, template, i)
+    local zone = SceneObject(p):getZoneName()
     if zone == nil or zone == "" then return nil end
-    local px = SceneObject(pPlayer):getWorldPositionX()
-    local py = SceneObject(pPlayer):getWorldPositionY()
-    local pz = SceneObject(pPlayer):getWorldPositionZ()
-    -- Spawn at 25m in 8 directions
-    local d, dd = 25, 18
-    local candidates = {
-        {d,0},{0,d},{-d,0},{0,-d},
-        {dd,dd},{-dd,dd},{dd,-dd},{-dd,-dd},
-    }
-    for _, off in ipairs(candidates) do
-        local pMob = spawnMobile(zone, template, 0, px+off[1], pz, py+off[2], 0, 0)
-        if pMob ~= nil then return pMob end
+    local angle = (i - 1) * math.pi * 2 / 10
+    local distance = 28 + ((i - 1) % 3) * 4
+    return spawnMobile(zone, template, 0,
+        SceneObject(p):getWorldPositionX() + math.cos(angle) * distance,
+        SceneObject(p):getWorldPositionZ(),
+        SceneObject(p):getWorldPositionY() + math.sin(angle) * distance,
+        math.random(0, 359), 0)
+end
+
+local function engage(hunter, target)
+    AiAgent(hunter):setDefender(target)
+    CreatureObject(hunter):engageCombat(target)
+end
+
+function JediVisibilityHunters:isActive(p, kind)
+    local count = readData(k(p, kind, "count")) or 0
+    for i = 1, count do
+        local id = readData(k(p, kind, "id" .. i))
+        local mob = id ~= nil and id ~= 0 and getSceneObject(id) or nil
+        if mob ~= nil and not CreatureObject(mob):isDead() then return true end
     end
-    return nil
+    return false
 end
 
-local function addHunterWaypoint(pPlayer, pMob, name)
-    local pGhost = CreatureObject(pPlayer):getPlayerObject()
-    if pGhost == nil then return 0 end
-    local zone = SceneObject(pPlayer):getZoneName()
-    local mx = SceneObject(pMob):getWorldPositionX()
-    local my = SceneObject(pMob):getWorldPositionY()
-    return PlayerObject(pGhost):addWaypoint(zone, name, "", mx, my, WAYPOINTRED, true, true, 0)
+function JediVisibilityHunters:removeWaypoint(p, kind)
+    local id = readData(k(p, kind, "waypoint"))
+    local ghost = CreatureObject(p):getPlayerObject()
+    if id ~= nil and id ~= 0 and ghost ~= nil then PlayerObject(ghost):removeWaypoint(id, true) end
+    writeData(k(p, kind, "waypoint"), 0)
 end
 
-local function removeWaypoint(pPlayer, wpID)
-    if wpID == nil or wpID == 0 then return end
-    local pGhost = CreatureObject(pPlayer):getPlayerObject()
-    if pGhost ~= nil then
-        PlayerObject(pGhost):removeWaypoint(wpID, true)
+function JediVisibilityHunters:cleanup(p, kind)
+    if p == nil then return end
+    local count = readData(k(p, kind, "count")) or 0
+    for i = 1, count do
+        local id = readData(k(p, kind, "id" .. i))
+        local mob = id ~= nil and id ~= 0 and getSceneObject(id) or nil
+        if mob ~= nil and not CreatureObject(mob):isDead() then SceneObject(mob):destroyObjectFromWorld() end
+        writeData(k(p, kind, "id" .. i), 0)
     end
+    self:removeWaypoint(p, kind)
+    writeData(k(p, kind, "count"), 0)
+    writeStringData(k(p, kind, "zone"), "")
 end
 
--- ============================================================
--- SYSTEM 1 — BOUNTY HUNTER (visibility >= 75)
--- ============================================================
-
-function JediVisibilityHunters:startBountyHunting(pPlayer)
-    if pPlayer == nil then return end
-    if not isJedi(pPlayer) then return end
-    if readData(bhKey(pPlayer, "active")) == 1 then return end
-
-    writeData(bhKey(pPlayer, "active"), 1)
-    self:scheduleBountyHunter(pPlayer)
-    CreatureObject(pPlayer):sendSystemMessage("\\#FF8C00 Word of your power has reached the bounty hunter boards. Watch your back.")
-end
-
-function JediVisibilityHunters:scheduleBountyHunter(pPlayer)
-    if pPlayer == nil then return end
-    if not isJedi(pPlayer) then
-        writeData(bhKey(pPlayer, "active"), 0)
-        return
-    end
-    local delay = BH_SPAWN_MIN_MS + math.random(0, BH_SPAWN_MAX_MS - BH_SPAWN_MIN_MS)
-    createEvent(delay, "JediVisibilityHunters", "spawnBountyHunter", pPlayer, "")
-end
-
-function JediVisibilityHunters:spawnBountyHunter(pPlayer, params)
-    if pPlayer == nil then return end
-
-    -- Only spawn if visibility is still 75+
-    if getVisibility(pPlayer) < VISIBILITY_THRESHOLD then
-        self:scheduleBountyHunter(pPlayer)
-        return
-    end
-
-    -- Don't spawn if one is already active
-    local existingID = readData(bhKey(pPlayer, "hunter_id"))
-    if existingID ~= nil and existingID ~= 0 then
-        local pEx = getSceneObject(existingID)
-        if pEx ~= nil and not CreatureObject(pEx):isDead() then
-            self:scheduleBountyHunter(pPlayer)
-            return
+function JediVisibilityHunters:spawnGroup(p, kind, template, count, name, callback)
+    if p == nil or self:isActive(p, kind) then return false end
+    self:cleanup(p, kind)
+    local first, spawned = nil, 0
+    for i = 1, count do
+        local mob = spawnNear(p, template, i)
+        if mob ~= nil then
+            spawned = spawned + 1
+            first = first or mob
+            SceneObject(mob):setCustomObjectName(name)
+            writeData(k(p, kind, "id" .. spawned), SceneObject(mob):getObjectID())
+            engage(mob, p)
         end
     end
-
-    local pHunter = spawnNearPlayer(pPlayer, "jedi_bounty_hunter")
-    if pHunter == nil then
-        self:scheduleBountyHunter(pPlayer)
-        return
+    if spawned == 0 then return false end
+    writeData(k(p, kind, "count"), spawned)
+    writeStringData(k(p, kind, "zone"), SceneObject(p):getZoneName())
+    local ghost = CreatureObject(p):getPlayerObject()
+    if ghost ~= nil then
+        writeData(k(p, kind, "waypoint"), PlayerObject(ghost):addWaypoint(SceneObject(p):getZoneName(), name, "",
+            SceneObject(first):getWorldPositionX(), SceneObject(first):getWorldPositionY(), WAYPOINTRED, true, true, 0))
     end
-
-    local playerName = CreatureObject(pPlayer):getFirstName()
-    SceneObject(pHunter):setCustomObjectName("Bounty Hunter")
-    writeData(bhKey(pPlayer, "hunter_id"), SceneObject(pHunter):getObjectID())
-
-    local wpID = addHunterWaypoint(pPlayer, pHunter, "Bounty Hunter")
-    writeData(bhKey(pPlayer, "waypoint_id"), wpID)
-
-    CreatureObject(pPlayer):sendSystemMessage("\\#FF8C00[Bounty Hunter]: " .. playerName .. ". The guild posted your bounty this morning. Biggest payday I have seen in years. Nothing personal.")
-    -- Attack taunt after 4 seconds
-    createEvent(4000, "JediVisibilityHunters", "bhAttackTaunt", pPlayer, "")
-
-    createEvent(POLL_MS, "JediVisibilityHunters", "checkBHKill", pPlayer, "")
+    createObserver(OBJECTDESTRUCTION, "JediVisibilityHunters", callback, p)
+    createEvent(POLL_MS, "JediVisibilityHunters", "poll", p, kind)
+    return true
 end
 
-function JediVisibilityHunters:checkBHKill(pPlayer, params)
-    if pPlayer == nil then return end
-    local hunterID = readData(bhKey(pPlayer, "hunter_id"))
-    if hunterID == nil or hunterID == 0 then
-        self:scheduleBountyHunter(pPlayer)
-        return
+function JediVisibilityHunters:killedByGroup(p, killer, kind)
+    if killer == nil then return false end
+    local killerID = SceneObject(killer):getObjectID()
+    for i = 1, (readData(k(p, kind, "count")) or 0) do
+        if readData(k(p, kind, "id" .. i)) == killerID then return true end
     end
-    local pHunter = getSceneObject(hunterID)
-    if pHunter == nil or CreatureObject(pHunter):isDead() then
-        self:onBHKilled(pPlayer)
+    return false
+end
+
+function JediVisibilityHunters:poll(p, kind)
+    if p == nil then return end
+    if SceneObject(p):getZoneName() ~= readStringData(k(p, kind, "zone")) then self:cleanup(p, kind); return end
+    if self:isActive(p, kind) then createEvent(POLL_MS, "JediVisibilityHunters", "poll", p, kind); return end
+    self:removeWaypoint(p, kind)
+    writeData(k(p, kind, "count"), 0)
+    if kind == "bh" then
+        CreatureObject(p):awardExperience("gcw_skill_xp", 5000)
+        CreatureObject(p):sendSystemMessage("\\#FFD700 The hunters are defeated, but the posted bounty remains active.")
+        self:scheduleBountyHunter(p)
+    elseif kind == "mando" then
+        CreatureObject(p):awardExperience("gcw_skill_xp", 50000)
+        CreatureObject(p):sendSystemMessage("\\#FFD700 The ten Mandalorians are defeated. Your permanent bounty remains.")
+        self:scheduleMandalorians(p)
     else
-        createEvent(POLL_MS, "JediVisibilityHunters", "checkBHKill", pPlayer, "")
+        CreatureObject(p):awardExperience("gcw_skill_xp", 20000)
+        CreatureObject(p):sendSystemMessage("\\#FF4444 Vader has withdrawn. The Empire will return.")
+        self:scheduleVader(p)
     end
 end
 
-function JediVisibilityHunters:onBHKilled(pPlayer)
-    if pPlayer == nil then return end
-    removeWaypoint(pPlayer, readData(bhKey(pPlayer, "waypoint_id")))
-    writeData(bhKey(pPlayer, "waypoint_id"), 0)
-    writeData(bhKey(pPlayer, "hunter_id"), 0)
-    CreatureObject(pPlayer):awardExperience("gcw_skill_xp", BH_XP)
-    CreatureObject(pPlayer):sendSystemMessage("\\#FFD700 The bounty hunter is dead. The contract is void. For now. (+" .. BH_XP .. " GCW Skill XP)")
-    self:scheduleBountyHunter(pPlayer)
-end
-
--- ============================================================
--- STOP BOUNTY HUNTING
--- ============================================================
-
-function JediVisibilityHunters:stopBountyHunting(pPlayer)
-    if pPlayer == nil then return end
-    writeData(bhKey(pPlayer, "active"), 0)
-    local hunterID = readData(bhKey(pPlayer, "hunter_id"))
-    if hunterID ~= nil and hunterID ~= 0 then
-        local pHunter = getSceneObject(hunterID)
-        if pHunter ~= nil and not CreatureObject(pHunter):isDead() then
-            SceneObject(pHunter):destroyObjectFromWorld()
+function JediVisibilityHunters:onBHTargetKilled(p, killer)
+    if p == nil then return 1 end
+    local npcKill = self:killedByGroup(p, killer, "bh")
+    self:cleanup(p, "bh")
+    if npcKill and not isElite(p) then
+        if removePlayerFromBountyList(p) then
+            CreatureObject(p):sendSystemMessage("\\#FF8C00 The NPC hunters fulfilled the contract. Your ordinary bounty was cleared.")
         end
-        writeData(bhKey(pPlayer, "hunter_id"), 0)
+        writeData(k(p, "bh", "enabled"), 0)
+    elseif eligible(p) then
+        self:scheduleBountyHunter(p)
     end
-    removeWaypoint(pPlayer, readData(bhKey(pPlayer, "waypoint_id")))
-    writeData(bhKey(pPlayer, "waypoint_id"), 0)
+    return 1
 end
 
--- ============================================================
--- SYSTEM 2 — IMPERIAL SQUAD (FRS rank >= 8)
--- ============================================================
-
-function JediVisibilityHunters:startImperialHunting(pPlayer)
-    if pPlayer == nil then return end
-    if getFrsRank(pPlayer) < IMPERIAL_MIN_RANK then return end
-    if readData(impKey(pPlayer, "active")) == 1 then return end
-
-    writeData(impKey(pPlayer, "active"), 1)
-    self:scheduleImperialSquad(pPlayer)
-    CreatureObject(pPlayer):sendSystemMessage("\\#FF4444 Your power has drawn the attention of the Empire itself. Darth Vader has been dispatched.")
+function JediVisibilityHunters:onMandoTargetKilled(p, killer)
+    if p ~= nil then self:cleanup(p, "mando"); self:scheduleMandalorians(p) end
+    return 1
 end
 
-function JediVisibilityHunters:scheduleImperialSquad(pPlayer)
-    if pPlayer == nil then return end
-    if getFrsRank(pPlayer) < IMPERIAL_MIN_RANK then
-        writeData(impKey(pPlayer, "active"), 0)
-        return
-    end
-    createEvent(IMPERIAL_INTERVAL_MS, "JediVisibilityHunters", "spawnImperialSquad", pPlayer, "")
+function JediVisibilityHunters:onVaderTargetKilled(p, killer)
+    if p ~= nil then self:cleanup(p, "vader"); self:scheduleVader(p) end
+    return 1
 end
 
-function JediVisibilityHunters:spawnImperialSquad(pPlayer, params)
-    if pPlayer == nil then return end
-    if getFrsRank(pPlayer) < IMPERIAL_MIN_RANK then
-        writeData(impKey(pPlayer, "active"), 0)
-        return
-    end
-
-    -- Don't spawn if squad still active
-    local vaderID = readData(impKey(pPlayer, "vader_id"))
-    if vaderID ~= nil and vaderID ~= 0 then
-        local pVader = getSceneObject(vaderID)
-        if pVader ~= nil and not CreatureObject(pVader):isDead() then
-            self:scheduleImperialSquad(pPlayer)
-            return
-        end
-    end
-
-    local playerName = CreatureObject(pPlayer):getFirstName()
-
-    -- Spawn Darth Vader
-    local pVader = spawnNearPlayer(pPlayer, "imperial_darth_vader")
-    if pVader == nil then
-        self:scheduleImperialSquad(pPlayer)
-        return
-    end
-    writeData(impKey(pPlayer, "vader_id"), SceneObject(pVader):getObjectID())
-    local vaderWP = addHunterWaypoint(pPlayer, pVader, "Darth Vader")
-    writeData(impKey(pPlayer, "vader_wp"), vaderWP)
-
-    -- Spawn Shadow Guard
-    local pGuard = spawnNearPlayer(pPlayer, "imperial_black_stormtrooper")
-    if pGuard ~= nil then
-        writeData(impKey(pPlayer, "guard_id"), SceneObject(pGuard):getObjectID())
-    end
-
-    -- Spawn 5 Dark Troopers
-    for i = 1, 5 do
-        local pTrooper = spawnNearPlayer(pPlayer, "imperial_dark_trooper")
-        if pTrooper ~= nil then
-            writeData(impKey(pPlayer, "trooper_id_" .. i), SceneObject(pTrooper):getObjectID())
-        end
-    end
-
-    -- Vader spawn dialogue
-    CreatureObject(pPlayer):sendSystemMessage("\\#FF4444[Darth Vader]: I find your lack of surrender disturbing.")
-    createEvent(4000, "JediVisibilityHunters", "vaderAttackTaunt", pPlayer, "")
-
-    -- Start kill tracking
-    writeData(impKey(pPlayer, "kills"), 0)
-    writeData(impKey(pPlayer, "total"), 7)  -- Vader + Guard + 5 Troopers
-    createEvent(POLL_MS, "JediVisibilityHunters", "checkImperialKills", pPlayer, "")
-end
-
-function JediVisibilityHunters:bhAttackTaunt(pPlayer, params)
-    if pPlayer == nil then return end
-    CreatureObject(pPlayer):sendSystemMessage("\\#FF8C00[Bounty Hunter]: Don't make this harder than it needs to be. The guild wants you dead, not inconvenienced.")
-end
-
-function JediVisibilityHunters:vaderAttackTaunt(pPlayer, params)
-    if pPlayer == nil then return end
-    CreatureObject(pPlayer):sendSystemMessage("\\#FF4444[Darth Vader]: You should not have come back.")
-end
-
-function JediVisibilityHunters:checkImperialKills(pPlayer, params)
-    if pPlayer == nil then return end
-
-    local kills = 0
-    local total = readData(impKey(pPlayer, "total")) or 7
-
-    -- Check Vader
-    local vaderID = readData(impKey(pPlayer, "vader_id"))
-    local vaderDead = false
-    if vaderID ~= nil and vaderID ~= 0 then
-        local pVader = getSceneObject(vaderID)
-        if pVader == nil or CreatureObject(pVader):isDead() then
-            vaderDead = true
-            kills = kills + 1
-            -- Award Vader XP if not already awarded
-            if readData(impKey(pPlayer, "vader_xp_given")) ~= 1 then
-                writeData(impKey(pPlayer, "vader_xp_given"), 1)
-                removeWaypoint(pPlayer, readData(impKey(pPlayer, "vader_wp")))
-                writeData(impKey(pPlayer, "vader_wp"), 0)
-                CreatureObject(pPlayer):awardExperience("gcw_skill_xp", VADER_XP)
-                CreatureObject(pPlayer):sendSystemMessage("\\#FFD700 Darth Vader has fallen! (+" .. VADER_XP .. " GCW Skill XP)")
-            end
-        end
-    end
-
-    -- Check Shadow Guard
-    local guardID = readData(impKey(pPlayer, "guard_id"))
-    if guardID ~= nil and guardID ~= 0 then
-        local pGuard = getSceneObject(guardID)
-        if pGuard == nil or CreatureObject(pGuard):isDead() then
-            kills = kills + 1
-            if readData(impKey(pPlayer, "guard_xp_given")) ~= 1 then
-                writeData(impKey(pPlayer, "guard_xp_given"), 1)
-                CreatureObject(pPlayer):awardExperience("gcw_skill_xp", SHADOW_GUARD_XP)
-                CreatureObject(pPlayer):sendSystemMessage("\\#FFD700 Imperial Shadow Guard destroyed. (+" .. SHADOW_GUARD_XP .. " GCW Skill XP)")
-            end
-        end
-    end
-
-    -- Check Dark Troopers
-    for i = 1, 5 do
-        local trooperID = readData(impKey(pPlayer, "trooper_id_" .. i))
-        if trooperID ~= nil and trooperID ~= 0 then
-            local pTrooper = getSceneObject(trooperID)
-            if pTrooper == nil or CreatureObject(pTrooper):isDead() then
-                kills = kills + 1
-                if readData(impKey(pPlayer, "trooper_xp_" .. i)) ~= 1 then
-                    writeData(impKey(pPlayer, "trooper_xp_" .. i), 1)
-                    CreatureObject(pPlayer):awardExperience("gcw_skill_xp", DARK_TROOPER_XP)
-                    CreatureObject(pPlayer):sendSystemMessage("\\#FFD700 Dark Trooper destroyed. (+" .. DARK_TROOPER_XP .. " GCW Skill XP)")
-                end
-            end
-        end
-    end
-
-    if kills >= total then
-        self:onImperialSquadDefeated(pPlayer)
-    else
-        createEvent(POLL_MS, "JediVisibilityHunters", "checkImperialKills", pPlayer, "")
+function JediVisibilityHunters:scheduleBountyHunter(p)
+    if p ~= nil and eligible(p) then
+        createEvent(BH_MIN_MS + math.random(0, BH_MAX_MS - BH_MIN_MS), "JediVisibilityHunters", "spawnBountyHunter", p, "")
     end
 end
 
-function JediVisibilityHunters:onImperialSquadDefeated(pPlayer)
-    if pPlayer == nil then return end
-
-    -- Clear all tracking data
-    for i = 1, 5 do
-        writeData(impKey(pPlayer, "trooper_id_" .. i), 0)
-        writeData(impKey(pPlayer, "trooper_xp_" .. i), 0)
-    end
-    writeData(impKey(pPlayer, "vader_id"), 0)
-    writeData(impKey(pPlayer, "vader_xp_given"), 0)
-    writeData(impKey(pPlayer, "guard_id"), 0)
-    writeData(impKey(pPlayer, "guard_xp_given"), 0)
-    writeData(impKey(pPlayer, "kills"), 0)
-
-    CreatureObject(pPlayer):sendSystemMessage("\\#FF4444 The Imperial squad has been destroyed. The Empire does not forget. They will return.")
-    self:scheduleImperialSquad(pPlayer)
+function JediVisibilityHunters:startBountyHunting(p)
+    if p == nil or not eligible(p) or readData(k(p, "bh", "enabled")) == 1 then return end
+    writeData(k(p, "bh", "enabled"), 1)
+    self:scheduleBountyHunter(p)
+    CreatureObject(p):sendSystemMessage("\\#FF8C00 An active contract bearing your name has reached the bounty hunter guild.")
 end
 
--- ============================================================
--- LOGIN RESUME
--- ============================================================
+function JediVisibilityHunters:spawnBountyHunter(p)
+    if p == nil or readData(k(p, "bh", "enabled")) ~= 1 then return end
+    if not eligible(p) then self:stopBountyHunting(p); return end
+    if self:isActive(p, "bh") then return end
+    local count, r, vis = 1, math.max(0, rank(p)), visibility(p)
+    if r >= 3 or vis >= 100 then count = 2 end
+    if r >= 6 or vis >= 150 then count = 3 end
+    if r >= 9 or vis >= 200 then count = 5 end
+    if self:spawnGroup(p, "bh", "jedi_bounty_hunter", count, "Guild Bounty Hunter", "onBHTargetKilled") then
+        CreatureObject(p):sendSystemMessage("\\#FF8C00[Bounty Hunter]: Contract confirmed. Engage the target!")
+    else self:scheduleBountyHunter(p) end
+end
 
-function JediVisibilityHunters:onPlayerLoggedIn(pPlayer)
-    if pPlayer == nil then return end
+function JediVisibilityHunters:stopBountyHunting(p)
+    if p == nil then return end
+    self:cleanup(p, "bh")
+    writeData(k(p, "bh", "enabled"), 0)
+end
 
-    -- Resume bounty hunter system if visibility >= 75
-    if isJedi(pPlayer) and getVisibility(pPlayer) >= VISIBILITY_THRESHOLD then
-        if readData(bhKey(pPlayer, "active")) == 1 then
-            self:scheduleBountyHunter(pPlayer)
-        else
-            self:startBountyHunting(pPlayer)
-        end
-    end
-
-    -- Resume imperial squad system if rank >= 8
-    if getFrsRank(pPlayer) >= IMPERIAL_MIN_RANK then
-        if readData(impKey(pPlayer, "active")) == 1 then
-            self:scheduleImperialSquad(pPlayer)
-        else
-            self:startImperialHunting(pPlayer)
-        end
+function JediVisibilityHunters:scheduleMandalorians(p)
+    if p ~= nil and isElite(p) and readData(k(p, "mando", "enabled")) == 1 then
+        createEvent(ELITE_MS, "JediVisibilityHunters", "spawnMandalorians", p, "")
     end
 end
 
--- ============================================================
--- VISIBILITY CHECK HOOK
--- Called from jedi_point_sources.lua or jedi_trials.lua
--- when visibility changes
--- ============================================================
+function JediVisibilityHunters:spawnMandalorians(p)
+    if p == nil or not isElite(p) or readData(k(p, "mando", "enabled")) ~= 1 then return end
+    if self:spawnGroup(p, "mando", "jedi_hunter_mandalorian", 10, "Mandalorian Jedi Hunter", "onMandoTargetKilled") then
+        CreatureObject(p):sendSystemMessage("\\#FF8C00 A ten-warrior Mandalorian strike team has claimed your permanent contract.")
+    else self:scheduleMandalorians(p) end
+end
 
-function JediVisibilityHunters:checkVisibility(pPlayer)
-    if pPlayer == nil then return end
-    if not isJedi(pPlayer) then return end
-
-    local vis = getVisibility(pPlayer)
-    if vis >= VISIBILITY_THRESHOLD then
-        if readData(bhKey(pPlayer, "active")) ~= 1 then
-            self:startBountyHunting(pPlayer)
-        end
+function JediVisibilityHunters:scheduleVader(p)
+    if p ~= nil and isElite(p) and readData(k(p, "vader", "enabled")) == 1 then
+        createEvent(ELITE_MS, "JediVisibilityHunters", "spawnVader", p, "")
     end
 end
 
--- Called when player reaches FRS rank 8
-function JediVisibilityHunters:checkFrsRank(pPlayer)
-    if pPlayer == nil then return end
-    if getFrsRank(pPlayer) >= IMPERIAL_MIN_RANK then
-        if readData(impKey(pPlayer, "active")) ~= 1 then
-            self:startImperialHunting(pPlayer)
-        end
+function JediVisibilityHunters:spawnVader(p)
+    if p == nil or not isElite(p) or readData(k(p, "vader", "enabled")) ~= 1 then return end
+    if self:spawnGroup(p, "vader", "imperial_darth_vader", 1, "Darth Vader", "onVaderTargetKilled") then
+        CreatureObject(p):sendSystemMessage("\\#FF4444[Darth Vader]: Your defiance has attracted my personal attention.")
+    else self:scheduleVader(p) end
+end
+
+function JediVisibilityHunters:checkFrsRank(p)
+    if p == nil or not isElite(p) then return end
+    if readData(k(p, "mando", "enabled")) ~= 1 then writeData(k(p, "mando", "enabled"), 1); self:scheduleMandalorians(p) end
+    if readData(k(p, "vader", "enabled")) ~= 1 then writeData(k(p, "vader", "enabled"), 1); self:scheduleVader(p) end
+end
+
+function JediVisibilityHunters:checkVisibility(p)
+    if p ~= nil and eligible(p) then self:startBountyHunting(p) end
+    if p ~= nil then self:checkFrsRank(p) end
+end
+
+function JediVisibilityHunters:onPlayerLoggedIn(p)
+    if p == nil then return end
+    self:cleanup(p, "bh"); self:cleanup(p, "mando"); self:cleanup(p, "vader")
+    writeData(k(p, "bh", "enabled"), 0)
+    if eligible(p) then self:startBountyHunting(p) end
+    if isElite(p) then
+        writeData(k(p, "mando", "enabled"), 0); writeData(k(p, "vader", "enabled"), 0)
+        self:checkFrsRank(p)
     end
+end
+
+function JediVisibilityHunters:onPlayerLoggedOut(p)
+    if p == nil then return end
+    self:cleanup(p, "bh"); self:cleanup(p, "mando"); self:cleanup(p, "vader")
+    writeData(k(p, "bh", "enabled"), 0)
+    writeData(k(p, "mando", "enabled"), 0)
+    writeData(k(p, "vader", "enabled"), 0)
 end

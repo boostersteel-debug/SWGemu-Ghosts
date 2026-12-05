@@ -85,8 +85,8 @@ Saber2hFrenzyCommand = {
 		)
 	},
 
-	animation = "showoff_2",
-	animType = GENERATE_INTENSITY,
+	animation = "sword_2h_combo_2a",
+	animType = GENERATE_NONE,
 
 	combatSpam = "saber2hfrenzy",
 

@@ -49,3 +49,5 @@ includeFile("outfits/serverobjects.lua")
 
 -- Custom content - Loads last to allow for overrides
 includeFile("../custom_scripts/mobile/serverobjects.lua")
+
+includeFile("ghosts_male_species_npc_r01.lua")

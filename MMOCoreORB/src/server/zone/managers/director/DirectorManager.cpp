@@ -64,6 +64,7 @@
 #include "server/zone/objects/tangible/deed/Deed.h"
 #include "server/zone/managers/gcw/GCWManager.h"
 #include "server/zone/managers/jedi/JediManager.h"
+#include "server/zone/managers/mission/MissionManager.h"
 #include "server/zone/managers/skill/SkillManager.h"
 #include "server/zone/objects/region/CityRegion.h"
 #include "server/zone/managers/creature/CreatureTemplateManager.h"
@@ -471,6 +472,8 @@ void DirectorManager::initializeLuaEngine(Lua* luaEngine) {
 	luaEngine->registerFunction("getRandomNumber", getRandomNumber);
 	luaEngine->registerFunction("getHashCode", getHashCode);
 	luaEngine->registerFunction("forcePeace", forcePeace);
+	luaEngine->registerFunction("isPlayerOnBountyList", isPlayerOnBountyList);
+	luaEngine->registerFunction("removePlayerFromBountyList", removePlayerFromBountyList);
 	luaEngine->registerFunction("readSharedMemory", readSharedMemory);
 	luaEngine->registerFunction("writeSharedMemory", writeSharedMemory);
 	luaEngine->registerFunction("deleteSharedMemory", deleteSharedMemory);
@@ -2405,6 +2408,55 @@ int DirectorManager::forcePeace(lua_State* L) {
 	}
 
 	return 0;
+}
+
+int DirectorManager::isPlayerOnBountyList(lua_State* L) {
+	if (checkArgumentCount(L, 1) == 1) {
+		String err = "incorrect number of arguments passed to DirectorManager::isPlayerOnBountyList";
+		printTraceError(L, err);
+		ERROR_CODE = INCORRECT_ARGUMENTS;
+		return 0;
+	}
+
+	CreatureObject* player = (CreatureObject*)lua_touserdata(L, -1);
+
+	if (player == nullptr || !player->isPlayerCreature() || player->getZoneServer() == nullptr) {
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	MissionManager* missionManager = player->getZoneServer()->getMissionManager();
+	lua_pushboolean(L, missionManager != nullptr && missionManager->hasPlayerBountyTargetInList(player->getObjectID()));
+
+	return 1;
+}
+
+int DirectorManager::removePlayerFromBountyList(lua_State* L) {
+	if (checkArgumentCount(L, 1) == 1) {
+		String err = "incorrect number of arguments passed to DirectorManager::removePlayerFromBountyList";
+		printTraceError(L, err);
+		ERROR_CODE = INCORRECT_ARGUMENTS;
+		return 0;
+	}
+
+	CreatureObject* player = (CreatureObject*)lua_touserdata(L, -1);
+
+	if (player == nullptr || !player->isPlayerCreature() || player->getZoneServer() == nullptr) {
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	MissionManager* missionManager = player->getZoneServer()->getMissionManager();
+
+	if (missionManager == nullptr || !missionManager->hasPlayerBountyTargetInList(player->getObjectID())) {
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	missionManager->removePlayerFromBountyList(player->getObjectID());
+	lua_pushboolean(L, true);
+
+	return 1;
 }
 
 int DirectorManager::addStartingItemsInto(lua_State* L) {

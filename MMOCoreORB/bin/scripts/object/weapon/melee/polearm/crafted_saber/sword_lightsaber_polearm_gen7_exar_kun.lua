@@ -1,4 +1,5 @@
 object_weapon_melee_polearm_crafted_saber_sword_lightsaber_polearm_gen7_exar_kun = object_weapon_melee_polearm_crafted_saber_shared_sword_lightsaber_polearm_gen7_exar_kun:new {
+	customName = "Seventh Generation Exar Kun Double-Bladed Lightsaber",
 	attackType = MELEEATTACK, damageType = LIGHTSABER, armorPiercing = MEDIUM,
 	xpType = "jedi_general",
 	certificationsRequired = { "cert_polearmlightsaber_gen4" },

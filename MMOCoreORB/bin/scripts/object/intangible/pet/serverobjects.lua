@@ -45,7 +45,7 @@
 --Children folder includes
 
 -- Server Objects
-includeFile("intangible/pet/hk47_pet.lua")
+-- The HK-47 control device is registered with the complete custom droid chain.
 includeFile("intangible/pet/21b_surgical_droid.lua")
 includeFile("intangible/pet/3po_protocol_droid.lua")
 includeFile("intangible/pet/3po_protocol_droid_crafted.lua")

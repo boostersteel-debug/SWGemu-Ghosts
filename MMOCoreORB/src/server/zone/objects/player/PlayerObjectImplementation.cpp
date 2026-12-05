@@ -3198,6 +3198,13 @@ int PlayerObjectImplementation::getLotsRemaining() {
 
 	int lotsRemaining = maximumLots;
 
+	// Advanced Senator training grants real structure lots through the skill
+	// system. Keep maximumLots as the persistent base value so surrendering a
+	// Senator box immediately and safely removes its corresponding bonus.
+	CreatureObject* player = dynamic_cast<CreatureObject*>(parent.get().get());
+	if (player != nullptr)
+		lotsRemaining += player->getSkillMod("player_lots");
+
 	for (int i = 0; i < ownedStructures.size(); ++i) {
 		auto oid = ownedStructures.get(i);
 

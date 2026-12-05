@@ -116,7 +116,14 @@ void SurveySessionImplementation::startSurvey(const String& resname) {
 		return;
 	}
 
-	if (spawn->getSurveyToolType() != activeSurveyTool->getToolType() && !(activeSurveyTool->getToolType() == SurveyTool::INORGANIC && spawn->isType("inorganic"))) {
+	const int toolType = activeSurveyTool->getToolType();
+	const bool completeSurveyTool = toolType == SurveyTool::ALL && spawn->getSurveyToolType() != SurveyTool::NOTYPE;
+	const bool standardSurveyTool = spawn->getSurveyToolType() == toolType;
+	const bool organicSurveyTool = toolType == SurveyTool::ORGANIC &&
+		spawn->getSurveyToolType() != SurveyTool::NOTYPE && spawn->isType("organic");
+	const bool inorganicSurveyTool = toolType == SurveyTool::INORGANIC && spawn->isType("inorganic");
+
+	if (!completeSurveyTool && !standardSurveyTool && !organicSurveyTool && !inorganicSurveyTool) {
 		StringIdChatParameter message("@survey:wrong_tool"); // %TO resources cannot be located with this tool
 		message.setTO(spawn->getFinalClass());
 		surveyer->sendSystemMessage(message);
@@ -200,7 +207,14 @@ void SurveySessionImplementation::startSample(const String& resname) {
 		return;
 	}
 
-	if (resourceSpawn->getSurveyToolType() != activeSurveyTool->getToolType() && !(activeSurveyTool->getToolType() == SurveyTool::INORGANIC && resourceSpawn->isType("inorganic"))) {
+	const int toolType = activeSurveyTool->getToolType();
+	const bool completeSurveyTool = toolType == SurveyTool::ALL && resourceSpawn->getSurveyToolType() != SurveyTool::NOTYPE;
+	const bool standardSurveyTool = resourceSpawn->getSurveyToolType() == toolType;
+	const bool organicSurveyTool = toolType == SurveyTool::ORGANIC &&
+		resourceSpawn->getSurveyToolType() != SurveyTool::NOTYPE && resourceSpawn->isType("organic");
+	const bool inorganicSurveyTool = toolType == SurveyTool::INORGANIC && resourceSpawn->isType("inorganic");
+
+	if (!completeSurveyTool && !standardSurveyTool && !organicSurveyTool && !inorganicSurveyTool) {
 		StringIdChatParameter message("@survey:wrong_tool"); // %TO resources cannot be located with this tool
 		message.setTO(resourceSpawn->getFinalClass());
 		surveyer->sendSystemMessage(message);
@@ -394,4 +408,3 @@ void SurveySessionImplementation::rescheduleSampleResults(const ResourceSpawner*
 		surveyer->addPendingTask("sampleresults", sampleResultsTask, 3000);
 	}
 }
-

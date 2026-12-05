@@ -1,4 +1,5 @@
 object_weapon_melee_2h_sword_crafted_saber_sword_lightsaber_two_handed_gen6_must = object_weapon_melee_2h_sword_crafted_saber_shared_sword_lightsaber_two_handed_gen6_must:new {
+	customName = "Sixth Generation Two-Handed Lightsaber",
 	attackType = MELEEATTACK,
 	damageType = LIGHTSABER,
 	armorPiercing = MEDIUM,

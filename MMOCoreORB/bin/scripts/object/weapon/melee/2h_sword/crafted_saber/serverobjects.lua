@@ -122,3 +122,5 @@ includeFile("weapon/melee/2h_sword/crafted_saber/sword_lightsaber_two_handed_s9_
 includeFile("weapon/melee/2h_sword/crafted_saber/sword_lightsaber_two_handed_s9_gen3.lua")
 includeFile("weapon/melee/2h_sword/crafted_saber/sword_lightsaber_two_handed_s9_gen4.lua")
 includeFile("weapon/melee/2h_sword/crafted_saber/sword_lightsaber_two_handed_s9_gen4_ranged.lua")
+
+includeFile("weapon/melee/2h_sword/crafted_saber/sword_lightsaber_lord_booster.lua")

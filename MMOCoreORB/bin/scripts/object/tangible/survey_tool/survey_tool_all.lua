@@ -43,12 +43,14 @@
 
 object_tangible_survey_tool_survey_tool_all = object_tangible_survey_tool_shared_survey_tool_all:new {
 	templateType = SURVEYTOOL,
-	-- Current Core3 supports one resource family per survey tool.  Use the
-	-- universal tool's existing client appearance as the starter organic tool;
-	-- the artisan also receives the inorganic and chemical tools below.
-	toolType = 0,
+	-- Server extension for the Complete Resource Survey Device. Standard tool
+	-- types occupy 0-10; type 11 is handled as every surveyable family.
+	toolType = 11,
 	toolAnimation = "clienteffect/survey_tool_lumber.cef",
 	sampleAnimation = "clienteffect/survey_sample_lumber.cef",
+	-- The 2005 client only recognises the stock survey category tokens. The
+	-- server-side tool type above controls the universal filtering; keep a
+	-- recognised UI token so the client renders the returned resource list.
 	surveyType = "organic"
 }
 

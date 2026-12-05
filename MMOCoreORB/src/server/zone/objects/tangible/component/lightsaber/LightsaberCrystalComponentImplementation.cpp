@@ -13,6 +13,7 @@
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/objects/player/sui/callbacks/LightsaberCrystalTuneSuiCallback.h"
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
+#include "server/zone/objects/tangible/weapon/LordBoosterBladeColor.h"
 #include "server/zone/managers/stringid/StringIdManager.h"
 #include "server/zone/managers/loot/CrystalData.h"
 #include "server/zone/managers/loot/LootManager.h"
@@ -494,10 +495,11 @@ int LightsaberCrystalComponentImplementation::inflictDamage(TangibleObject* atta
 			}
 
 			if (getColor() != 31) {
-				weapon->setBladeColor(31);
-				weapon->setCustomizationVariable("/private/index_color_blade", 31, true);
+				const int fallback = LordBoosterBladeColor::withoutCrystal(weapon->getServerObjectCRC());
+				weapon->setBladeColor(fallback);
+				weapon->setCustomizationVariable("/private/index_color_blade", fallback, true);
 
-				if (weapon->isEquipped()) {
+				if (fallback == LordBoosterBladeColor::NO_COLOR && weapon->isEquipped()) {
 					ManagedReference<CreatureObject*> parent = cast<CreatureObject*>(weapon->getParent().get().get());
 					ManagedReference<SceneObject*> inventory = parent->getSlottedObject("inventory");
 					inventory->transferObject(weapon, -1, true, true);

@@ -4489,3 +4489,9 @@ object_weapon_melee_2h_sword_crafted_saber_shared_sword_lightsaber_two_handed_s9
 }
 
 ObjectTemplates:addClientTemplate(object_weapon_melee_2h_sword_crafted_saber_shared_sword_lightsaber_two_handed_s9_gen4, "object/weapon/melee/2h_sword/crafted_saber/shared_sword_lightsaber_two_handed_s9_gen4.iff")
+
+object_weapon_melee_2h_sword_crafted_saber_shared_sword_lightsaber_lord_booster = SharedWeaponObjectTemplate:new {
+	clientTemplateFileName = "object/weapon/melee/2h_sword/crafted_saber/shared_sword_lightsaber_lord_booster.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_weapon_melee_2h_sword_crafted_saber_shared_sword_lightsaber_lord_booster, "object/weapon/melee/2h_sword/crafted_saber/shared_sword_lightsaber_lord_booster.iff")

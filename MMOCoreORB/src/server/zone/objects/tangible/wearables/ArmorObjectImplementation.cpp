@@ -279,7 +279,20 @@ bool ArmorObjectImplementation::isVulnerable(int type) const {
 	return isBroken() || (!isSpecial(type) && (vulnerabilites & type));
 }
 
+static bool isFixedRevanHelmet(const String& name) {
+	return name == "object/tangible/wearables/armor/mandalorian/shared_armor_revan_jedi_hdn_r01.iff" ||
+	       name == "object/tangible/wearables/armor/mandalorian/shared_armor_revan_jedi_hup_r01.iff" ||
+	       name == "object/tangible/wearables/armor/mandalorian/shared_armor_revan_sith_hdn_r01.iff" ||
+	       name == "object/tangible/wearables/armor/mandalorian/shared_armor_revan_sith_hup_r01.iff";
+}
+
 float ArmorObjectImplementation::getTypeValue(int type, float value) const {
+	// Fixed base resistance for the four Revan boss loot templates only.
+
+	if (value == 85.f && templateObject != nullptr &&
+	    isFixedRevanHelmet(templateObject->getClientTemplateFileName()))
+		return 85.f;
+
 	int newValue = 0;
 
 	if (vulnerabilites & type)
@@ -337,6 +350,11 @@ int ArmorObjectImplementation::handleObjectMenuSelect(CreatureObject* player, by
 
 void ArmorObjectImplementation::updateCraftingValues(CraftingValues* values, bool firstUpdate) {
 	WearableObjectImplementation::updateCraftingValues(values, firstUpdate);
+
+	// Loot-only Revan helmets keep their configured armour stats.
+	if (templateObject != nullptr &&
+	    isFixedRevanHelmet(templateObject->getClientTemplateFileName()))
+		return;
 
 	/*
 	 * Incoming Values:					Ranges:

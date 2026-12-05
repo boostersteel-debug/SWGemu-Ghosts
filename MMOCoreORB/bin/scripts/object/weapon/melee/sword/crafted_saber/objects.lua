@@ -5223,3 +5223,9 @@ object_weapon_melee_sword_crafted_saber_shared_sword_lightsaber_training = Share
 }
 
 ObjectTemplates:addClientTemplate(object_weapon_melee_sword_crafted_saber_shared_sword_lightsaber_training, "object/weapon/melee/sword/crafted_saber/shared_sword_lightsaber_training.iff")
+
+object_weapon_melee_sword_crafted_saber_shared_sword_lightsaber_xixx = SharedWeaponObjectTemplate:new {
+	clientTemplateFileName = "object/weapon/melee/sword/crafted_saber/shared_sword_lightsaber_xixx.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_weapon_melee_sword_crafted_saber_shared_sword_lightsaber_xixx, "object/weapon/melee/sword/crafted_saber/shared_sword_lightsaber_xixx.iff")

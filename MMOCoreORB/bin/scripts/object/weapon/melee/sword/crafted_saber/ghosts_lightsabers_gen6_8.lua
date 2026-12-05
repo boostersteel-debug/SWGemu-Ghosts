@@ -13,6 +13,7 @@ for _, variant in ipairs(variants) do
 	local generation = variant[2]
 	local shared = _G["object_weapon_melee_sword_crafted_saber_shared_" .. templateName]
 	local object = shared:new {
+		customName = generation .. "th Generation One-Handed Lightsaber",
 		attackType = MELEEATTACK,
 		damageType = LIGHTSABER,
 		armorPiercing = MEDIUM,

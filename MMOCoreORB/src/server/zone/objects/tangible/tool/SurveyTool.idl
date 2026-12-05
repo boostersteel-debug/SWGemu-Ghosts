@@ -23,6 +23,7 @@ class SurveyTool extends ToolTangibleObject {
 
 	protected boolean radioactiveOk;
 
+	public static final int ORGANIC = 0;
 	public static final int SOLAR = 1;
 	public static final int CHEMICAL = 2;
 	public static final int FLORA = 3;
@@ -33,6 +34,9 @@ class SurveyTool extends ToolTangibleObject {
 	public static final int WIND = 8;
 	public static final int FUSION = 9;
 	public static final int INORGANIC = 10;
+	// Custom complete survey device: accepts every resource family that can
+	// normally be surveyed by one of the standard tools.
+	public static final int ALL = 11;
 
 	public static final int NOTYPE = -1;
 

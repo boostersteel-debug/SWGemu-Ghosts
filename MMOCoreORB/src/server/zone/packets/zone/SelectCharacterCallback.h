@@ -14,6 +14,7 @@
 #include "server/zone/SpaceZone.h"
 #include "server/zone/managers/player/PlayerManager.h"
 #include "server/zone/managers/reaction/ReactionManager.h"
+#include "server/zone/managers/skill/SkillManager.h"
 #include "server/zone/packets/creature/CreatureObjectDeltaMessage6.h"
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "server/zone/objects/player/PlayerObject.h"
@@ -64,6 +65,15 @@ public:
 				player,
 				account->getAdminLevel());
 		}
+
+		// The ticket-purchase UI is client-command driven. Characters created
+		// while the common language skill omitted purchaseTicket do not send the
+		// command at all when its button is pressed. Repair the persisted ability
+		// before player baselines are sent; the normal PurchaseTicketCommand still
+		// performs every distance, route, funds, inventory and city-ban check.
+		// Synchronize both the persistent and transient ability lists before the
+		// PlayerObject baselines are sent. addAbility() is idempotent.
+		SkillManager::instance()->addAbility(ghost, "purchaseTicket", false);
 
 		if (ghost->getAdminLevel() == 0 && (zoneServer->getConnectionCount() >= zoneServer->getServerCap())) {
 			client->sendMessage(new ErrorMessage("Login Error", "Server cap reached, please try again later", 0));

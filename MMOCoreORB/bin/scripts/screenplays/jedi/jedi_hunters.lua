@@ -220,6 +220,10 @@ function JediHunters:spawnHunter(pPlayer, params)
 
     SceneObject(pHunter):setCustomObjectName(hunterData.name)
     writeData(playerKey(pPlayer, "hunter_id"), SceneObject(pHunter):getObjectID())
+    writeStringData(playerKey(pPlayer, "spawn_zone"), SceneObject(pPlayer):getZoneName())
+    AiAgent(pHunter):setDefender(pPlayer)
+    CreatureObject(pHunter):engageCombat(pPlayer)
+    createObserver(OBJECTDESTRUCTION, "JediHunters", "onTargetKilled", pPlayer)
 
     -- Taunt the player
     local playerName = CreatureObject(pPlayer):getFirstName()
@@ -250,6 +254,12 @@ end
 function JediHunters:checkHunterKill(pPlayer, params)
     if pPlayer == nil then return end
 
+    if SceneObject(pPlayer):getZoneName() ~= readStringData(playerKey(pPlayer, "spawn_zone")) then
+        self:stopHunting(pPlayer)
+        self:startHunting(pPlayer)
+        return
+    end
+
     local hunterID = readData(playerKey(pPlayer, "hunter_id"))
     if hunterID == nil or hunterID == 0 then
         self:scheduleNextHunter(pPlayer)
@@ -273,6 +283,8 @@ end
 function JediHunters:onHunterKilled(pPlayer)
     if pPlayer == nil then return end
 
+    dropObserver(OBJECTDESTRUCTION, "JediHunters", "onTargetKilled", pPlayer)
+
     -- Remove waypoint
     local pGhost = CreatureObject(pPlayer):getPlayerObject()
     if pGhost ~= nil then
@@ -295,6 +307,13 @@ function JediHunters:onHunterKilled(pPlayer)
     self:scheduleNextHunter(pPlayer)
 end
 
+function JediHunters:onTargetKilled(pPlayer, pKiller, nothing)
+    if pPlayer ~= nil then
+        self:stopHunting(pPlayer)
+    end
+    return 1
+end
+
 -- ============================================================
 -- STOP HUNTING (called on reset/logout cleanup)
 -- ============================================================
@@ -303,6 +322,7 @@ function JediHunters:stopHunting(pPlayer)
     if pPlayer == nil then return end
 
     writeData(playerKey(pPlayer, "active"), 0)
+    dropObserver(OBJECTDESTRUCTION, "JediHunters", "onTargetKilled", pPlayer)
 
     local hunterID = readData(playerKey(pPlayer, "hunter_id"))
     if hunterID ~= nil and hunterID ~= 0 then
@@ -311,6 +331,7 @@ function JediHunters:stopHunting(pPlayer)
             SceneObject(pHunter):destroyObjectFromWorld()
         end
         writeData(playerKey(pPlayer, "hunter_id"), 0)
+        writeStringData(playerKey(pPlayer, "spawn_zone"), "")
     end
 
     local pGhost = CreatureObject(pPlayer):getPlayerObject()
@@ -346,8 +367,9 @@ end
 function JediHunters:checkImperialEligibility(pPlayer, params)
     if pPlayer == nil then return end
     if not isEligible(pPlayer) then return end
-    -- Tell the visibility hunter system to check rank
-    JediVisibilityHunters:checkFrsRank(pPlayer)
-    -- Re-check every 5 minutes in case they rank up mid-session
+    -- Re-read the authoritative bounty list as well as elite rank. This catches
+    -- later visibility/reward changes, not only the initial Knight grant.
+    JediVisibilityHunters:checkVisibility(pPlayer)
+    -- Re-check every 5 minutes in case bounty eligibility or rank changes.
     createEvent(5 * 60 * 1000, "JediHunters", "checkImperialEligibility", pPlayer, "")
 end

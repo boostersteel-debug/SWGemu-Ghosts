@@ -65,8 +65,8 @@ Saber2hSweep2Command = {
 		)
 	},
 
-	animation = "combo_4b",
-	animType = GENERATE_INTENSITY,
+	animation = "sword_2h_combo_4b",
+	animType = GENERATE_NONE,
 
 	combatSpam = "saber2hsweep2",
 

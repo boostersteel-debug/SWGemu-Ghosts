@@ -94,14 +94,38 @@ end
 local function replaceEnclaveWaypoint(pCreature, alignment)
     local pGhost = CreatureObject(pCreature):getPlayerObject()
     if pGhost == nil then return end
-    local oldID = tonumber(rsd(pCreature, "jedi_enclave_waypoint_id")) or 0
-    if oldID > 0 then PlayerObject(pGhost):removeWaypoint(oldID, true) end
-    local dark = alignment == "dark"
-    local wpID = PlayerObject(pGhost):addWaypoint("yavin4",
-        dark and "Dark Jedi Enclave" or "Light Jedi Enclave", "",
-        dark and 5079 or -5575, 0, dark and 306 or 4910,
-        WAYPOINTYELLOW, true, true, WAYPOINTQUESTTASK)
-    wsd(pCreature, "jedi_enclave_waypoint_id", wpID or 0)
+    local ids = {
+        tonumber(rsd(pCreature, "jedi_enclave_waypoint_id")) or 0,
+        tonumber(rsd(pCreature, "jedi_light_enclave_waypoint_id")) or 0,
+        tonumber(rsd(pCreature, "jedi_dark_enclave_waypoint_id")) or 0
+    }
+    for _, id in ipairs(ids) do
+        if id > 0 then PlayerObject(pGhost):removeWaypoint(id, true) end
+    end
+    wsd(pCreature, "jedi_enclave_waypoint_id", 0)
+    wsd(pCreature, "jedi_light_enclave_waypoint_id", 0)
+    wsd(pCreature, "jedi_dark_enclave_waypoint_id", 0)
+
+    if alignment ~= "dark" then
+        local lightID = PlayerObject(pGhost):addWaypoint("yavin4", "Light Jedi Enclave", "",
+            -5575, 0, 4910, WAYPOINTYELLOW, true, true, WAYPOINTQUESTTASK)
+        wsd(pCreature, "jedi_light_enclave_waypoint_id", lightID or 0)
+    end
+    if alignment ~= "light" then
+        local darkID = PlayerObject(pGhost):addWaypoint("yavin4", "Dark Jedi Enclave", "",
+            5079, 0, 306, WAYPOINTYELLOW, true, true, WAYPOINTQUESTTASK)
+        wsd(pCreature, "jedi_dark_enclave_waypoint_id", darkID or 0)
+    end
+end
+
+-- Conversation handlers cannot access local helpers directly. This is the
+-- single alignment commit point used after the player confirms the result.
+function holocron_lock_knight_alignment(pCreature, alignment)
+    if pCreature == nil or (alignment ~= "light" and alignment ~= "dark") then return false end
+    wsd(pCreature, "jedi_alignment", alignment)
+    wsd(pCreature, "jedi_alignment_locked", "1")
+    replaceEnclaveWaypoint(pCreature, alignment)
+    return true
 end
 
 local function formatTrainingTime(remaining)
@@ -515,17 +539,11 @@ function holocron_dev_add_50_holocrons(pCreature, pTarget)
         local newVal = math.min(total + 50, KNIGHT_STUDIES_NEEDED)
         setTotalStudies(pCreature, newVal)
         CreatureObject(pCreature):sendSystemMessage("\\#FFFF00[DEV] Knight holocrons set to " .. newVal .. "/50")
-        if newVal >= 50 then
-            createEvent(500, "HolocronJedi", "showKnightUnlockPopup", pCreature, "")
-        end
 
     elseif status == "knight" then
         local newVal = math.min(total + 50, MASTER_STUDIES_NEEDED)
         setTotalStudies(pCreature, newVal)
         CreatureObject(pCreature):sendSystemMessage("\\#FFFF00[DEV] Master holocrons set to " .. newVal .. "/150")
-        if newVal >= 150 then
-            createEvent(500, "HolocronJedi", "showMasterUnlockPopup", pCreature, "")
-        end
 
     else
         CreatureObject(pCreature):sendSystemMessage("\\#FFFF00[DEV] Status is '" .. status .. "' - no holocron counter to advance.")
@@ -642,8 +660,8 @@ function holocron_use_for_studies(pCreature, pTarget)
                 sendMail("The Force", "The Path to Knighthood", mailBody, CreatureObject(pCreature):getFirstName())
             end
 
-            -- SUI popup notification
-            createEvent(2000, "HolocronJedi", "showKnightUnlockPopup", pCreature, "")
+            -- The player must summon and speak to the Gatekeeper. No
+            -- progression popup is opened before that conversation.
         end
 
     elseif status == "knight" then
@@ -670,8 +688,7 @@ function holocron_use_for_studies(pCreature, pTarget)
             local mailBody = "One hundred and fifty holocrons. You have meditated upon every fragment of ancient wisdom available to you. The Force has been your constant companion through all of it.\n\nThe time has come to face the final trials - those of the Jedi Master.\n\nSpeak to the Gatekeeper again. They will show you the way forward.\n\nFew reach this moment. Fewer still survive what comes next.\n\nMay the Force guide your final steps."
             sendMail("The Force", "The Path to Mastery", mailBody, CreatureObject(pCreature):getFirstName())
 
-            -- SUI popup notification
-            createEvent(2000, "HolocronJedi", "showMasterUnlockPopup", pCreature, "")
+            -- The Master discussion begins only after speaking to Gatekeeper.
         end
 
     else
@@ -734,17 +751,11 @@ function holocron_use_custom(pCreature, pTarget)
     if status == "" or status == "none" then
         shouldContactGatekeeper = getTotalStudies(pCreature) >= PADAWAN_STUDIES_NEEDED
     elseif status == "padawan" then
-        trainingPeriodActive = holocron_progression_training_notice(
-            pCreature, "padawan_unlocked_at", "the Jedi Knight Trials")
         shouldContactGatekeeper = getTotalStudies(pCreature) >= KNIGHT_STUDIES_NEEDED
     elseif status == "knight" then
-        trainingPeriodActive = holocron_progression_training_notice(
-            pCreature, "knight_unlocked_at", "the Grand Jedi Master or Dark Jedi Lord trials")
         shouldContactGatekeeper = getTotalStudies(pCreature) >= MASTER_STUDIES_NEEDED
     elseif status == "master_novice" or status == "master_phase2" then
-        trainingPeriodActive = holocron_progression_training_notice(
-            pCreature, "master_novice_unlocked_at", "the final Grand Jedi Master or Dark Jedi Lord trial")
-        shouldContactGatekeeper = (status == "master_phase2")
+        shouldContactGatekeeper = true
     elseif status == "master" then
         shouldContactGatekeeper = true
     end
@@ -762,9 +773,13 @@ function holocron_speak_to_gatekeeper(pCreature, pTarget)
     local status     = rsd(pCreature, "jedi_status")
     local knightUsed = getTotalStudies(pCreature)
 
-    -- Knight trial - Padawan with 50+ holocrons
+    -- Knight trial - summon Gatekeeper; all questions and acceptance happen
+    -- inside the NPC conversation.
     if status == "padawan" and knightUsed >= 50 then
-        holocron_begin_knight_trial(pCreature, pTarget)
+        wsd(pCreature, "gatekeeper_conversation_ready", "knight_trial")
+        if GatekeeperConversation:summonForTrial(pCreature) ~= nil then
+            sendForceMessage(pCreature, "The Gatekeeper turns toward you. There is something you must discuss.")
+        end
         return
     end
 
@@ -772,7 +787,10 @@ function holocron_speak_to_gatekeeper(pCreature, pTarget)
     if status == "knight" then
         local masterUsed = getTotalStudies(pCreature)
         if masterUsed >= 150 then
-            holocron_begin_master_trial(pCreature, pTarget)
+            wsd(pCreature, "gatekeeper_conversation_ready", "first_master")
+            if GatekeeperConversation:summonForTrial(pCreature) ~= nil then
+                sendForceMessage(pCreature, "The Gatekeeper turns toward you. Your path to mastery must now be tested.")
+            end
             return
         else
             sendForceMessage(pCreature, "You have more to learn. Meditate upon holocrons. (" .. masterUsed .. "/150 absorbed)")
@@ -781,21 +799,18 @@ function holocron_speak_to_gatekeeper(pCreature, pTarget)
     end
 
     -- Master who has trained the full tree - begin master trial phase 3
-    if status == "master_phase2" then
-        -- Player must have trained through box 10 of their master tree
-        local hasFullTree = CreatureObject(pCreature):hasSkill("jedi_grand_master_10") or
-                            CreatureObject(pCreature):hasSkill("jedi_dark_lord_10")
-        if hasFullTree then
-            holocron_begin_master_trial_final(pCreature, pTarget)
-        else
-            sendForceMessage(pCreature, "You must first train all ten ranks of your Master discipline at the enclave before facing this trial.")
+    if status == "master_phase2" or status == "master_novice" then
+        wsd(pCreature, "gatekeeper_conversation_ready", "final_master")
+        if GatekeeperConversation:summonForTrial(pCreature) ~= nil then
+            sendForceMessage(pCreature, "The Gatekeeper turns toward you. The final confrontation awaits your decision.")
         end
         return
     end
 
     -- Already a full master
     if status == "master" then
-        sendForceMessage(pCreature, "You have already transcended what this holocron can teach you.")
+        wsd(pCreature, "gatekeeper_conversation_ready", "complete")
+        GatekeeperConversation:summonForTrial(pCreature)
         return
     end
 
@@ -953,17 +968,8 @@ function HolocronJedi:onPlayerLoggedIn(pCreature)
     local knightUsed = tonumber(rsd(pCreature, "knight_holocrons_used")) or 0
     local masterUsed = tonumber(rsd(pCreature, "master_holocrons_used")) or 0
 
-    -- Knight reminder: padawan who has hit 50 holocrons
-    if status == "padawan" and knightUsed >= 50 then
-        createEvent(5000, "HolocronJedi", "showKnightUnlockPopup", pCreature, "")
-        return
-    end
-
-    -- Advanced-path reminder: knight who has hit the 150-study milestone.
-    if status == "knight" and masterUsed >= 150 then
-        createEvent(5000, "HolocronJedi", "showMasterUnlockPopup", pCreature, "")
-        return
-    end
+    -- No Knight/Master SUI reminders: progression discussion occurs only
+    -- after the player deliberately summons and speaks to the Gatekeeper.
 end
 
 function holocron_begin_knight_trial(pCreature, pTarget)
@@ -992,31 +998,10 @@ function holocron_begin_knight_trial(pCreature, pTarget)
         return
     end
 
-    -- Check if trial is already running
-    local id = SceneObject(pCreature):getObjectID()
-    local wave = readData("LightKnightTrial:" .. id .. ":wave") or readData("DarkKnightTrial:" .. id .. ":wave")
-    if wave ~= nil and wave > 0 then
-        CreatureObject(pCreature):sendSystemMessage("\\#FF4444 Your trial is already underway. Seek your opponent.")
-        return
-    end
-
-    if rsd(pCreature, "jedi_alignment_locked") == "1" then
-        local locked = rsd(pCreature, "jedi_alignment")
-        if locked == "light" or locked == "dark" then
-            replaceEnclaveWaypoint(pCreature, locked)
-            local sui = SuiMessageBox.new("HolocronJedi", locked == "light" and "onKnightTrialConfirmLight" or "onKnightTrialConfirmDark")
-            sui.setTitle(locked == "light" and "Begin the Jedi Knight Trial" or "Begin the Dark Jedi Knight Trial")
-            sui.setPrompt("Your path is already chosen. Four opponents await. Are you prepared to begin?")
-            sui.setOkButtonText("I am ready")
-            sui.setCancelButtonText("Not yet")
-            sui.sendTo(pCreature)
-            return
-        end
-    end
-
-    wsd(pCreature, "knight_moral_score", "0")
-    wsd(pCreature, "knight_moral_question", "1")
-    HolocronJedi:showKnightMoralQuestion(pCreature, 1)
+    -- Compatibility entry point: callers that still invoke the legacy
+    -- function now receive the same NPC conversation instead of SUI popups.
+    wsd(pCreature, "gatekeeper_conversation_ready", "knight_trial")
+    GatekeeperConversation:summonForTrial(pCreature)
 end
 
 local KNIGHT_MORAL_QUESTIONS = {
@@ -1609,6 +1594,8 @@ function holocron_reset_progress(pCreature, pTarget)
     writeScreenPlayData(pCreature, "HolocronJedi", "jedi_alignment_locked", "0")
     writeScreenPlayData(pCreature, "HolocronJedi", "holocron_studies_total", "0")
     writeScreenPlayData(pCreature, "HolocronJedi", "jedi_enclave_waypoint_id", "0")
+    writeScreenPlayData(pCreature, "HolocronJedi", "jedi_light_enclave_waypoint_id", "0")
+    writeScreenPlayData(pCreature, "HolocronJedi", "jedi_dark_enclave_waypoint_id", "0")
 
     local pGhostObj = CreatureObject(pCreature):getPlayerObject()
     if pGhostObj ~= nil then

@@ -53,8 +53,8 @@ Saber2hBodyHit2Command = {
 	forceCostMultiplier = 1.25,
 	visMod = 25,
 
-	animation = "combo_3d",
-	animType = GENERATE_INTENSITY,
+	animation = "sword_2h_combo_3d",
+	animType = GENERATE_NONE,
 
 	combatSpam = "saber2hbodyhit2",
 

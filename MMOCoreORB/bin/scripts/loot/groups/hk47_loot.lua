@@ -1,7 +1,7 @@
--- HK-47 Pet Deed Loot Group
+-- HK-47 droid deed loot group
 
 hk47_loot = {
-	description = "HK-47 Pet Deed",
+	description = "HK-47 Droid Deed",
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {

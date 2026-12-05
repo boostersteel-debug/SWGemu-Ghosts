@@ -94,6 +94,17 @@ int PlayerContainerComponent::canAddObject(SceneObject* sceneObject, SceneObject
 			int bladeColor = weapon->getBladeColor();
 			PlayerObject* ghost = creo->getPlayerObject();
 
+			// Booster and Xixx can ignite without a colour crystal, but only a certified
+			// Force-sensitive player may equip it. Do not gate NPC equipment.
+			static const auto boosterSaberCRC = String("object/weapon/melee/2h_sword/crafted_saber/sword_lightsaber_lord_booster.iff").hashCode();
+			static const auto xixxSaberCRC = String("object/weapon/melee/sword/crafted_saber/sword_lightsaber_xixx.iff").hashCode();
+			const auto equippedSaberCRC = weapon->getServerObjectCRC();
+			if ((equippedSaberCRC == boosterSaberCRC || equippedSaberCRC == xixxSaberCRC) && creo->isPlayerCreature() &&
+			    (ghost == nullptr || ghost->getJediState() <= 0 || !weapon->isCertifiedFor(creo))) {
+				errorDescription = "@error_message:insufficient_skill";
+				return TransferErrorCode::PLAYERUSEMASKERROR;
+			}
+
 			if (weapon->isJediWeapon()) {
 				if (bladeColor == 31) {
 					errorDescription = "@jedi_spam:lightsaber_no_color";

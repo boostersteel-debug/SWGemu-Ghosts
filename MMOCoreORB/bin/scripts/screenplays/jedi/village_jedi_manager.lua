@@ -79,6 +79,8 @@ function VillageJediManager:onPlayerLoggedIn(pPlayer)
 	end
 
 	JediTrials:onPlayerLoggedIn(pPlayer)
+	JediHunters:onPlayerLoggedIn(pPlayer)
+	JediVisibilityHunters:onPlayerLoggedIn(pPlayer)
 end
 
 function VillageJediManager:onPlayerLoggedOut(pPlayer)
@@ -97,6 +99,8 @@ function VillageJediManager:onPlayerLoggedOut(pPlayer)
 	FsPhase1:onLoggedOut(pPlayer)
 	FsPhase2:onLoggedOut(pPlayer)
 	FsPhase3:onLoggedOut(pPlayer)
+	JediHunters:stopHunting(pPlayer)
+	JediVisibilityHunters:onPlayerLoggedOut(pPlayer)
 end
 
 --Check for force skill prerequisites

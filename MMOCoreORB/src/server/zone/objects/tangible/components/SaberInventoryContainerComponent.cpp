@@ -7,6 +7,7 @@
 #include "server/zone/objects/scene/SceneObject.h"
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
+#include "server/zone/objects/tangible/weapon/LordBoosterBladeColor.h"
 #include "server/zone/objects/tangible/component/lightsaber/LightsaberCrystalComponent.h"
 
 int SaberInventoryContainerComponent::canAddObject(SceneObject* sceneObject, SceneObject* object, int containmentType, String& errorDescription) const {
@@ -123,8 +124,9 @@ int SaberInventoryContainerComponent::notifyObjectRemoved(SceneObject* sceneObje
 			}
 
 			if (crystal->getColor() != 31) {
-				weao->setBladeColor(31);
-				weao->setCustomizationVariable("/private/index_color_blade", 31, true);
+				const int fallback = LordBoosterBladeColor::withoutCrystal(weao->getServerObjectCRC());
+				weao->setBladeColor(fallback);
+				weao->setCustomizationVariable("/private/index_color_blade", fallback, true);
 			}
 		}
 

@@ -163,6 +163,10 @@ Core3 = {
 	------TRE config------
 	TrePath = "/root/tre/",
 	TreFiles = {
+		"ghosts_species_male_npc_server_r01.tre",
+		"ghosts_xixx_gen5_server_r01.tre",
+	    "ghosts_revan_helmets_loot_r01.tre",
+                "lord_booster_lightsaber_2h_gen5_r03.tre",
 		"top_house_assets.tre",
 		"patch_zzz_01.tre",
 		"ghosts11.tre",

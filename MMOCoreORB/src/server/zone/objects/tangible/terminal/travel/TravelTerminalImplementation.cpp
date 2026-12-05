@@ -11,6 +11,8 @@
 #include "server/zone/managers/planet/PlanetManager.h"
 #include "server/zone/packets/player/EnterTicketPurchaseModeMessage.h"
 #include "server/zone/objects/creature/CreatureObject.h"
+#include "server/zone/objects/player/PlayerObject.h"
+#include "server/zone/managers/skill/SkillManager.h"
 
 int TravelTerminalImplementation::handleObjectMenuSelect(CreatureObject* player, byte selectedID) {
 	if (selectedID != 20)
@@ -38,6 +40,29 @@ int TravelTerminalImplementation::handleObjectMenuSelect(CreatureObject* player,
 		error("TravelTerminalImplementation::handleObjectMenuSelect(" + String::valueOf(getObjectID()) + " Could not determine related PlanetTravelPoint");
 		return 0;
 	}
+
+	// The client enables the Purchase Ticket button only when purchaseTicket is
+	// present in its active ability list.  Repair legacy characters at the point
+	// of use and notify the client before opening the travel map.  This does not
+	// bypass any server-side route, funds, inventory, range, or city-ban checks.
+	PlayerObject* ghost = player->getPlayerObject();
+	bool hadPurchaseTicket = ghost != nullptr && ghost->hasAbility("purchaseTicket");
+
+	// hasAbility() checks the persistent ability list, not the transient active
+	// list replicated to the client.  Always call addAbility: it is idempotent,
+	// and will emit the missing delta when a legacy character has the persistent
+	// entry but not the active client entry.
+	if (ghost != nullptr)
+		SkillManager::instance()->addAbility(ghost, "purchaseTicket", true);
+
+	info(true) << "Travel terminal " << getObjectID()
+			<< " player=" << player->getFirstName()
+			<< " adminLevel=" << (ghost == nullptr ? -1 : ghost->getAdminLevel())
+			<< " origin=" << ptp->getPointZone() << ":" << ptp->getPointName()
+			<< " purchaseTicketBefore=" << hadPurchaseTicket
+			<< " purchaseTicketAfter=" << (ghost != nullptr && ghost->hasAbility("purchaseTicket"))
+			<< " purchaseTicketActive=" << (ghost != nullptr && ghost->getAbilityList()->contains("purchaseTicket"))
+			<< " cash=" << player->getCashCredits() << " bank=" << player->getBankCredits();
 
 	EnterTicketPurchaseModeMessage* etpm = new EnterTicketPurchaseModeMessage(ptp);
 	player->sendMessage(etpm);

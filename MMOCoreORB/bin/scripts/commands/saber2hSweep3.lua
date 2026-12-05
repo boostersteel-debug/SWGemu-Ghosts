@@ -65,7 +65,8 @@ Saber2hSweep3Command = {
 		)
 	},
 
-	animation = "lower_posture_2hmelee_3",
+	animation = "sword_2h_attack_low_right_0",
+	animType = GENERATE_NONE,
 
 	combatSpam = "saber2hsweep3",
 

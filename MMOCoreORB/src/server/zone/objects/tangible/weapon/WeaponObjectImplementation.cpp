@@ -6,6 +6,7 @@
  */
 
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
+#include "server/zone/objects/tangible/weapon/LordBoosterBladeColor.h"
 #include "server/zone/packets/tangible/WeaponObjectMessage3.h"
 #include "server/zone/packets/tangible/WeaponObjectMessage6.h"
 #include "server/zone/objects/creature/CreatureObject.h"
@@ -45,12 +46,26 @@ void WeaponObjectImplementation::notifyLoadFromDatabase() {
 	}
 
 	TangibleObjectImplementation::notifyLoadFromDatabase();
+
+	// Preserve a fitted crystal colour; normalize absent or already-default colour.
+	const int fallback = LordBoosterBladeColor::withoutCrystal(getServerObjectCRC());
+	if (fallback != LordBoosterBladeColor::NO_COLOR &&
+	    (bladeColor == LordBoosterBladeColor::NO_COLOR || bladeColor == fallback)) {
+		setBladeColor(fallback);
+		setCustomizationVariable("/private/index_color_blade", fallback, false);
+	}
 }
 
 void WeaponObjectImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
 	TangibleObjectImplementation::loadTemplateData(templateData);
 
 	weaponTemplate = dynamic_cast<SharedWeaponObjectTemplate*>(templateData);
+
+	const int fallback = LordBoosterBladeColor::withoutCrystal(getServerObjectCRC());
+	if (fallback != LordBoosterBladeColor::NO_COLOR) {
+		setBladeColor(fallback);
+		setCustomizationVariable("/private/index_color_blade", fallback, false);
+	}
 
 	certified = false;
 
@@ -623,7 +638,13 @@ void WeaponObjectImplementation::updateCraftingValues(CraftingValues* values, bo
 
 	if (isJediWeapon()) {
 		setForceCost(Math::getPrecision(values->getCurrentValue("forcecost"), 1));
-		setBladeColor(31);
+		const int fallback = LordBoosterBladeColor::withoutCrystal(getServerObjectCRC());
+		if (fallback == LordBoosterBladeColor::NO_COLOR) {
+			setBladeColor(31);
+		} else if (firstUpdate && (bladeColor == LordBoosterBladeColor::NO_COLOR || bladeColor == fallback)) {
+			setBladeColor(fallback);
+			setCustomizationVariable("/private/index_color_blade", fallback, false);
+		}
 	}
 
 	value = values->getCurrentValue("woundchance");

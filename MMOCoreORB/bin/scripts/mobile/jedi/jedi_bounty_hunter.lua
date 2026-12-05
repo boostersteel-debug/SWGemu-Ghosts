@@ -32,9 +32,11 @@ jedi_bounty_hunter = Creature:new {
 	diet = HERBIVORE,
 	templates = {"object/mobile/dressed_bounty_hunter_zabrak_female_01.iff"},
 	lootGroups = {},
-	weapons = {"pirate_weapons_heavy"},
+	primaryWeapon = "pirate_weapons_heavy",
+	secondaryWeapon = "none",
 	conversationTemplate = "",
-	attacks = {}
+	primaryAttacks = merge(bountyhuntermaster, marksmanmaster, brawlermaster),
+	secondaryAttacks = {}
 }
 
 CreatureTemplates:addCreatureTemplate(jedi_bounty_hunter, "jedi_bounty_hunter")

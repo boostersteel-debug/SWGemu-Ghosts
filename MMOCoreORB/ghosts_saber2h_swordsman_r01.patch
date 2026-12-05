@@ -1,0 +1,141 @@
+--- a/bin/scripts/commands/saber2hBodyHit1.lua
++++ b/bin/scripts/commands/saber2hBodyHit1.lua
+@@ -53,8 +53,8 @@
+ 	forceCostMultiplier = 1.25,
+ 	visMod = 25,
+ 
+-	animation = "combo_3b",
+-	animType = GENERATE_INTENSITY,
++	animation = "sword_2h_combo_3b",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hbodyhit1",
+ 
+--- a/bin/scripts/commands/saber2hBodyHit2.lua
++++ b/bin/scripts/commands/saber2hBodyHit2.lua
+@@ -53,8 +53,8 @@
+ 	forceCostMultiplier = 1.25,
+ 	visMod = 25,
+ 
+-	animation = "combo_3d",
+-	animType = GENERATE_INTENSITY,
++	animation = "sword_2h_combo_3d",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hbodyhit2",
+ 
+--- a/bin/scripts/commands/saber2hBodyHit3.lua
++++ b/bin/scripts/commands/saber2hBodyHit3.lua
+@@ -53,8 +53,8 @@
+ 	forceCostMultiplier = 1.75,
+ 	visMod = 25,
+ 
+-	animation = "combo_4a",
+-	animType = GENERATE_INTENSITY,
++	animation = "sword_2h_combo_4a",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hbodyhit3",
+ 
+--- a/bin/scripts/commands/saber2hFrenzy.lua
++++ b/bin/scripts/commands/saber2hFrenzy.lua
+@@ -85,8 +85,8 @@
+ 		)
+ 	},
+ 
+-	animation = "showoff_2",
+-	animType = GENERATE_INTENSITY,
++	animation = "sword_2h_combo_2a",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hfrenzy",
+ 
+--- a/bin/scripts/commands/saber2hHit1.lua
++++ b/bin/scripts/commands/saber2hHit1.lua
+@@ -53,8 +53,8 @@
+ 	forceCostMultiplier = 1.0,
+ 	visMod = 25,
+ 
+-	animation = "combo_2c",
+-	animType = GENERATE_INTENSITY,
++	animation = "sword_2h_combo_2c",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hhit1",
+ 
+--- a/bin/scripts/commands/saber2hHit2.lua
++++ b/bin/scripts/commands/saber2hHit2.lua
+@@ -53,8 +53,8 @@
+ 	forceCostMultiplier = 1.5,
+ 	visMod = 25,
+ 
+-	animation = "combo_jedi_1",
+-	animType = GENERATE_INTENSITY,
++	animation = "sword_2h_combo_2b",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hhit2",
+ 
+--- a/bin/scripts/commands/saber2hHit3.lua
++++ b/bin/scripts/commands/saber2hHit3.lua
+@@ -53,8 +53,8 @@
+ 	forceCostMultiplier = 2.0,
+ 	visMod = 25,
+ 
+-	animation = "showoff_3",
+-	animType = GENERATE_INTENSITY,
++	animation = "sword_2h_combo_4a",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hhit3",
+ 
+--- a/bin/scripts/commands/saber2hPhantom.lua
++++ b/bin/scripts/commands/saber2hPhantom.lua
+@@ -86,8 +86,8 @@
+ 		)
+ 	},
+ 
+-	animation = "combo_jedi_2",
+-	animType = GENERATE_INTENSITY,
++	animation = "sword_2h_combo_3c",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hphantom",
+ 
+--- a/bin/scripts/commands/saber2hSweep1.lua
++++ b/bin/scripts/commands/saber2hSweep1.lua
+@@ -65,7 +65,8 @@
+ 		)
+ 	},
+ 
+-	animation = "lower_posture_2hmelee_3",
++	animation = "sword_2h_attack_low_left_0",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hsweep1",
+ 
+--- a/bin/scripts/commands/saber2hSweep2.lua
++++ b/bin/scripts/commands/saber2hSweep2.lua
+@@ -65,8 +65,8 @@
+ 		)
+ 	},
+ 
+-	animation = "combo_4b",
+-	animType = GENERATE_INTENSITY,
++	animation = "sword_2h_combo_4b",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hsweep2",
+ 
+--- a/bin/scripts/commands/saber2hSweep3.lua
++++ b/bin/scripts/commands/saber2hSweep3.lua
+@@ -65,7 +65,8 @@
+ 		)
+ 	},
+ 
+-	animation = "lower_posture_2hmelee_3",
++	animation = "sword_2h_attack_low_right_0",
++	animType = GENERATE_NONE,
+ 
+ 	combatSpam = "saber2hsweep3",
+ 

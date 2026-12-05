@@ -200,6 +200,26 @@ void DroidDeedImplementation::updateCraftingValues(CraftingValues* values, bool 
 	 * Values available:	Range:
 	 *
 	 */
+	if (values == nullptr) {
+		error("null crafting values in DroidDeedImplementation::updateCraftingValues");
+		return;
+	}
+
+	ManagedReference<ManufactureSchematic*> manufact = values->getManufactureSchematic();
+
+	// Loot-created droid deeds do not have a manufacture schematic. Their
+	// control-device and mobile data comes from the registered DroidDeedTemplate,
+	// so there are no crafted component slots or modules to process here.
+	if (manufact == nullptr) {
+		if (overallQuality <= 0)
+			overallQuality = 0.1f;
+
+		if (combatRating < 0)
+			combatRating = 0;
+
+		return;
+	}
+
 	String key;
 	ManagedReference<DroidComponent*> comp = nullptr;
 	HashTableIterator<String, ManagedReference<DroidComponent*> > iterator = modules.iterator();
@@ -226,8 +246,6 @@ void DroidDeedImplementation::updateCraftingValues(CraftingValues* values, bool 
 	// @TODO Add crafting values, this should adjust toHit and Speed based on droid ham, also
 	// we need to stack modules if they are stackable.
 	// walk all components and ensure we have all modules that are stackable there.
-
-	ManagedReference<ManufactureSchematic*> manufact = values->getManufactureSchematic();
 
 	for (int i = 0; i < manufact->getSlotCount(); ++i) {
 		// Droid Component Slots

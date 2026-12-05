@@ -38,7 +38,8 @@ includeFile("pet/gurnaset_be.lua")
 includeFile("pet/gurrcat_be.lua")
 includeFile("pet/gurreck_be.lua")
 includeFile("pet/hermit_spider_be.lua")
-includeFile("pet/hk47_pet.lua")
+-- The player-owned HK-47 creature template is registered with the complete
+-- custom droid chain.  Loading this legacy duplicate can overwrite it.
 includeFile("pet/huf_dun_be.lua")
 includeFile("pet/huurton_be.lua")
 includeFile("pet/ikopi_be.lua")

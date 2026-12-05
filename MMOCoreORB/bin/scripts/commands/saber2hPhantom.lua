@@ -86,8 +86,8 @@ Saber2hPhantomCommand = {
 		)
 	},
 
-	animation = "combo_jedi_2",
-	animType = GENERATE_INTENSITY,
+	animation = "sword_2h_combo_3c",
+	animType = GENERATE_NONE,
 
 	combatSpam = "saber2hphantom",
 

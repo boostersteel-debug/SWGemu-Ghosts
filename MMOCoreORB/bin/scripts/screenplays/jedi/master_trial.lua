@@ -101,7 +101,9 @@ local function getAlignment(pCreature)
 end
 
 local GEN6_SCHEMATICS = {
+	"object/draft_schematic/weapon/lightsaber/lightsaber_one_hand_gen6.iff",
 	"object/draft_schematic/weapon/lightsaber/lightsaber_two_hand_gen6.iff",
+	"object/draft_schematic/weapon/lightsaber/lightsaber_polearm_gen6.iff",
 }
 
 local GEN7_SCHEMATICS = {
@@ -131,7 +133,7 @@ function MasterTrial:grantRankLightsaberSchematics(pCreature)
 	local hasMaster = CreatureObject(pCreature):hasSkill("jedi_dark_lord_master") or CreatureObject(pCreature):hasSkill("jedi_grand_master_master")
 
 	if hasNovice and awardPermanentSchematics(pCreature, GEN6_SCHEMATICS) then
-		CreatureObject(pCreature):sendSystemMessage("You have learned the schematic for the Sixth Generation Lightsaber.")
+		CreatureObject(pCreature):sendSystemMessage("You have learned the one-handed, two-handed, and double-bladed Sixth Generation Lightsaber schematics.")
 	end
 
 	if hasMaster and awardPermanentSchematics(pCreature, GEN7_SCHEMATICS) then
@@ -330,8 +332,50 @@ function MasterTrial:onSeekFinalTrial(pCreature, pNPC)
         end
     end
 
-    -- Begin dialogue
-    MasterTrial:beginGatekeeperDialogue(pCreature, alignment)
+    -- All discussion and acceptance now occurs in the NPC conversation.
+    wsd(pCreature, "gatekeeper_conversation_ready", "first_master")
+    GatekeeperConversation:summonForTrial(pCreature)
+end
+
+-- Explicit conversation acceptance entry point. Every requirement is checked
+-- again here so reaching a dialogue screen can never bypass progression.
+function MasterTrial:acceptFirstTrialFromConversation(pCreature)
+    if pCreature == nil then return false end
+    local alignment = getAlignment(pCreature)
+    local used = tonumber(rsd(pCreature, "master_holocrons_used")) or 0
+    local rank = getFrsRank(pCreature, alignment)
+
+    if rsd(pCreature, "jedi_status") ~= "knight" then
+        forceMsg(pCreature, "You are not currently eligible for the first Master trial.")
+        return false
+    end
+    if used < MASTER_HOLOCRONS_NEEDED then
+        forceMsg(pCreature, "You have studied " .. used .. "/" .. MASTER_HOLOCRONS_NEEDED .. " holocrons for this stage.")
+        return false
+    end
+    if rank < FRS_RANK_NEEDED then
+        forceMsg(pCreature, "Council Rank " .. FRS_RANK_NEEDED .. " is required. Your current rank is " .. rank .. ".")
+        return false
+    end
+    if not holocron_progression_timer_ready(pCreature, "knight_unlocked_at", "The Grand Master or Dark Lord trials") then return false end
+
+    local failed = tonumber(rsd(pCreature, "master_trial_fail_time")) or 0
+    if failed > 0 and os.time() - failed < RETRY_COOLDOWN_SECS then
+        forceMsg(pCreature, "The trial remains unavailable for " .. math.ceil((RETRY_COOLDOWN_SECS - (os.time() - failed)) / 60) .. " minute(s).")
+        return false
+    end
+    if rsd(pCreature, "master_trial_active") == "1" then
+        local revanID = tonumber(rsd(pCreature, "master_revan_id")) or 0
+        if revanID ~= 0 and getSceneObject(revanID) ~= nil then
+            forceMsg(pCreature, "Your Master trial is already active.")
+            return false
+        end
+        self:resetTrialState(pCreature)
+    end
+
+    wsd(pCreature, "master_trial_fail_time", "0")
+    self:doSpawnRevan(pCreature, alignment)
+    return true
 end
 
 -- ============================================================
@@ -849,8 +893,44 @@ function MasterTrial:onSeekFinalConfrontation(pCreature, pNPC)
         end
     end
 
-    -- Begin Phase 2 dialogue
-    MasterTrial:beginFinalDialogue(pCreature, alignment)
+    -- All final-trial discussion and acceptance now occurs in the NPC
+    -- conversation; the legacy timed dialogue functions remain unreachable
+    -- only for compatibility with already queued events.
+    wsd(pCreature, "gatekeeper_conversation_ready", "final_master")
+    GatekeeperConversation:summonForTrial(pCreature)
+end
+
+function MasterTrial:acceptFinalTrialFromConversation(pCreature)
+    if pCreature == nil then return false end
+    local alignment = getAlignment(pCreature)
+    if rsd(pCreature, "master_trial_phase1_done") ~= "1" then
+        forceMsg(pCreature, "The first Master trial has not been completed.")
+        return false
+    end
+    if not holocron_progression_timer_ready(pCreature, "master_novice_unlocked_at", "The final Grand Master or Dark Lord trial") then return false end
+
+    local requiredSkill = alignment == "dark" and "jedi_dark_lord_10" or "jedi_grand_master_10"
+    if not CreatureObject(pCreature):hasSkill(requiredSkill) then
+        forceMsg(pCreature, "All ten disciplines of your Master path must be trained first.")
+        return false
+    end
+    local failed = tonumber(rsd(pCreature, "master_trial2_fail_time")) or 0
+    if failed > 0 and os.time() - failed < RETRY_COOLDOWN_SECS then
+        forceMsg(pCreature, "The final confrontation remains unavailable for " .. math.ceil((RETRY_COOLDOWN_SECS - (os.time() - failed)) / 60) .. " minute(s).")
+        return false
+    end
+    if rsd(pCreature, "master_trial_active") == "1" then
+        local revanID = tonumber(rsd(pCreature, "master_revan_id")) or 0
+        if revanID ~= 0 and getSceneObject(revanID) ~= nil then
+            forceMsg(pCreature, "Your final confrontation is already active.")
+            return false
+        end
+        self:resetTrialState(pCreature)
+    end
+
+    wsd(pCreature, "master_trial2_fail_time", "0")
+    self:doSpawnRevanReborn(pCreature, alignment)
+    return true
 end
 
 function MasterTrial:beginFinalDialogue(pCreature, alignment)

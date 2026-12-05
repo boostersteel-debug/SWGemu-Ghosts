@@ -45,7 +45,10 @@
 --Children folder includes
 
 -- Server Objects
-includeFile("tangible/deed/pet_deed/hk47_deed.lua")
+-- HK-47 and the other custom droids are registered by
+-- custom_scripts/object/custom_droid_templates.lua.  Do not also load the
+-- obsolete PETDEED implementation here: it points generatedObjectTemplate at
+-- a control device and conflicts with the current DROIDDEED chain.
 includeFile("tangible/deed/pet_deed/acklay_deed.lua")
 includeFile("tangible/deed/pet_deed/angler_deed.lua")
 includeFile("tangible/deed/pet_deed/bageraset_deed.lua")

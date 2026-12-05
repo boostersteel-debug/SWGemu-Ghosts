@@ -220644,3 +220644,10 @@ object_mobile_shared_passenger_flash_speeder = SharedCreatureObjectTemplate:new 
 	clientTemplateFileName = "object/mobile/shared_passenger_flash_speeder.iff"
 }
 ObjectTemplates:addClientTemplate(object_mobile_shared_passenger_flash_speeder, "object/mobile/shared_passenger_flash_speeder.iff")
+
+object_mobile_shared_ghosts_pureblood_male_npc_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_pureblood_male_npc_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_pureblood_male_npc_r01, "object/mobile/shared_ghosts_pureblood_male_npc_r01.iff")
+
+object_mobile_shared_ghosts_rakata_male_npc_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_rakata_male_npc_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_rakata_male_npc_r01, "object/mobile/shared_ghosts_rakata_male_npc_r01.iff")
+

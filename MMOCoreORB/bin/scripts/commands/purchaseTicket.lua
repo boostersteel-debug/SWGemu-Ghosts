@@ -42,8 +42,12 @@
 --true = 1, false = 0
 
 PurchaseTicketCommand = {
-        name = "purchaseticket",
+	name = "purchaseticket",
+	-- Ticket terminals invoke this client command for every player.  Do not
+	-- inherit a characterAbility from a custom command_table.iff: privileged
+	-- accounts bypass that check, but ordinary players are silently rejected
+	-- before PurchaseTicketCommand::doQueueCommand() can process the purchase.
+	characterAbility = "",
 }
 
 AddCommand(PurchaseTicketCommand)
-

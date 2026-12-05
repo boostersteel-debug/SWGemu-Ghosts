@@ -1,4 +1,5 @@
 object_weapon_melee_2h_sword_crafted_saber_sword_lightsaber_two_handed_gen7_sith = object_weapon_melee_2h_sword_crafted_saber_shared_sword_lightsaber_two_handed_gen7_sith:new {
+	customName = "Seventh Generation Sith Two-Handed Lightsaber",
 	attackType = MELEEATTACK, damageType = LIGHTSABER, armorPiercing = MEDIUM,
 	xpType = "jedi_general",
 	certificationsRequired = { "cert_twohandlightsaber_gen4" },
