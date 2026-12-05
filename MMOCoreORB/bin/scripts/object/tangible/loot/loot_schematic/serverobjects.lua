@@ -131,3 +131,4 @@ includeFile("tangible/loot/loot_schematic/tumble_blender_schematic.lua")
 includeFile("tangible/loot/loot_schematic/utensils_schematic.lua")
 
 includeFile("tangible/loot/loot_schematic/sword_lightsaber_lord_booster_schematic.lua")
+includeFile("tangible/loot/loot_schematic/ghosts_hk47_schematic_r01.lua")

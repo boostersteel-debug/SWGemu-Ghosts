@@ -2539,3 +2539,5 @@ object_draft_schematic_droid_shared_navicomputer_6 = SharedDraftSchematicObjectT
 }
 
 ObjectTemplates:addClientTemplate(object_draft_schematic_droid_shared_navicomputer_6, "object/draft_schematic/droid/shared_navicomputer_6.iff")
+object_draft_schematic_droid_shared_ghosts_hk47_draft_r01 = SharedDraftSchematicObjectTemplate:new { clientTemplateFileName = "object/draft_schematic/droid/shared_ghosts_hk47_draft_r01.iff" }
+ObjectTemplates:addClientTemplate(object_draft_schematic_droid_shared_ghosts_hk47_draft_r01, "object/draft_schematic/droid/shared_ghosts_hk47_draft_r01.iff")

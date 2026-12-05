@@ -790,6 +790,7 @@ schematics = {
 	{path="object/draft_schematic/droid/droid_3p0.iff"},
 	{path="object/draft_schematic/droid/droid_r2_advanced.iff"},
 	{path="object/draft_schematic/droid/droid_probot_advanced.iff"},
+	{path="object/draft_schematic/droid/ghosts_hk47_draft_r01.iff"},
 	{path="object/draft_schematic/droid/droid_le_repair_advanced.iff"},
 	{path="object/draft_schematic/droid/droid_surgical_advanced.iff"},
 	{path="object/draft_schematic/droid/component/chassis_droid_r3.iff"},

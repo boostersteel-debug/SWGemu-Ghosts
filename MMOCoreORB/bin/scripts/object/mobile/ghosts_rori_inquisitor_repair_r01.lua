@@ -1,0 +1,24 @@
+-- Restore the exact two missing Rori NPC templates.
+
+object_mobile_shared_dressed_imperial_inquisitor_human_male_02 = SharedCreatureObjectTemplate:new {
+	clientTemplateFileName = "object/mobile/shared_dressed_imperial_inquisitor_human_male_02.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_mobile_shared_dressed_imperial_inquisitor_human_male_02, "object/mobile/shared_dressed_imperial_inquisitor_human_male_02.iff")
+
+object_mobile_dressed_imperial_inquisitor_human_male_02 = object_mobile_shared_dressed_imperial_inquisitor_human_male_02:new {
+
+}
+
+ObjectTemplates:addTemplate(object_mobile_dressed_imperial_inquisitor_human_male_02, "object/mobile/dressed_imperial_inquisitor_human_male_02.iff")
+
+object_mobile_som_shared_som_kenobi_reunite_inquisitorium_hunter = SharedCreatureObjectTemplate:new {
+	clientTemplateFileName = "object/mobile/som/shared_som_kenobi_reunite_inquisitorium_hunter.iff"
+}
+ObjectTemplates:addClientTemplate(object_mobile_som_shared_som_kenobi_reunite_inquisitorium_hunter, "object/mobile/som/shared_som_kenobi_reunite_inquisitorium_hunter.iff")
+
+object_mobile_som_som_kenobi_reunite_inquisitorium_hunter = object_mobile_som_shared_som_kenobi_reunite_inquisitorium_hunter:new {
+
+}
+
+ObjectTemplates:addTemplate(object_mobile_som_som_kenobi_reunite_inquisitorium_hunter, "object/mobile/som/som_kenobi_reunite_inquisitorium_hunter.iff")

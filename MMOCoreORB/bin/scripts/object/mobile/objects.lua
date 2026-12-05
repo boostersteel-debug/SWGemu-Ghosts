@@ -220665,3 +220665,7 @@ object_mobile_shared_ghosts_rakata_female_elite_r01 = SharedCreatureObjectTempla
 ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_rakata_female_elite_r01, "object/mobile/shared_ghosts_rakata_female_elite_r01.iff")
 object_mobile_shared_ghosts_rakata_male_elite_r01 = SharedCreatureObjectTemplate:new {clientTemplateFileName = "object/mobile/shared_ghosts_rakata_male_elite_r01.iff"}
 ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_rakata_male_elite_r01, "object/mobile/shared_ghosts_rakata_male_elite_r01.iff")
+object_mobile_shared_ghosts_hk47_npc_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_hk47_npc_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_hk47_npc_r01, "object/mobile/shared_ghosts_hk47_npc_r01.iff")
+object_mobile_shared_ghosts_hk47_droid_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_hk47_droid_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_hk47_droid_r01, "object/mobile/shared_ghosts_hk47_droid_r01.iff")
