@@ -1700,3 +1700,12 @@ object_creature_player_shared_zabrak_male = SharedCreatureObjectTemplate:new {
 }
 
 ObjectTemplates:addClientTemplate(object_creature_player_shared_zabrak_male, "object/creature/player/shared_zabrak_male.iff")
+
+object_creature_player_shared_ghosts_pureblood_male = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/creature/player/shared_ghosts_pureblood_male.iff" }
+ObjectTemplates:addClientTemplate(object_creature_player_shared_ghosts_pureblood_male, "object/creature/player/shared_ghosts_pureblood_male.iff")
+object_creature_player_shared_ghosts_pureblood_female = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/creature/player/shared_ghosts_pureblood_female.iff" }
+ObjectTemplates:addClientTemplate(object_creature_player_shared_ghosts_pureblood_female, "object/creature/player/shared_ghosts_pureblood_female.iff")
+object_creature_player_shared_ghosts_rakata_male = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/creature/player/shared_ghosts_rakata_male.iff" }
+ObjectTemplates:addClientTemplate(object_creature_player_shared_ghosts_rakata_male, "object/creature/player/shared_ghosts_rakata_male.iff")
+object_creature_player_shared_ghosts_rakata_female = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/creature/player/shared_ghosts_rakata_female.iff" }
+ObjectTemplates:addClientTemplate(object_creature_player_shared_ghosts_rakata_female, "object/creature/player/shared_ghosts_rakata_female.iff")

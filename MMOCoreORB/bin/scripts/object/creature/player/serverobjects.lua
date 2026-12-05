@@ -66,3 +66,8 @@ includeFile("creature/player/wookiee_female.lua")
 includeFile("creature/player/wookiee_male.lua")
 includeFile("creature/player/zabrak_female.lua")
 includeFile("creature/player/zabrak_male.lua")
+
+includeFile("creature/player/ghosts_pureblood_male.lua")
+includeFile("creature/player/ghosts_pureblood_female.lua")
+includeFile("creature/player/ghosts_rakata_male.lua")
+includeFile("creature/player/ghosts_rakata_female.lua")
