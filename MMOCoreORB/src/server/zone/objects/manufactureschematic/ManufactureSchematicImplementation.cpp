@@ -21,6 +21,37 @@
 
 #include "ingredientslots/ResourceSlot.h"
 #include "ingredientslots/ComponentSlot.h"
+#include "ingredientslots/CombatDroidLoadoutPreview.h"
+#include "server/zone/objects/tangible/weapon/WeaponObject.h"
+#include "server/zone/objects/tangible/wearables/ArmorObject.h"
+#include "server/zone/objects/tangible/components/droid/BaseDroidModuleComponent.h"
+
+namespace {
+using namespace ghosts::combat_droid;
+
+bool isCombatModuleItem(SceneObject* object, int depth = 0) {
+	if (object == nullptr || depth > 6)
+		return false;
+	auto* tangible = dynamic_cast<TangibleObject*>(object);
+	if (tangible != nullptr) {
+		auto* ref = tangible->getDataObjectComponent();
+		if (ref != nullptr && ref->get() != nullptr && ref->get()->isDroidModuleData()) {
+			auto* module = dynamic_cast<BaseDroidModuleComponent*>(ref->get());
+			return module != nullptr && module->isCombatModule();
+		}
+	}
+	// Installed modules can be nested in a crafted socket bank.
+	ManagedReference<SceneObject*> components = object->getSlottedObject("crafted_components");
+	if (components != nullptr && isCombatModuleItem(components.get(), depth + 1))
+		return true;
+	for (int i = 0; i < object->getContainerObjectsSize(); ++i) {
+		if (isCombatModuleItem(object->getContainerObject(i).get(), depth + 1))
+			return true;
+	}
+	return false;
+}
+} // namespace
+
 
 void ManufactureSchematicImplementation::initializeTransientMembers() {
 	// Update old Manu Schems data size to parent object variable
@@ -346,6 +377,11 @@ void ManufactureSchematicImplementation::initializeIngredientSlots() {
 			continue;
 		}
 
+		if (draftSlot->getStringIdFile() == previewLabelFile) {
+			auto* component = dynamic_cast<ComponentSlot*>(ingredientSlot.get());
+			if (component != nullptr)
+				component->setLoadoutPreview();
+		}
 		ingredientSlot->setContentType(draftSlot->getResourceType());
 		ingredientSlot->setQuantityNeeded(draftSlot->getQuantity());
 		ingredientSlot->setSlotName(draftSlot->getStringIdName());
@@ -370,6 +406,37 @@ int ManufactureSchematicImplementation::addIngredientToSlot(CreatureObject* play
 
 	if (ingredientSlot->isEmpty())
 		wasEmpty = true;
+
+	auto* gear = dynamic_cast<ComponentSlot*>(ingredientSlot.get());
+	if (gear != nullptr && gear->isLoadoutPreview()) {
+		bool combatModule = false;
+		for (int i = 0; i < ingredientSlots.size(); ++i) {
+			auto* candidate = dynamic_cast<ComponentSlot*>(ingredientSlots.get(i).get());
+			if (candidate != nullptr && !candidate->isLoadoutPreview()
+					&& isCombatModuleItem(candidate->getPrototype())) {
+				combatModule = true;
+				break;
+			}
+		}
+		auto* weapon = dynamic_cast<WeaponObject*>(tano);
+		auto* armour = dynamic_cast<ArmorObject*>(tano);
+		ManagedReference<SceneObject*> inventory = player->getSlottedObject("inventory");
+		ItemTraits item{
+			inventory != nullptr && tano->isASubChildOf(inventory.get()),
+			weapon != nullptr, weapon != nullptr && weapon->isRangedWeapon(),
+			weapon != nullptr && weapon->isMeleeWeapon(),
+			armour != nullptr, weapon != nullptr && weapon->isJediWeapon()
+		};
+		auto kind = gear->getSlotName() == "weapon" ? EquipmentSlot::Weapon : EquipmentSlot::Armour;
+		auto decision = mayInsert(kind, combatModule, !gear->isEmpty(), item);
+		if (decision != Decision::Accepted) {
+			if (decision == Decision::NeedsCombatModule)
+				player->sendSystemMessage("Fit a combat module before adding Weapon or Armour.");
+			else if (decision == Decision::Lightsaber)
+				player->sendSystemMessage("Combat droids cannot use lightsabers.");
+			return IngredientSlot::INVALIDINGREDIENT;
+		}
+	}
 
 	if (!ingredientSlot->add(player, satchel, tano))
 		return IngredientSlot::INVALIDINGREDIENT;
@@ -422,6 +489,27 @@ int ManufactureSchematicImplementation::removeIngredientFromSlot(CreatureObject*
 	if (ingredientSlot == nullptr)
 		return IngredientSlot::INVALID;
 
+	auto* removing = dynamic_cast<ComponentSlot*>(ingredientSlot.get());
+	if (removing != nullptr && !removing->isLoadoutPreview()
+			&& isCombatModuleItem(removing->getPrototype())) {
+		bool gearFilled = false;
+		unsigned otherCombatSlots = 0;
+		for (int i = 0; i < ingredientSlots.size(); ++i) {
+			if (i == slot)
+				continue;
+			auto* candidate = dynamic_cast<ComponentSlot*>(ingredientSlots.get(i).get());
+			if (candidate == nullptr)
+				continue;
+			if (candidate->isLoadoutPreview())
+				gearFilled = gearFilled || !candidate->isEmpty();
+			else if (isCombatModuleItem(candidate->getPrototype()))
+				++otherCombatSlots;
+		}
+		if (!mayRemoveCombatModule(otherCombatSlots + 1, gearFilled, false)) {
+			player->sendSystemMessage("Remove Weapon and Armour before removing the last combat module.");
+			return IngredientSlot::INVALIDINGREDIENT;
+		}
+	}
 	if (!ingredientSlot->removeAll(player))
 		return IngredientSlot::BADTARGETCONTAINER;
 
@@ -599,6 +687,9 @@ int ManufactureSchematicImplementation::getFactoryCrateSize() {
 }
 
 bool ManufactureSchematicImplementation::allowFactoryRun() {
+	if (draftSchematic != nullptr
+			&& draftSchematic->getTanoCRC() == String(hk47Deed).hashCode())
+		return false;
 	return getFactoryCrateSize() > 0;
 }
 

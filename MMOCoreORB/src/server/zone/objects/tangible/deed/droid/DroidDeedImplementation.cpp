@@ -1,3 +1,4 @@
+#include "templates/tangible/SharedWeaponObjectTemplate.h"
 /*
  * DroidDeedImplementation.cpp
  *
@@ -25,6 +26,10 @@
 #include "server/zone/objects/tangible/components/droid/BaseDroidModuleComponent.h"
 #include "server/zone/objects/tangible/component/droid/DroidComponent.h"
 #include "server/zone/managers/crafting/labratories/DroidMechanics.h"
+#include <cmath>
+#include <memory>
+#include "server/zone/objects/tangible/weapon/WeaponObject.h"
+#include "server/zone/objects/tangible/wearables/ArmorObject.h"
 
 void DroidDeedImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
 	DeedImplementation::loadTemplateData(templateData);
@@ -73,6 +78,127 @@ void DroidDeedImplementation::onCloneObject(SceneObject* objectToClone) {
 	}
 }
 
+bool DroidDeedImplementation::deliverGhostsLoadout(CreatureObject* player, SceneObject* inventory, bool manual) {
+	if (player == nullptr || inventory == nullptr)
+		return false;
+	if (ghostsPendingCrafter == 0)
+		return manual ? inventory->transferObject(asSceneObject(), -1, true, true)
+		              : inventory->transferObject(asSceneObject(), -1, true);
+
+	if (player->getObjectID() != ghostsPendingCrafter || combatRating <= 0
+			|| getServerObjectCRC() != String("object/tangible/deed/pet_deed/ghosts_hk47_deed_r01.iff").hashCode()
+			|| (ghostsPendingWeapon == 0 && ghostsPendingArmour == 0)) {
+		player->sendSystemMessage("HK-47 loadout delivery is unavailable; no gear was consumed.");
+		return false;
+	}
+	const auto zone = player->getZoneServer();
+	if (zone == nullptr)
+		return false;
+
+	ManagedReference<WeaponObject*> weapon;
+	ManagedReference<ArmorObject*> armour;
+	if (ghostsPendingWeapon != 0)
+		weapon = zone->getObject(ghostsPendingWeapon).castTo<WeaponObject*>();
+	if (ghostsPendingArmour != 0)
+		armour = zone->getObject(ghostsPendingArmour).castTo<ArmorObject*>();
+
+	// Hold donor locks through delivery so trade/transfer cannot invalidate the snapshot.
+	Locker deedLock(asSceneObject(), player);
+	std::unique_ptr<Locker> weaponLock, armourLock;
+	if (weapon != nullptr)
+		weaponLock.reset(new Locker(weapon.get(), player));
+	if (armour != nullptr)
+		armourLock.reset(new Locker(armour.get(), player));
+	if ((ghostsPendingWeapon != 0 && (weapon == nullptr || !weapon->isASubChildOf(inventory)
+			|| weapon->isDestroyed() || weapon->isNoTrade() || weapon->isJediWeapon()
+			|| (!weapon->isRangedWeapon() && !weapon->isMeleeWeapon())))
+			|| (ghostsPendingArmour != 0 && (armour == nullptr || !armour->isASubChildOf(inventory)
+			|| armour->isDestroyed() || armour->isNoTrade()))) {
+		player->sendSystemMessage("Put the selected tradeable gear back in your inventory, then collect the deed again.");
+		return false;
+	}
+
+	float resists[9] = {};
+	if (armour != nullptr) {
+		const float values[9] = {armour->getKinetic(), armour->getEnergy(), armour->getElectricity(),
+				armour->getStun(), armour->getBlast(), armour->getHeat(), armour->getCold(),
+				armour->getAcid(), armour->getLightSaber()};
+		const int types[9] = {SharedWeaponObjectTemplate::KINETIC, SharedWeaponObjectTemplate::ENERGY,
+			SharedWeaponObjectTemplate::ELECTRICITY, SharedWeaponObjectTemplate::STUN,
+			SharedWeaponObjectTemplate::BLAST, SharedWeaponObjectTemplate::HEAT,
+			SharedWeaponObjectTemplate::COLD, SharedWeaponObjectTemplate::ACID, SharedWeaponObjectTemplate::LIGHTSABER};
+		for (int i = 0; i < 9; ++i) {
+			if (values[i] < 0.5f && armour->isVulnerable(types[i])) {
+				resists[i] = -1.f;
+				continue;
+			}
+			if (!std::isfinite(values[i]) || values[i] < -1.f)
+				return false;
+			resists[i] = values[i] > 85.f ? 85.f : values[i];
+		}
+	}
+	if (weapon != nullptr) {
+		const float lo = weapon->getMinDamage(false), hi = weapon->getMaxDamage(false);
+		const float delay = weapon->getAttackSpeed(false);
+		if (!std::isfinite(lo) || !std::isfinite(hi) || !std::isfinite(delay) || lo < 0 || hi < lo || delay <= 0
+				|| weapon->getPointBlankRange(false) < 0 || weapon->getIdealRange(false) < 0 || weapon->getMaxRange(false) < 0
+				|| weapon->getDamageType() < 0 || weapon->getArmorPiercing() < 0 || weapon->getArmorPiercing() > 3)
+			return false;
+	}
+
+	// Populate the deed before inventory transfer can expose or save it.
+	if (ghostsWeaponCrc != 0 || ghostsLoadoutResists.size() != 0)
+		return false;
+	if (weapon != nullptr) {
+		ghostsWeaponCrc = weapon->getServerObjectCRC();
+		ghostsWeaponMin = weapon->getMinDamage(false);
+		ghostsWeaponMax = weapon->getMaxDamage(false);
+		ghostsWeaponDelay = weapon->getAttackSpeed(false);
+		ghostsWeaponPointBlank = weapon->getPointBlankRange(false);
+		ghostsWeaponIdeal = weapon->getIdealRange(false);
+		ghostsWeaponRange = weapon->getMaxRange(false);
+		ghostsWeaponDamageType = weapon->getDamageType();
+		ghostsWeaponPiercing = weapon->getArmorPiercing();
+	}
+	if (armour != nullptr) {
+		for (float value : resists)
+			ghostsLoadoutResists.add(value);
+	}
+	const auto pendingWeapon = ghostsPendingWeapon;
+	const auto pendingArmour = ghostsPendingArmour;
+	const auto pendingCrafter = ghostsPendingCrafter;
+	ghostsPendingWeapon = 0;
+	ghostsPendingArmour = 0;
+	ghostsPendingCrafter = 0;
+	const bool delivered = manual ? inventory->transferObject(asSceneObject(), -1, true, true)
+			: inventory->transferObject(asSceneObject(), -1, true);
+	if (!delivered) {
+		ghostsWeaponCrc = 0;
+		ghostsWeaponMin = 0;
+		ghostsWeaponMax = 0;
+		ghostsWeaponDelay = 0;
+		ghostsWeaponPointBlank = 0;
+		ghostsWeaponIdeal = 0;
+		ghostsWeaponRange = 0;
+		ghostsWeaponDamageType = 0;
+		ghostsWeaponPiercing = 0;
+		ghostsLoadoutResists.removeAll();
+		ghostsPendingWeapon = pendingWeapon;
+		ghostsPendingArmour = pendingArmour;
+		ghostsPendingCrafter = pendingCrafter;
+		return false;
+	}
+	if (weapon != nullptr) {
+		weapon->destroyObjectFromWorld(true);
+		weapon->destroyObjectFromDatabase(true);
+	}
+	if (armour != nullptr) {
+		armour->destroyObjectFromWorld(true);
+		armour->destroyObjectFromDatabase(true);
+	}
+	return true;
+}
+
 void DroidDeedImplementation::fillAttributeList(AttributeListMessage* alm, CreatureObject* object) {
 	DeedImplementation::fillAttributeList(alm, object);
 
@@ -88,9 +214,30 @@ void DroidDeedImplementation::fillAttributeList(AttributeListMessage* alm, Creat
 	}
 
 	alm->insertAttribute("challenge_level", level);
+	if (ghostsWeaponCrc != 0) {
+		alm->insertAttribute("creature_damage", String::valueOf(ghostsWeaponMin) + " - " + String::valueOf(ghostsWeaponMax));
+		alm->insertAttribute("creature_attack", String::valueOf(ghostsWeaponDelay));
+	}
+	if (ghostsLoadoutResists.size() == 9) {
+		// Stock armour examine labels for the HK-47 loadout.
+		const char* keys[9] = {"armor_eff_kinetic", "armor_eff_energy", "armor_eff_elemental_electrical",
+			"armor_eff_stun", "armor_eff_blast", "armor_eff_elemental_heat", "armor_eff_elemental_cold",
+			"armor_eff_elemental_acid", "armor_eff_restraint"};
+		for (int i = 0; i < 9; ++i) {
+			const float value = ghostsLoadoutResists.get(i);
+			if (value < 0.f) {
+				alm->insertAttribute(String("cat_armor_vulnerability.") + keys[i], "-");
+			} else {
+				StringBuffer txt;
+				txt << Math::getPrecision(value, 1) << "%";
+				alm->insertAttribute(String("cat_armor_effectiveness.") + keys[i], txt.toString());
+			}
+		}
+	}
 
 	// HAM
-	int maxHam = DroidMechanics::determineHam(overallQuality,species);
+	const int maxHam = getServerObjectCRC() == String("object/tangible/deed/pet_deed/ghosts_hk47_deed_r01.iff").hashCode()
+			? 4500 : DroidMechanics::determineHam(overallQuality,species);
 	alm->insertAttribute("creature_health", maxHam);
 	alm->insertAttribute("creature_action", maxHam);
 	alm->insertAttribute("creature_mind", maxHam);
@@ -108,9 +255,11 @@ void DroidDeedImplementation::fillAttributeList(AttributeListMessage* alm, Creat
 		attdisplayValue << Math::getPrecision(attackSpeed, 2);
 		hitdisplayValue << Math::getPrecision(chanceHit, 2);
 
-		alm->insertAttribute("creature_attack", attdisplayValue);
+		if (ghostsWeaponCrc == 0)
+			alm->insertAttribute("creature_attack", attdisplayValue);
 		alm->insertAttribute("creature_tohit", hitdisplayValue);
-		alm->insertAttribute("creature_damage", String::valueOf(damageMin) + " - " + String::valueOf(damageMax));
+		if (ghostsWeaponCrc == 0)
+			alm->insertAttribute("creature_damage", String::valueOf(damageMin) + " - " + String::valueOf(damageMax));
 	}
 
 	String key;
@@ -331,7 +480,7 @@ int DroidDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte
 	}
 
 	if (selectedID == RadialOptions::ITEM_USE) {
-		if (generated || !isASubChildOf(player)) {
+		if (generated || ghostsPendingCrafter != 0 || !isASubChildOf(player)) {
 			return 1;
 		}
 
@@ -435,7 +584,8 @@ int DroidDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte
 		droid->setControlDevice(controlDevice);
 		droid->setLevel(level);
 
-		float maxHam = DroidMechanics::determineHam(overallQuality, species);
+		const float maxHam = getServerObjectCRC() == String("object/tangible/deed/pet_deed/ghosts_hk47_deed_r01.iff").hashCode()
+				? 4500.f : DroidMechanics::determineHam(overallQuality, species);
 
 		for (int i = 0; i < 9; ++i) {
 			if (i % 3 == 0) {
@@ -447,6 +597,32 @@ int DroidDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte
 				droid->setHAM(i, maxHam / 10, false);
 				droid->setMaxHAM(i, maxHam / 10, false);
 			}
+		}
+
+		// Defaults are unchanged for unmodified deeds. Validate before moving any modules.
+		const bool loadout = ghostsWeaponCrc != 0 || ghostsLoadoutResists.size() != 0;
+		if (loadout && getServerObjectCRC() != String("object/tangible/deed/pet_deed/ghosts_hk47_deed_r01.iff").hashCode()) {
+			controlDevice->destroyObjectFromDatabase(true);
+			droid->destroyObjectFromDatabase(true);
+			return 1;
+		}
+		bool validLoadout = ghostsLoadoutResists.size() == 0 || ghostsLoadoutResists.size() == 9;
+		for (int i = 0; validLoadout && i < ghostsLoadoutResists.size(); ++i) {
+			const float value = ghostsLoadoutResists.get(i);
+			validLoadout = std::isfinite(value) && value >= -1.f && value <= 85.f;
+			if (validLoadout)
+				droid->addGhostsLoadoutResist(value);
+		}
+		if (validLoadout && ghostsWeaponCrc != 0) {
+			validLoadout = droid->installGhostsWeapon(ghostsWeaponCrc, ghostsWeaponMin, ghostsWeaponMax,
+					ghostsWeaponDelay, ghostsWeaponPointBlank, ghostsWeaponIdeal, ghostsWeaponRange,
+					ghostsWeaponDamageType, ghostsWeaponPiercing);
+		}
+		if (!validLoadout) {
+			controlDevice->destroyObjectFromDatabase(true);
+			droid->destroyObjectFromDatabase(true);
+			player->sendSystemMessage("HK-47 loadout could not be applied. Your deed was not used.");
+			return 1;
 		}
 
 		// this will change to use stacked modules. we wont care about non droid modules as they aren't needed.

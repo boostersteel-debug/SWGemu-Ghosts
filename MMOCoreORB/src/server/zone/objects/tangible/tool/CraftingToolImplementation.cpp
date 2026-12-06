@@ -6,6 +6,7 @@
 
 #include "server/zone/objects/manufactureschematic/ManufactureSchematic.h"
 #include "server/zone/objects/tangible/tool/CraftingTool.h"
+#include "server/zone/objects/tangible/deed/droid/DroidDeed.h"
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/packets/object/ObjectMenuResponse.h"
@@ -13,6 +14,7 @@
 #include "server/zone/objects/manufactureschematic/craftingvalues/CraftingValues.h"
 #include "server/zone/packets/scene/AttributeListMessage.h"
 #include "server/zone/objects/player/sessions/crafting/CraftingSession.h"
+#include "server/zone/objects/player/sessions/crafting/events/CraftedPrototypeDelivery.h"
 
 void CraftingToolImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
 	TangibleObjectImplementation::loadTemplateData(templateData);
@@ -86,11 +88,11 @@ int CraftingToolImplementation::handleObjectMenuSelect(CreatureObject* player, b
 		if (inventory == nullptr)
 			return 0;
 
-		int totalLimit = inventory->getContainerVolumeLimit();
-		int totalObjects = inventory->getCountableObjectsRecursive();
-
-		// Check if the player has made space and attempt to transfer the prototype
-		if (totalLimit > totalObjects && inventory->transferObject(prototype, -1, true, true)) {
+		if (ghosts::crafting::tryDeliverPrototype(inventory.get(), [&] {
+				auto* deed = dynamic_cast<DroidDeed*>(prototype.get());
+				return deed != nullptr ? deed->deliverGhostsLoadout(player, inventory.get(), true)
+				                       : inventory->transferObject(prototype, -1, true, true);
+			})) {
 			player->sendSystemMessage("@system_msg:prototype_transferred");
 
 			status = TOOL_READY;

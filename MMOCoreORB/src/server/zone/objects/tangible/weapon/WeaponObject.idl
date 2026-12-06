@@ -310,6 +310,17 @@ class WeaponObject extends TangibleObject {
 	@read
 	public native float getMinDamage(boolean withPup = true);
 
+	// Only used by the server-side custom combat droid loadout.
+	@local
+	@dirty
+	public void setGhostsDroidWeaponProfile(int pointBlank, int ideal, int maxRangeValue, int type, int piercing) {
+		pointBlankRange = pointBlank;
+		idealRange = ideal;
+		maxRange = maxRangeValue;
+		damageType = type;
+		armorPiercing = piercing;
+	}
+
 	public void setMinDamage(float value) {
 		minDamage = value;
 	}

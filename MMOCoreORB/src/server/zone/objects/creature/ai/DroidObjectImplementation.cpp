@@ -17,6 +17,7 @@
 #include "server/zone/objects/structure/StructureObject.h"
 #include "server/zone/objects/creature/conversation/ConversationObserver.h"
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
+#include <cmath>
 
 void DroidObjectImplementation::initializeTransientMembers() {
 	AiAgentImplementation::initializeTransientMembers();
@@ -241,7 +242,62 @@ void DroidObjectImplementation::initDroidModules() {
 	}
 }
 
+bool DroidObjectImplementation::installGhostsWeapon(uint32 crc, float lo, float hi, float delay,
+		int pointBlank, int ideal, int maxRange, int damageType, int piercing) {
+	if (crc == 0 || !std::isfinite(lo) || !std::isfinite(hi) || !std::isfinite(delay)
+			|| lo < 0 || hi < lo || delay <= 0 || pointBlank < 0 || ideal < 0 || maxRange < 0
+			|| damageType < 0 || piercing < 0 || piercing > 3)
+		return false;
+
+	ManagedReference<WeaponObject*> weapon = createWeapon(crc, true);
+	if (weapon == nullptr)
+		return false;
+	Locker lock(weapon, asAiAgent());
+	if (weapon == getDefaultWeapon() || weapon->isJediWeapon()
+			|| (!weapon->isMeleeWeapon() && !weapon->isRangedWeapon())) {
+		if (weapon != getDefaultWeapon()) {
+			weapon->destroyObjectFromWorld(true);
+			weapon->destroyObjectFromDatabase(true);
+		}
+		return false;
+	}
+
+	ghostsWeaponCrc = crc;
+	ghostsWeaponMin = lo;
+	ghostsWeaponMax = hi;
+	ghostsWeaponDelay = delay;
+	ghostsWeaponPointBlank = pointBlank;
+	ghostsWeaponIdeal = ideal;
+	ghostsWeaponRange = maxRange;
+	ghostsWeaponDamageType = damageType;
+	ghostsWeaponPiercing = piercing;
+	setPrimaryWeapon(weapon);
+	lock.release();
+	refreshGhostsWeapon();
+	return true;
+}
+
+void DroidObjectImplementation::refreshGhostsWeapon() {
+	if (ghostsWeaponCrc == 0)
+		return;
+
+	ManagedReference<WeaponObject*> weapon = getPrimaryWeapon();
+	if (weapon == nullptr || weapon->getServerObjectCRC() != ghostsWeaponCrc)
+		return;
+
+	Locker lock(weapon, asAiAgent());
+	weapon->setMinDamage(ghostsWeaponMin);
+	weapon->setMaxDamage(ghostsWeaponMax);
+	weapon->setAttackSpeed(ghostsWeaponDelay);
+	weapon->setGhostsDroidWeaponProfile(ghostsWeaponPointBlank, ghostsWeaponIdeal,
+			ghostsWeaponRange, ghostsWeaponDamageType, ghostsWeaponPiercing);
+}
+
 void DroidObjectImplementation::initDroidWeapons() {
+	if (ghostsWeaponCrc != 0) {
+		refreshGhostsWeapon();
+		return;
+	}
 	//Set weapon stats
 	WeaponObject* weapon = getDefaultWeapon();
 
@@ -311,6 +367,9 @@ void DroidObjectImplementation::onStore() {
 }
 
 void DroidObjectImplementation::onCall() {
+	refreshGhostsWeapon();
+	if (ghostsWeaponCrc != 0)
+		equipPrimaryWeapon();
 	for (int i = 0; i < modules.size(); i++) {
 		auto& module = modules.get(i);
 		module->onCall();
