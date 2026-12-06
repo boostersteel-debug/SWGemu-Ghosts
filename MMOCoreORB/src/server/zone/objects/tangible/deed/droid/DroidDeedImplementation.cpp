@@ -23,6 +23,7 @@
 #include "server/zone/objects/scene/variables/CustomizationVariables.h"
 #include "server/zone/objects/manufactureschematic/ingredientslots/IngredientSlot.h"
 #include "server/zone/objects/manufactureschematic/ingredientslots/ComponentSlot.h"
+#include "server/zone/objects/manufactureschematic/ingredientslots/CombatDroidHam.h"
 #include "server/zone/objects/tangible/components/droid/BaseDroidModuleComponent.h"
 #include "server/zone/objects/tangible/component/droid/DroidComponent.h"
 #include "server/zone/managers/crafting/labratories/DroidMechanics.h"
@@ -30,6 +31,19 @@
 #include <memory>
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
 #include "server/zone/objects/tangible/wearables/ArmorObject.h"
+
+namespace {
+
+int getHk47CraftedHam(float quality, DroidComponent* armourModule) {
+	const float rating = armourModule != nullptr && armourModule->hasKey("armor_module")
+			? armourModule->getAttributeValue("armor_module") : 0.f;
+	const int armourLevel = !std::isfinite(rating) || rating <= 0.f ? 0
+			: rating >= ghosts::combat_droid::hk47MaxArmourLevel ? ghosts::combat_droid::hk47MaxArmourLevel
+			: static_cast<int>(rating);
+	return ghosts::combat_droid::hk47CraftedHam(quality, armourLevel);
+}
+
+}
 
 void DroidDeedImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
 	DeedImplementation::loadTemplateData(templateData);
@@ -236,16 +250,20 @@ void DroidDeedImplementation::fillAttributeList(AttributeListMessage* alm, Creat
 	}
 
 	// HAM
-	const int maxHam = getServerObjectCRC() == String("object/tangible/deed/pet_deed/ghosts_hk47_deed_r01.iff").hashCode()
-			? 4500 : DroidMechanics::determineHam(overallQuality,species);
+	const bool isHk47 = getServerObjectCRC() == String("object/tangible/deed/pet_deed/ghosts_hk47_deed_r01.iff").hashCode();
+	const int maxHam = isHk47
+			? getHk47CraftedHam(overallQuality, modules.containsKey("armor_module") ? modules.get("armor_module").get() : nullptr)
+			: DroidMechanics::determineHam(overallQuality, species);
 	alm->insertAttribute("creature_health", maxHam);
 	alm->insertAttribute("creature_action", maxHam);
 	alm->insertAttribute("creature_mind", maxHam);
 
     // Check for combat rating and apply attack, to-hit, and damage range attributes
 	if (combatRating > 0) {
-		float attackSpeed = DroidMechanics::determineSpeed(species,maxHam);
-		float chanceHit = DroidMechanics::determineHit(species,maxHam);
+		// Do not feed upgraded HAM into the stock Probot combat formulas.
+		const int combatHam = isHk47 ? ghosts::combat_droid::hk47BaseHam : maxHam;
+		float attackSpeed = DroidMechanics::determineSpeed(species, combatHam);
+		float chanceHit = DroidMechanics::determineHit(species, combatHam);
 		float damageMin = DroidMechanics::determineMinDamage(species,combatRating);
 		float damageMax = DroidMechanics::determineMaxDamage(species,combatRating);
 
@@ -584,8 +602,10 @@ int DroidDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte
 		droid->setControlDevice(controlDevice);
 		droid->setLevel(level);
 
-		const float maxHam = getServerObjectCRC() == String("object/tangible/deed/pet_deed/ghosts_hk47_deed_r01.iff").hashCode()
-				? 4500.f : DroidMechanics::determineHam(overallQuality, species);
+		const bool isHk47 = getServerObjectCRC() == String("object/tangible/deed/pet_deed/ghosts_hk47_deed_r01.iff").hashCode();
+		const float maxHam = isHk47
+				? getHk47CraftedHam(overallQuality, modules.containsKey("armor_module") ? modules.get("armor_module").get() : nullptr)
+				: DroidMechanics::determineHam(overallQuality, species);
 
 		for (int i = 0; i < 9; ++i) {
 			if (i % 3 == 0) {

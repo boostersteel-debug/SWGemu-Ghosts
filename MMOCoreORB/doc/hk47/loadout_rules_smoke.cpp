@@ -1,5 +1,7 @@
 #include "server/zone/objects/manufactureschematic/ingredientslots/CombatDroidLoadoutPreview.h"
+#include "server/zone/objects/manufactureschematic/ingredientslots/CombatDroidHam.h"
 #include <cassert>
+#include <limits>
 #include <cstring>
 
 using namespace ghosts::combat_droid;
@@ -23,4 +25,15 @@ int main() {
   const Resistances expected{85, -1, 0, 18, 67, 58, 3, 8, -1};
   assert(resolveResistances(base, &fitted) == expected);
   assert(resolveResistances(base, nullptr) == base);
+  assert(hk47CraftedHam(0.10f, 0) == 4500);
+  assert(hk47CraftedHam(0.10f, 1) == 4800);
+  assert(hk47CraftedHam(0.55f, 0) == 6100);
+  assert(hk47CraftedHam(1.f, 0) == 7700);
+  assert(hk47CraftedHam(1.f, 6) == 9500);
+  assert(hk47CraftedHam(2.f, 99) == 9500);
+  assert(hk47CraftedHam(-1.f, -1) == 4500);
+  assert(hk47CraftedHam(std::numeric_limits<float>::quiet_NaN(), 6) == 6300);
+  for (int q = 11; q <= 100; ++q)
+    assert(hk47CraftedHam(q / 100.f, 0) > hk47CraftedHam((q - 1) / 100.f, 0));
+
 }
