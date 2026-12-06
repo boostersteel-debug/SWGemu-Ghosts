@@ -6,6 +6,8 @@
 #define CREATEOBJECTTASK_H_
 
 #include "server/zone/objects/transaction/TransactionLog.h"
+#include "server/zone/objects/tangible/deed/droid/DroidDeed.h"
+#include "server/zone/objects/player/sessions/crafting/events/CraftedPrototypeDelivery.h"
 
 class CreateObjectTask : public Task {
 
@@ -45,17 +47,17 @@ public:
 		ManagedReference<SceneObject*> inventory = crafter->getInventory();
 
 		// The check for space in the players inventory has to be done here instead of in isContainerFullRecursive due to the object being in the crafting tool already.
-		if (inventory != nullptr && craftingTool->isASubChildOf(crafter) && !(inventory->getContainerVolumeLimit() <= (inventory->getCountableObjectsRecursive()))) {
-			TransactionLog trx(crafter, inventory, prototype, TrxCode::CRAFTINGSESSION);
-
-			if (inventory->transferObject(prototype, -1, true)) {
-				crafter->sendSystemMessage("@system_msg:prototype_transferred");
-
-				crafter->notifyObservers(ObserverEventType::PROTOTYPECREATED, prototype, 0);
-				craftingTool->setReady();
-
-				return;
-			}
+		if (inventory != nullptr && craftingTool->isASubChildOf(crafter)
+				&& ghosts::crafting::tryDeliverPrototype(inventory.get(), [&] {
+					TransactionLog trx(crafter, inventory, prototype, TrxCode::CRAFTINGSESSION);
+					auto* deed = dynamic_cast<DroidDeed*>(prototype.get());
+					return deed != nullptr ? deed->deliverGhostsLoadout(crafter.get(), inventory.get(), false)
+					                       : inventory->transferObject(prototype, -1, true);
+				})) {
+			crafter->sendSystemMessage("@system_msg:prototype_transferred");
+			crafter->notifyObservers(ObserverEventType::PROTOTYPECREATED, prototype, 0);
+			craftingTool->setReady();
+			return;
 		}
 
 		crafter->sendSystemMessage("@system_msg:prototype_not_transferred");

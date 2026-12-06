@@ -50,6 +50,34 @@ class DroidObject extends AiAgent {
 	 */
 	protected float resist;
 
+	// Empty for stock and pre-existing droids. Order: getKinetic through getLightSaber.
+	@dereferenced
+	protected Vector<float> ghostsLoadoutResists;
+	protected unsigned int ghostsWeaponCrc;
+	protected float ghostsWeaponMin;
+	protected float ghostsWeaponMax;
+	protected float ghostsWeaponDelay;
+	protected int ghostsWeaponPointBlank;
+	protected int ghostsWeaponIdeal;
+	protected int ghostsWeaponRange;
+	protected int ghostsWeaponDamageType;
+	protected int ghostsWeaponPiercing;
+
+	@local
+	@dirty
+	public native boolean installGhostsWeapon(unsigned int crc, float lo, float hi, float delay,
+		int pointBlank, int ideal, int maxRange, int damageType, int piercing);
+
+	@local
+	@dirty
+	public void addGhostsLoadoutResist(float value) {
+		ghostsLoadoutResists.add(value);
+	}
+
+	@local
+	@dirty
+	protected native void refreshGhostsWeapon();
+
 	/**
 	 * List of installed droid modules
 	 */
@@ -106,6 +134,7 @@ class DroidObject extends AiAgent {
 		attackSpeed = 2.0;
 		armor = 0;
 		resist = 0;
+		ghostsWeaponCrc = 0;
 		hitChance = 0.2;
 	}
 
@@ -350,6 +379,8 @@ class DroidObject extends AiAgent {
 	@dirty
 	public float getKinetic(){
 		if( isPet() ){
+			if (ghostsLoadoutResists.size() == 9)
+				return ghostsLoadoutResists.get(0);
 			return resist;
 		}
 		else{
@@ -360,6 +391,8 @@ class DroidObject extends AiAgent {
 	@dirty
 	public float getEnergy(){
 		if( isPet() ){
+			if (ghostsLoadoutResists.size() == 9)
+				return ghostsLoadoutResists.get(1);
 			return resist;
 		}
 		else{
@@ -370,6 +403,8 @@ class DroidObject extends AiAgent {
 	@dirty
 	public float getElectricity() {
 		if( isPet() ){
+			if (ghostsLoadoutResists.size() == 9)
+				return ghostsLoadoutResists.get(2);
 			return resist;
 		}
 		else{
@@ -380,6 +415,8 @@ class DroidObject extends AiAgent {
 	@dirty
 	public float getStun() {
 		if( isPet() ){
+			if (ghostsLoadoutResists.size() == 9)
+				return ghostsLoadoutResists.get(3);
 			return resist;
 		}
 		else{
@@ -390,6 +427,8 @@ class DroidObject extends AiAgent {
 	@dirty
 	public float getBlast() {
 		if( isPet() ){
+			if (ghostsLoadoutResists.size() == 9)
+				return ghostsLoadoutResists.get(4);
 			return resist;
 		}
 		else{
@@ -400,6 +439,8 @@ class DroidObject extends AiAgent {
 	@dirty
 	public float getHeat() {
 		if( isPet() ){
+			if (ghostsLoadoutResists.size() == 9)
+				return ghostsLoadoutResists.get(5);
 			return resist;
 		}
 		else{
@@ -410,6 +451,8 @@ class DroidObject extends AiAgent {
 	@dirty
 	public float getCold() {
 		if( isPet() ){
+			if (ghostsLoadoutResists.size() == 9)
+				return ghostsLoadoutResists.get(6);
 			return resist;
 		}
 		else{
@@ -420,6 +463,8 @@ class DroidObject extends AiAgent {
 	@dirty
 	public float getAcid() {
 		if( isPet() ){
+			if (ghostsLoadoutResists.size() == 9)
+				return ghostsLoadoutResists.get(7);
 			return resist;
 		}
 		else{
@@ -430,6 +475,8 @@ class DroidObject extends AiAgent {
 	@dirty
 	public float getLightSaber() {
 		if( isPet() ){
+			if (ghostsLoadoutResists.size() == 9)
+				return ghostsLoadoutResists.get(8);
 			return -1; // Pet droids never have lightsaber resistance
 		}
 		else{
