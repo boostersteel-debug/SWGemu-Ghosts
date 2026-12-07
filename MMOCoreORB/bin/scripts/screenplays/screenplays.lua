@@ -757,4 +757,5 @@ includeFile("tests/ai_test.lua")
 includeFile("events/ServerEventAutomation.lua")
 
 -- Custom content - Loads last to allow for overrides
+includeFile("events/ghosts_hk_world_hunt_r01.lua")
 includeFile("../custom_scripts/screenplays/screenplays.lua")

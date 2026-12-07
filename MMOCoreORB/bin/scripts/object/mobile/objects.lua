@@ -220669,3 +220669,18 @@ object_mobile_shared_ghosts_hk47_npc_r01 = SharedCreatureObjectTemplate:new { cl
 ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_hk47_npc_r01, "object/mobile/shared_ghosts_hk47_npc_r01.iff")
 object_mobile_shared_ghosts_hk47_droid_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_hk47_droid_r01.iff" }
 ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_hk47_droid_r01, "object/mobile/shared_ghosts_hk47_droid_r01.iff")
+
+object_mobile_shared_ghosts_b1_droid_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_b1_droid_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_b1_droid_r01, "object/mobile/shared_ghosts_b1_droid_r01.iff")
+object_mobile_shared_ghosts_b2_droid_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_b2_droid_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_b2_droid_r01, "object/mobile/shared_ghosts_b2_droid_r01.iff")
+object_mobile_shared_ghosts_droideka_droid_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_droideka_droid_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_droideka_droid_r01, "object/mobile/shared_ghosts_droideka_droid_r01.iff")
+object_mobile_shared_ghosts_hk55_npc_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_hk55_npc_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_hk55_npc_r01, "object/mobile/shared_ghosts_hk55_npc_r01.iff")
+object_mobile_shared_ghosts_hk55_droid_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_hk55_droid_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_hk55_droid_r01, "object/mobile/shared_ghosts_hk55_droid_r01.iff")
+object_mobile_shared_ghosts_hk57_npc_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_hk57_npc_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_hk57_npc_r01, "object/mobile/shared_ghosts_hk57_npc_r01.iff")
+object_mobile_shared_ghosts_hk57_droid_r01 = SharedCreatureObjectTemplate:new { clientTemplateFileName = "object/mobile/shared_ghosts_hk57_droid_r01.iff" }
+ObjectTemplates:addClientTemplate(object_mobile_shared_ghosts_hk57_droid_r01, "object/mobile/shared_ghosts_hk57_droid_r01.iff")

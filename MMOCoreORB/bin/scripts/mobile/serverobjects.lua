@@ -56,3 +56,5 @@ includeFile("ghosts_female_species_npc_r01.lua")
 
 includeFile("ghosts_species_endgame_r01.lua")
 includeFile("ghosts_hk47_npc_r01.lua")
+includeFile("ghosts_hk55_npc_r01.lua")
+includeFile("ghosts_hk57_npc_r01.lua")

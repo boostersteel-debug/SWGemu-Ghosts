@@ -1,0 +1,30 @@
+local hk55 = Creature:new {
+    customName = "HK-55",
+    socialGroup = "",
+    faction = "",
+    level = 240,
+    mobType = MOB_DROID,
+    chanceHit = 23.0,
+    damageMin = 2050,
+    damageMax = 3200,
+    baseXp = 22500,
+    baseHAM = 500000,
+    baseHAMmax = 500000,
+    armor = 1,
+    resists = {82,82,82,82,82,82,82,82,-1},
+    pvpBitmask = ATTACKABLE,
+    creatureBitmask = STALKER,
+    optionsBitmask = AIENABLED,
+    diet = HERBIVORE,
+    templates = {"object/mobile/ghosts_hk55_npc_r01.iff"},
+    lootGroups = {
+        {groups = {{group = "ghosts_hk_chassis_r01_drop", chance = 10000000}}, lootChance = 2500000},
+        {groups = {{group = "ghosts_hk_assassin_brain_r01_drop", chance = 10000000}}, lootChance = 2500000},
+        {groups = {{group = "ghosts_hk55_schematic_r01", chance = 10000000}}, lootChance = 500000},
+    },
+    primaryWeapon = "object/weapon/ranged/rifle/rifle_e11.iff",
+    secondaryWeapon = "none",
+    primaryAttacks = riflemanmaster,
+    secondaryAttacks = {}
+}
+CreatureTemplates:addCreatureTemplate(hk55,"ghosts_hk55_npc_r01")

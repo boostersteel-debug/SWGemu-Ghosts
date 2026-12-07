@@ -32,6 +32,9 @@ death_watch_s_battle_droid = Creature:new {
 		"object/mobile/death_watch_s_battle_droid_02.iff",
 		"object/mobile/death_watch_s_battle_droid_03.iff"},
 	lootGroups = {
+		{groups = {{group = "ghosts_b2_schematic_r01_drop", chance = 10000000}}, lootChance = 500000},
+		{groups = {{group = "ghosts_b2_brain_r01_drop", chance = 10000000}}, lootChance = 2500000},
+		{groups = {{group = "ghosts_b2_chassis_r01_drop", chance = 10000000}}, lootChance = 2500000},
 		{
 			groups = {
 				{group = "death_watch_bunker_commoners", chance = 10000000}

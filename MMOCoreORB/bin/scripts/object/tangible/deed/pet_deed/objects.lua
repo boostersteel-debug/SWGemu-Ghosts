@@ -5889,3 +5889,14 @@ object_tangible_deed_pet_deed_shared_hk47 = SharedTangibleObjectTemplate:new {
 ObjectTemplates:addClientTemplate(object_tangible_deed_pet_deed_shared_hk47, "object/tangible/deed/pet_deed/shared_hk47.iff")
 object_tangible_deed_pet_deed_shared_ghosts_hk47_deed_r01 = SharedTangibleObjectTemplate:new { clientTemplateFileName = "object/tangible/deed/pet_deed/shared_ghosts_hk47_deed_r01.iff" }
 ObjectTemplates:addClientTemplate(object_tangible_deed_pet_deed_shared_ghosts_hk47_deed_r01, "object/tangible/deed/pet_deed/shared_ghosts_hk47_deed_r01.iff")
+
+object_tangible_deed_pet_deed_shared_ghosts_b1_deed_r01 = SharedTangibleObjectTemplate:new { clientTemplateFileName = "object/tangible/deed/pet_deed/shared_ghosts_b1_deed_r01.iff" }
+ObjectTemplates:addClientTemplate(object_tangible_deed_pet_deed_shared_ghosts_b1_deed_r01, "object/tangible/deed/pet_deed/shared_ghosts_b1_deed_r01.iff")
+object_tangible_deed_pet_deed_shared_ghosts_b2_deed_r01 = SharedTangibleObjectTemplate:new { clientTemplateFileName = "object/tangible/deed/pet_deed/shared_ghosts_b2_deed_r01.iff" }
+ObjectTemplates:addClientTemplate(object_tangible_deed_pet_deed_shared_ghosts_b2_deed_r01, "object/tangible/deed/pet_deed/shared_ghosts_b2_deed_r01.iff")
+object_tangible_deed_pet_deed_shared_ghosts_droideka_deed_r01 = SharedTangibleObjectTemplate:new { clientTemplateFileName = "object/tangible/deed/pet_deed/shared_ghosts_droideka_deed_r01.iff" }
+ObjectTemplates:addClientTemplate(object_tangible_deed_pet_deed_shared_ghosts_droideka_deed_r01, "object/tangible/deed/pet_deed/shared_ghosts_droideka_deed_r01.iff")
+object_tangible_deed_pet_deed_shared_ghosts_hk55_deed_r01 = SharedTangibleObjectTemplate:new { clientTemplateFileName = "object/tangible/deed/pet_deed/shared_ghosts_hk55_deed_r01.iff" }
+ObjectTemplates:addClientTemplate(object_tangible_deed_pet_deed_shared_ghosts_hk55_deed_r01, "object/tangible/deed/pet_deed/shared_ghosts_hk55_deed_r01.iff")
+object_tangible_deed_pet_deed_shared_ghosts_hk57_deed_r01 = SharedTangibleObjectTemplate:new { clientTemplateFileName = "object/tangible/deed/pet_deed/shared_ghosts_hk57_deed_r01.iff" }
+ObjectTemplates:addClientTemplate(object_tangible_deed_pet_deed_shared_ghosts_hk57_deed_r01, "object/tangible/deed/pet_deed/shared_ghosts_hk57_deed_r01.iff")

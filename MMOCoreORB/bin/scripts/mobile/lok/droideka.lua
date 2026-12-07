@@ -28,6 +28,9 @@ droideka = Creature:new {
 
 	templates = {"object/mobile/droideka.iff"},
 	lootGroups = {
+		{groups = {{group = "ghosts_droideka_schematic_r01_drop", chance = 10000000}}, lootChance = 300000},
+		{groups = {{group = "ghosts_droideka_brain_r01_drop", chance = 10000000}}, lootChance = 2500000},
+		{groups = {{group = "ghosts_droideka_chassis_r01_drop", chance = 10000000}}, lootChance = 2500000},
 		{
 			groups = {
 				{group = "lok_droid_tier_1", chance = 10000000}

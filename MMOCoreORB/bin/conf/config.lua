@@ -163,6 +163,7 @@ Core3 = {
 	------TRE config------
 	TrePath = "/root/tre/",
 	TreFiles = {
+	    "ghosts_combined_droids_server_r03.tre",
 		"ghosts_hk47_rebuild_server_r01.tre",
 		"ghosts_playable_species_skin_server_r08.tre",
 		"ghosts_playable_species_server_r02.tre",

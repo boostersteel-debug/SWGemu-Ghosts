@@ -7686,3 +7686,14 @@ object_intangible_pet_shared_zucca_boar_hue = SharedIntangibleObjectTemplate:new
 ObjectTemplates:addClientTemplate(object_intangible_pet_shared_zucca_boar_hue, "object/intangible/pet/shared_zucca_boar_hue.iff")
 object_intangible_pet_shared_ghosts_hk47_device_r01 = SharedIntangibleObjectTemplate:new { clientTemplateFileName = "object/intangible/pet/shared_ghosts_hk47_device_r01.iff" }
 ObjectTemplates:addClientTemplate(object_intangible_pet_shared_ghosts_hk47_device_r01, "object/intangible/pet/shared_ghosts_hk47_device_r01.iff")
+
+object_intangible_pet_shared_ghosts_b1_device_r01 = SharedIntangibleObjectTemplate:new { clientTemplateFileName = "object/intangible/pet/shared_ghosts_b1_device_r01.iff" }
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_ghosts_b1_device_r01, "object/intangible/pet/shared_ghosts_b1_device_r01.iff")
+object_intangible_pet_shared_ghosts_b2_device_r01 = SharedIntangibleObjectTemplate:new { clientTemplateFileName = "object/intangible/pet/shared_ghosts_b2_device_r01.iff" }
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_ghosts_b2_device_r01, "object/intangible/pet/shared_ghosts_b2_device_r01.iff")
+object_intangible_pet_shared_ghosts_droideka_device_r01 = SharedIntangibleObjectTemplate:new { clientTemplateFileName = "object/intangible/pet/shared_ghosts_droideka_device_r01.iff" }
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_ghosts_droideka_device_r01, "object/intangible/pet/shared_ghosts_droideka_device_r01.iff")
+object_intangible_pet_shared_ghosts_hk55_device_r01 = SharedIntangibleObjectTemplate:new { clientTemplateFileName = "object/intangible/pet/shared_ghosts_hk55_device_r01.iff" }
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_ghosts_hk55_device_r01, "object/intangible/pet/shared_ghosts_hk55_device_r01.iff")
+object_intangible_pet_shared_ghosts_hk57_device_r01 = SharedIntangibleObjectTemplate:new { clientTemplateFileName = "object/intangible/pet/shared_ghosts_hk57_device_r01.iff" }
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_ghosts_hk57_device_r01, "object/intangible/pet/shared_ghosts_hk57_device_r01.iff")
