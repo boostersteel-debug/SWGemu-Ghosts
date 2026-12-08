@@ -1,3 +1,10 @@
+local function validKorribanCell(id)
+  local p = getSceneObject(id)
+  if p == nil then return false end
+  local cell = SceneObject(p)
+  return cell:isCellObject() and cell:getZoneName() == "korriban"
+end
+
 local ObjectManager = require("managers.object.object_manager")
 
 elysiumTerminalMenuComponent_02 = {  }
@@ -9,7 +16,7 @@ function elysiumTerminalMenuComponent_02:fillObjectMenuResponse(pSceneObject, pM
 	response:addRadialMenuItem(22, 3, "Travel to Dantooine")  
 	response:addRadialMenuItem(23, 3, "Travel to Chandrila")  
 	response:addRadialMenuItem(24, 3, "Travel to Dromund Kaas") 
-	response:addRadialMenuItem(25, 3, "Travel to Moraband") 
+	response:addRadialMenuItem(25, 3, "Travel to Korriban") 
 end
 
 function elysiumTerminalMenuComponent_02:handleObjectMenuSelect(pSceneObject, pPlayer, selectedID)
@@ -210,7 +217,13 @@ function elysiumTerminalMenuComponent_02:handleTeleport6(pPlayer, pSui, eventInd
     CreatureObject(pPlayer):sendSystemMessage("The crystal stops humming as you pull your hand away.")   
     return 
   elseif (eventIndex == 0) then -- Teleport
-      createEvent(1000, "recruiterScreenplay", "handleMorabandTp", pPlayer, "")
+      local actor = CreatureObject(pPlayer)
+      if actor:isInCombat() or actor:isIncapacitated() or actor:isDead() then return end
+      if validKorribanCell(42000037) then
+        LuaSceneObject(pPlayer):switchZone("korriban", 10, 58, -52.1, 42000037)
+      else
+        actor:sendSystemMessage("The Korriban crystal is unavailable.")
+      end
      
   end
 end

@@ -1,16 +1,7 @@
---[[ Space Region Definitions
-For SPHERE and CUBOID: x, z, y are the center point.
-
-SPHERE Examples:
-{"regionName", x, z, y, {SPHERE, radius}, type},
-{"regionName", x, z, y, {SPHERE, radius}, SPACESPAWNAREA, {"spawnGroup1", "spawnGroup2"}, maxSpawnLimit}
-
-CUBOID Examples:
-{"regionName", x, z, y, {CUBOID, length, width, height}, type},
-{"regionName", x, z, y, {CUBOID, length, width, height}, SPACESPAWNAREA, {"spawnGroup1", "spawnGroup2"}, maxSpawnLimit}
-]]
-
+-- Ghosts TC: ambient space spawns. Existing fixed patrols are separate.
 require("scripts.managers.space.regions.regions")
 
 space_tatooine_regions = {
+	{"space_tatooine_traffic_1", 2311.89, -5872.72, 1865.29, {CUBOID, 6144, 6144, 6144}, SPAWNAREA, {"corellia_traffic"}, 6},
+	{"space_tatooine_station_clear_1", 2311.89, -5872.72, 1865.29, {SPHERE, 1024}, NOSPAWNAREA},
 }

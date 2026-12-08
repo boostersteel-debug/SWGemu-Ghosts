@@ -8,11 +8,11 @@ korriban_dark_jedi_master_lair_neutral_large = {
 	size = 15,
 	mobiles = {{"dark_jedi_master",1}},
 	spawnLimit = 15,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -23,11 +23,11 @@ korriban_dark_jedi_knight_lair_neutral_medium = {
 	size = 20,
 	mobiles = {{"dark_jedi_knight",1}},
 	spawnLimit = 20,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -37,11 +37,11 @@ korriban_dark_jedi_knight_lair2_neutral_medium = {
 	size = 20,
 	mobiles = {{"dark_jedi_knight",1}},
 	spawnLimit = 20,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -51,11 +51,11 @@ korriban_dark_jedi_knight_lair3_neutral_medium = {
 	size = 20,
 	mobiles = {{"dark_jedi_knight",1}},
 	spawnLimit = 20,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -66,11 +66,11 @@ korriban_dark_jedi_sentinel_lair_neutral_medium = {
 	size = 20,
 	mobiles = {{"dark_jedi_sentinel",1}},
 	spawnLimit = 20,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -80,11 +80,11 @@ korriban_dark_jedi_sentinel_lair2_neutral_medium = {
 	size = 20,
 	mobiles = {{"dark_jedi_sentinel",1}},
 	spawnLimit = 20,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -94,11 +94,11 @@ korriban_dark_jedi_sentinel_imperial_lair_neutral_medium = {
 	size = 20,
 	mobiles = {{"dark_jedi_sentinel_imperial",1}},
 	spawnLimit = 20,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -109,11 +109,11 @@ korriban_force_trained_archaist_lair_neutral_medium = {
 	size = 25,
 	mobiles = {{"force_trained_archaist",1}},
 	spawnLimit = 25,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -123,11 +123,11 @@ korriban_force_sensitive_crypt_crawler_lair_neutral_medium = {
 	size = 25,
 	mobiles = {{"force_sensitive_crypt_crawler",1}},
 	spawnLimit = 25,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -137,11 +137,11 @@ korriban_force_sensitive_renegade_lair_neutral_medium = {
 	size = 25,
 	mobiles = {{"force_sensitive_renegade",1}},
 	spawnLimit = 25,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -151,11 +151,11 @@ korriban_forsaken_force_drifter_lair_neutral_medium = {
 	size = 25,
 	mobiles = {{"forsaken_force_drifter",1}},
 	spawnLimit = 25,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -165,11 +165,11 @@ korriban_novice_force_mystic_lair_neutral_medium = {
 	size = 25,
 	mobiles = {{"novice_force_mystic",1}},
 	spawnLimit = 25,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -179,11 +179,11 @@ korriban_force_crystal_hunter_lair_neutral_medium = {
 	size = 25,
 	mobiles = {{"force_crystal_hunter",1}},
 	spawnLimit = 25,
-	buildingsVeryEasy = {},
-	buildingsEasy = {},
-	buildingsMedium = {},
-	buildingsHard = {},
-	buildingsVeryHard = {},
+	buildingsVeryEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsEasy = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsMedium = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
+	buildingsVeryHard = {"object/tangible/lair/base/poi_all_lair_rocks_large_fog_gray.iff"},
 	mobType = "npc",
 }
 
@@ -200,6 +200,7 @@ korriban_hssiss_lair = {
 	buildingsHard = {},
 	buildingsVeryHard = {},
 	mobType = "creature",
+	buildingType = "none",
 }
 
 korriban_shyrack_lair = {
@@ -214,6 +215,7 @@ korriban_shyrack_lair = {
 	buildingsHard = {},
 	buildingsVeryHard = {},
 	mobType = "creature",
+	buildingType = "none",
 }
 
 korriban_klor_slug_lair = {
@@ -228,6 +230,7 @@ korriban_klor_slug_lair = {
 	buildingsHard = {},
 	buildingsVeryHard = {},
 	mobType = "creature",
+	buildingType = "none",
 }
 
 korriban_tukata_lair = {
@@ -242,6 +245,7 @@ korriban_tukata_lair = {
 	buildingsHard = {},
 	buildingsVeryHard = {},
 	mobType = "creature",
+	buildingType = "none",
 }
 
 korriban_terentatek_lair = {
@@ -256,6 +260,7 @@ korriban_terentatek_lair = {
 	buildingsHard = {},
 	buildingsVeryHard = {},
 	mobType = "creature",
+	buildingType = "none",
 }
 
 -- Register all templates

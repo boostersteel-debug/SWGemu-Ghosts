@@ -1,3 +1,10 @@
+local function validKorribanCell(id)
+  local p = getSceneObject(id)
+  if p == nil then return false end
+  local cell = SceneObject(p)
+  return cell:isCellObject() and cell:getZoneName() == "korriban"
+end
+
 local ObjectManager = require("managers.object.object_manager")
 
 
@@ -24,7 +31,9 @@ function elysium_teleportation_network:spawnSceneObjects()
   spawnSceneObject("yavin4", "object/tangible/furniture/jedi/frn_all_banner_light_s02.iff", 6.73885, -14.65, 41.2275, 8525439, math.rad(10) ) 
   
   spawnSceneObject("kaas", "object/tangible/terminal/terminal_elysium_crystal_01.iff", -1111, 129, -4788, 0, math.rad(0) )
-  spawnSceneObject("moraband", "object/tangible/terminal/terminal_elysium_crystal_01.iff", 10, 58, -52.1, 42000037, math.rad(0) )
+  if validKorribanCell(42000037) then
+    spawnSceneObject("korriban", "object/tangible/terminal/terminal_elysium_crystal_01.iff", 10, 58, -52.1, 42000037, math.rad(0) )
+  end
   
   spawnSceneObject("yavin4", "object/tangible/terminal/terminal_elysium_crystal_01.iff", 0.0, -43.4, -27.6, 3435634, math.rad(0) )
   spawnSceneObject("yavin4", "object/static/structure/general/streetlamp_small_blue_style_01_on.iff", 0.0, -43.4, -27.6, 3435634, math.rad(0) )

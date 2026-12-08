@@ -1,3 +1,10 @@
+local function validKorribanCell(id)
+  local p = getSceneObject(id)
+  if p == nil then return false end
+  local cell = SceneObject(p)
+  return cell:isCellObject() and cell:getZoneName() == "korriban"
+end
+
 local ObjectManager = require("managers.object.object_manager")
 
 moraband_bunker_protocol_droid = ScreenPlay:new { 
@@ -15,7 +22,14 @@ registerScreenPlay("moraband_bunker_protocol_droid", true) --Initialize the scre
 
 --Simply spawns the NPC
 function moraband_bunker_protocol_droid:start()
-   spawnMobile("moraband", "moraband_bunker_protocol_droid", 1, 3.5, -9, 27.6, 180, 42000119)
+  if not isZoneEnabled("korriban") then return end
+  local pNpc
+  if validKorribanCell(42000119) then
+    pNpc = spawnMobile("korriban", "moraband_bunker_protocol_droid", 1, 3.5, -9, 27.6, 180, 42000119)
+  else
+    print("Korriban: cell 42000119 unavailable, placing moraband_bunker_protocol_droid at the survey camp")
+    pNpc = spawnMobile("korriban", "moraband_bunker_protocol_droid", 1, -1754, getWorldFloor(-1754, -710, "korriban"), -710, 180, 0)
+  end
 end
 
 --The actual conversation handler

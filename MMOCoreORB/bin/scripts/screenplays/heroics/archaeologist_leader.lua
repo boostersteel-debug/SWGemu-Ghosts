@@ -15,7 +15,8 @@ registerScreenPlay("archaeologist_leader", true) --Initialize the screenplay IAW
 
 --Simply spawns the NPC
 function archaeologist_leader:start()
-   spawnMobile("moraband", "archaeologist_leader", 1, -1681.7, 91, -647.6, -43, 0)
+  if not isZoneEnabled("korriban") then return end
+   spawnMobile("korriban", "archaeologist_leader", 1, -1681.7, getWorldFloor(-1681.7, -647.6, "korriban"), -647.6, -43, 0)
 end
 
 --The actual conversation handler
@@ -68,7 +69,7 @@ function archaeologist_leader_convo_handler:runScreenHandlers(pConversationTempl
       local pGhost = CreatureObject(pConversingPlayer):getPlayerObject()
         
       if (pGhost ~= nil) then
-      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "moraband")
+      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "korriban")
 
       if pWaypoint ~= nil then
         local waypoint = LuaWaypointObject(pWaypoint)
@@ -78,7 +79,7 @@ function archaeologist_leader_convo_handler:runScreenHandlers(pConversationTempl
           PlayerObject(pGhost):updateWaypoint(SceneObject(pWaypoint):getObjectID())
         end
       else
-        PlayerObject(pGhost):addWaypoint("moraband", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
+        PlayerObject(pGhost):addWaypoint("korriban", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
       end
      end    
    end       

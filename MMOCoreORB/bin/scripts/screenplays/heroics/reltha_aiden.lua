@@ -15,7 +15,8 @@ registerScreenPlay("reltha_aiden", true) --Initialize the screenplay IAW the scr
 
 --Simply spawns the NPC
 function reltha_aiden:start()
-   spawnMobile("moraband", "reltha_aiden", 1, -1383, 12, -746, 180, 0)
+  if not isZoneEnabled("korriban") then return end
+   spawnMobile("korriban", "reltha_aiden", 1, -1383, getWorldFloor(-1383, -746, "korriban"), -746, 180, 0)
 end
 
 --The actual conversation handler
@@ -68,7 +69,7 @@ function reltha_aiden_convo_handler:runScreenHandlers(pConversationTemplate, pCo
       local pGhost = CreatureObject(pConversingPlayer):getPlayerObject()
         
       if (pGhost ~= nil) then
-      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "moraband")
+      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "korriban")
 
       if pWaypoint ~= nil then
         local waypoint = LuaWaypointObject(pWaypoint)
@@ -78,7 +79,7 @@ function reltha_aiden_convo_handler:runScreenHandlers(pConversationTemplate, pCo
           PlayerObject(pGhost):updateWaypoint(SceneObject(pWaypoint):getObjectID())
         end
       else
-        PlayerObject(pGhost):addWaypoint("moraband", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
+        PlayerObject(pGhost):addWaypoint("korriban", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
       end
      end    
    end       

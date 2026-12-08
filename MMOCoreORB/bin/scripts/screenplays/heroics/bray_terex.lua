@@ -1,3 +1,10 @@
+local function validKorribanCell(id)
+  local p = getSceneObject(id)
+  if p == nil then return false end
+  local cell = SceneObject(p)
+  return cell:isCellObject() and cell:getZoneName() == "korriban"
+end
+
 local ObjectManager = require("managers.object.object_manager")
 
 bray_terex = ScreenPlay:new { 
@@ -15,8 +22,15 @@ registerScreenPlay("bray_terex", true) --Initialize the screenplay IAW the scree
 
 --Simply spawns the NPC
 function bray_terex:start()
-   local pNpc = spawnMobile("moraband", "bray_terex", 1, -1.0, -37.3, -30.7, -162, 42000003)
-   self:setMoodString(pNpc, "npc_use_terminal_high")
+  if not isZoneEnabled("korriban") then return end
+  local pNpc
+  if validKorribanCell(42000003) then
+    pNpc = spawnMobile("korriban", "bray_terex", 1, -1.0, -37.3, -30.7, -162, 42000003)
+  else
+    print("Korriban: cell 42000003 unavailable, placing bray_terex at the survey camp")
+    pNpc = spawnMobile("korriban", "bray_terex", 1, -1747, getWorldFloor(-1747, -708, "korriban"), -708, 90, 0)
+  end
+   if pNpc ~= nil then self:setMoodString(pNpc, "npc_use_terminal_high") end
 end
 
 --The actual conversation handler
@@ -69,7 +83,7 @@ function bray_terex_convo_handler:runScreenHandlers(pConversationTemplate, pConv
       local pGhost = CreatureObject(pConversingPlayer):getPlayerObject()
         
       if (pGhost ~= nil) then
-      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "moraband")
+      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "korriban")
 
       if pWaypoint ~= nil then
         local waypoint = LuaWaypointObject(pWaypoint)
@@ -79,7 +93,7 @@ function bray_terex_convo_handler:runScreenHandlers(pConversationTemplate, pConv
           PlayerObject(pGhost):updateWaypoint(SceneObject(pWaypoint):getObjectID())
         end
       else
-        PlayerObject(pGhost):addWaypoint("moraband", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
+        PlayerObject(pGhost):addWaypoint("korriban", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
       end
      end    
    end       

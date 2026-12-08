@@ -15,8 +15,9 @@ registerScreenPlay("omor_rikan", true) --Initialize the screenplay IAW the scree
 
 --Simply spawns the NPC
 function omor_rikan:start()
-   local pNpc = spawnMobile("moraband", "omor_rikan", 1, -1318, 14.5, -587.5, 70, 0)
-   self:setMoodString(pNpc, "npc_use_terminal_high")
+  if not isZoneEnabled("korriban") then return end
+   local pNpc = spawnMobile("korriban", "omor_rikan", 1, -1318, getWorldFloor(-1318, -587.5, "korriban"), -587.5, 70, 0)
+   if pNpc ~= nil then self:setMoodString(pNpc, "npc_use_terminal_high") end
 end
 
 --The actual conversation handler
@@ -69,7 +70,7 @@ function omor_rikan_convo_handler:runScreenHandlers(pConversationTemplate, pConv
       local pGhost = CreatureObject(pConversingPlayer):getPlayerObject()
         
       if (pGhost ~= nil) then
-      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "moraband")
+      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "korriban")
 
       if pWaypoint ~= nil then
         local waypoint = LuaWaypointObject(pWaypoint)
@@ -79,7 +80,7 @@ function omor_rikan_convo_handler:runScreenHandlers(pConversationTemplate, pConv
           PlayerObject(pGhost):updateWaypoint(SceneObject(pWaypoint):getObjectID())
         end
       else
-        PlayerObject(pGhost):addWaypoint("moraband", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
+        PlayerObject(pGhost):addWaypoint("korriban", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
       end
      end    
    end       

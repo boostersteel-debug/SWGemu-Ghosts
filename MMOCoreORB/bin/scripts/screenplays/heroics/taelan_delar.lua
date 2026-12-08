@@ -15,8 +15,9 @@ registerScreenPlay("taelan_delar", true) --Initialize the screenplay IAW the scr
 
 --Simply spawns the NPC
 function taelan_delar:start()
-   local pNpc = spawnMobile("moraband", "taelan_delar", 1, -1153, 12.7, -1023, 100, 0)
-   self:setMoodString(pNpc, "npc_use_terminal_high")
+  if not isZoneEnabled("korriban") then return end
+   local pNpc = spawnMobile("korriban", "taelan_delar", 1, -1153, getWorldFloor(-1153, -1023, "korriban"), -1023, 100, 0)
+   if pNpc ~= nil then self:setMoodString(pNpc, "npc_use_terminal_high") end
 end
 
 --The actual conversation handler
@@ -69,7 +70,7 @@ function taelan_delar_convo_handler:runScreenHandlers(pConversationTemplate, pCo
       local pGhost = CreatureObject(pConversingPlayer):getPlayerObject()
         
       if (pGhost ~= nil) then
-      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "moraband")
+      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "korriban")
 
       if pWaypoint ~= nil then
         local waypoint = LuaWaypointObject(pWaypoint)
@@ -79,7 +80,7 @@ function taelan_delar_convo_handler:runScreenHandlers(pConversationTemplate, pCo
           PlayerObject(pGhost):updateWaypoint(SceneObject(pWaypoint):getObjectID())
         end
       else
-        PlayerObject(pGhost):addWaypoint("moraband", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
+        PlayerObject(pGhost):addWaypoint("korriban", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
       end
      end    
    end       

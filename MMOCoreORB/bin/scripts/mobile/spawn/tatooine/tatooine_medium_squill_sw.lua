@@ -1,4 +1,4 @@
-tatooine_medium_kitonaks_se = {
+tatooine_medium_squill_sw = {
 	lairSpawns = {
 		{
 			lairTemplateName = "tatooine_mountain_squill_lair_neutral_medium",
@@ -219,4 +219,4 @@ tatooine_medium_kitonaks_se = {
 	}
 }
 
-addSpawnGroup("tatooine_medium_kitonaks_se", tatooine_medium_kitonaks_se);
+addSpawnGroup("tatooine_medium_squill_sw", tatooine_medium_squill_sw);

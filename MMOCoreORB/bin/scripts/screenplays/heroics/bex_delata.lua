@@ -15,8 +15,9 @@ registerScreenPlay("bex_delata", true) --Initialize the screenplay IAW the scree
 
 --Simply spawns the NPC
 function bex_delata:start()
-   local pNpc = spawnMobile("moraband", "bex_delata", 1, -1499.2, 13.5, -661, -147, 0)
-   self:setMoodString(pNpc, "npc_use_terminal_high")
+  if not isZoneEnabled("korriban") then return end
+   local pNpc = spawnMobile("korriban", "bex_delata", 1, -1499.2, getWorldFloor(-1499.2, -661, "korriban"), -661, -147, 0)
+   if pNpc ~= nil then self:setMoodString(pNpc, "npc_use_terminal_high") end
 end
 
 --The actual conversation handler
@@ -69,7 +70,7 @@ function bex_delata_convo_handler:runScreenHandlers(pConversationTemplate, pConv
       local pGhost = CreatureObject(pConversingPlayer):getPlayerObject()
         
       if (pGhost ~= nil) then
-      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "moraband")
+      local pWaypoint = PlayerObject(pGhost):getWaypointAt(7068, -2575, "korriban")
 
       if pWaypoint ~= nil then
         local waypoint = LuaWaypointObject(pWaypoint)
@@ -79,7 +80,7 @@ function bex_delata_convo_handler:runScreenHandlers(pConversationTemplate, pConv
           PlayerObject(pGhost):updateWaypoint(SceneObject(pWaypoint):getObjectID())
         end
       else
-        PlayerObject(pGhost):addWaypoint("moraband", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
+        PlayerObject(pGhost):addWaypoint("korriban", "Lake Adas", "", 7068, -2575, WAYPOINTYELLOW, true, true, 0)
       end
      end    
    end       

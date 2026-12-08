@@ -109,7 +109,7 @@ Core3 = {
 		--"jakku",
 		--"kaas",
 		--"kashyyyk",
-		--"korriban",
+		"korriban",
 		"lok",
 		--"mandalore",
 		--"mustafar",

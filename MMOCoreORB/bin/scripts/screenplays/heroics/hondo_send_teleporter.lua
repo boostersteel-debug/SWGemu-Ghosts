@@ -1,3 +1,10 @@
+local function validKorribanCell(id)
+  local p = getSceneObject(id)
+  if p == nil then return false end
+  local cell = SceneObject(p)
+  return cell:isCellObject() and cell:getZoneName() == "korriban"
+end
+
 local ObjectManager = require("managers.object.object_manager")
 
 hondo_send_teleporter = ScreenPlay:new { 
@@ -33,7 +40,9 @@ function hondo_send_teleporter:start()
   end
   if getFormattedTime():find("May") ~= nil then
     writeStringSharedMemory("hondo_send_teleporter", "may_spawn" .. tostring(os.date('%Y')))
-    spawnMobile("moraband", "hondo_send_teleporter", 1, 7.7, 0.4, -9.0, 0, 42000304) 
+    if validKorribanCell(42000304) then
+    spawnMobile("korriban", "hondo_send_teleporter", 1, 7.7, 0.4, -9.0, 0, 42000304)
+    end 
   end
   if getFormattedTime():find("Jun") ~= nil then
     writeStringSharedMemory("hondo_send_teleporter", "jun_spawn" .. tostring(os.date('%Y')))
