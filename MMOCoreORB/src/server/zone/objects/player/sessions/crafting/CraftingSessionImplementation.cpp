@@ -12,6 +12,7 @@
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/objects/tangible/tool/CraftingTool.h"
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
+#include "server/zone/objects/tangible/deed/droid/DroidDeed.h"
 #include "server/zone/managers/crafting/CraftingManager.h"
 #include "server/zone/managers/crafting/ComponentMap.h"
 #include "server/zone/objects/manufactureschematic/ingredientslots/ComponentSlot.h"
@@ -1398,8 +1399,33 @@ void CraftingSessionImplementation::createPrototype(int clientCounter, bool crea
 	Locker locker(manufactureSchematic);
 
 	if (manufactureSchematic->isAssembled() && !manufactureSchematic->isCompleted()) {
+		uint64 weaponId = 0, armourId = 0;
+		for (int i = 0; i < manufactureSchematic->getSlotCount(); ++i) {
+			auto slot = manufactureSchematic->getSlot(i);
+			auto* gear = dynamic_cast<ComponentSlot*>(slot);
+			if (gear == nullptr || !gear->isLoadoutPreview() || gear->isEmpty())
+				continue;
+			const auto donor = gear->getPrototype();
+			if (donor == nullptr) {
+				sendSlotMessage(clientCounter, IngredientSlot::INVALIDINGREDIENT);
+				return;
+			}
+			if (gear->getSlotName() == "weapon")
+				weaponId = donor->getObjectID();
+			else if (gear->getSlotName() == "armour")
+				armourId = donor->getObjectID();
+		}
+		if (weaponId != 0 || armourId != 0) {
+			auto deed = prototype.get().castTo<DroidDeed*>();
+			if (!createItem || deed == nullptr
+					|| deed->getServerObjectCRC() != String("object/tangible/deed/pet_deed/ghosts_hk47_deed_r01.iff").hashCode()) {
+				crafter->sendSystemMessage("HK-47 loadouts can only be used when crafting an HK-47 deed.");
+				sendSlotMessage(clientCounter, IngredientSlot::INVALIDINGREDIENT);
+				return;
+			}
+			deed->prepareGhostsLoadout(crafter->getObjectID(), weaponId, armourId);
+		}
 		closeCraftingWindow(clientCounter, true);
-
 		String xpType = manufactureSchematic->getDraftSchematic()->getXpType();
 		int xp = manufactureSchematic->getDraftSchematic()->getXpAmount();
 

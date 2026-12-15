@@ -14,6 +14,7 @@
 class ComponentSlot: public IngredientSlot {
 	/// Indexed by <object, parent>
 	Vector<ManagedReference<TangibleObject*> > contents;
+	bool loadoutPreview = false;
 
 public:
 	ComponentSlot() : IngredientSlot() {
@@ -24,6 +25,7 @@ public:
 
 	ComponentSlot(const ComponentSlot& slot) : Object(), IngredientSlot(slot) {
 		contents = slot.contents;
+		loadoutPreview = slot.loadoutPreview;
 
 		setLoggingName("ComponentSlot");
 		setLogging(false);
@@ -36,7 +38,19 @@ public:
 		return new ComponentSlot(*this);
 	}
 
+	void setLoadoutPreview() { loadoutPreview = true; }
+	bool isLoadoutPreview() const { return loadoutPreview; }
+
 	bool add(CreatureObject* player, SceneObject* satchel, ManagedReference<TangibleObject*> incomingTano) {
+		if (loadoutPreview) {
+			if (!contents.isEmpty() || incomingTano == nullptr)
+				return false;
+			// Test only: the original stays in the owner's inventory. No transfer,
+			// clone, use-count mutation, anti-decay removal or destruction.
+			contents.add(incomingTano);
+			return true;
+		}
+
 		int currentQuantity = getSlotQuantity();
 		FactoryCrate* crate = nullptr;
 
@@ -240,6 +254,10 @@ public:
 	}
 
 	bool returnToParents(CreatureObject* player) {
+		if (loadoutPreview) {
+			contents.removeAll();
+			return true;
+		}
 		for(int i = 0; i < contents.size(); ++i) {
 			TangibleObject* object = contents.get(i);
 
@@ -266,6 +284,8 @@ public:
 
 
 	int getSlotQuantity() {
+		if (loadoutPreview)
+			return contents.size();
 		int quantity = 0;
 		for(int i = 0; i < contents.size(); ++i) {
 			TangibleObject* tano =  contents.elementAt(i);
@@ -300,11 +320,11 @@ public:
 	}
 
 	SceneObject* getFactoryIngredient() {
-		return getPrototype();
+		return loadoutPreview ? nullptr : getPrototype();
 	}
 
 	bool isComponentSlot() {
-		return true;
+		return !loadoutPreview;
 	}
 
 	Vector<uint64> getOIDVector() {

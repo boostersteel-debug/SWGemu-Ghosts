@@ -11,6 +11,7 @@ include server.zone.packets.scene.AttributeListMessage;
 import server.zone.objects.creature.CreatureObject;
 import server.zone.objects.scene.SceneObject;
 import system.util.HashTable;
+include system.util.Vector;
 import server.zone.objects.tangible.component.droid.DroidComponent;
 include server.zone.objects.tangible.components.droid.BaseDroidModuleComponent;
 include templates.SharedObjectTemplate;
@@ -25,9 +26,41 @@ class DroidDeed extends Deed {
 	protected HashTable<string,DroidComponent> modules;
 	protected int combatRating;
 
+	// Written only by a successful HK-47 loadout delivery. Empty fields are stock.
+	@dereferenced
+	protected Vector<float> ghostsLoadoutResists;
+	protected unsigned int ghostsWeaponCrc;
+	protected float ghostsWeaponMin;
+	protected float ghostsWeaponMax;
+	protected float ghostsWeaponDelay;
+	protected int ghostsWeaponPointBlank;
+	protected int ghostsWeaponIdeal;
+	protected int ghostsWeaponRange;
+	protected int ghostsWeaponDamageType;
+	protected int ghostsWeaponPiercing;
+	protected unsigned long ghostsPendingCrafter;
+	protected unsigned long ghostsPendingWeapon;
+	protected unsigned long ghostsPendingArmour;
+
+	@local
+	@dirty
+	public void prepareGhostsLoadout(unsigned long crafter, unsigned long weapon, unsigned long armour) {
+		ghostsPendingCrafter = crafter;
+		ghostsPendingWeapon = weapon;
+		ghostsPendingArmour = armour;
+	}
+
+	@local
+	@dirty
+	public native boolean deliverGhostsLoadout(CreatureObject player, SceneObject inventory, boolean manual);
+
 	public DroidDeed() {
 		Logger.setLoggingName("DroidDeed");
 		combatRating = 0;
+		ghostsWeaponCrc = 0;
+		ghostsPendingCrafter = 0;
+		ghostsPendingWeapon = 0;
+		ghostsPendingArmour = 0;
 		overallQuality = 0;
 	}
 

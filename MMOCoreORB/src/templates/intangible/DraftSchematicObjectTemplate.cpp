@@ -6,6 +6,7 @@
  */
 
 #include "DraftSchematicObjectTemplate.h"
+#include "server/zone/objects/manufactureschematic/ingredientslots/CombatDroidLoadoutPreview.h"
 #include "templates/manager/TemplateManager.h"
 
 DraftSchematicObjectTemplate::DraftSchematicObjectTemplate() {
@@ -225,6 +226,14 @@ void DraftSchematicObjectTemplate::readObject(LuaObject* templateData) {
 
 	draftSlots->removeAll();
 	for (int i = 0; i < ingredientTemplateNames->size(); ++i) {
+		// Keep both HK-47 gear slots inside the ten-box grid.
+		if (tanoCRC == String(ghosts::combat_droid::hk47Deed).hashCode()
+				&& ingredientTemplateNames->size() == 9 && i == 8
+				&& ingredientTitleNames->get(7) == "droid_defensive_module"
+				&& ingredientTitleNames->get(8) == "droid_defensive_module2"
+				&& ingredientSlotType->get(8) == DraftSlot::OPTIONALIDENTICALSLOT
+				&& resourceTypes->get(7) == resourceTypes->get(8))
+			continue;
 		DraftSlot* newSlot = new DraftSlot();
 		newSlot->setStringId(ingredientTemplateNames->get(i),
 				ingredientTitleNames->get(i));
@@ -234,6 +243,21 @@ void DraftSchematicObjectTemplate::readObject(LuaObject* templateData) {
 		newSlot->setContribution(contribution->get(i));
 
 		addSlot(newSlot);
+	}
+
+	using namespace ghosts::combat_droid;
+	if (tanoCRC == String(hk47Deed).hashCode()) {
+		auto previewSlot = [&](const char* name, const char* type) {
+			auto* slot = new DraftSlot();
+			slot->setStringId(previewLabelFile, name);
+			slot->setSlotType(DraftSlot::OPTIONALMIXEDSLOT);
+			slot->setResourceType(type);
+			slot->setQuantity(1);
+			slot->setContribution(0.0f);
+			addSlot(slot);
+		};
+		previewSlot("weapon", "object/weapon/base/shared_base_weapon.iff");
+		previewSlot("armour", "object/tangible/wearables/base/shared_armor_base.iff");
 	}
 }
 
